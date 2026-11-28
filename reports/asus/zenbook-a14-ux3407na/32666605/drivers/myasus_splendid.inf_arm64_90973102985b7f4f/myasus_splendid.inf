@@ -1,0 +1,188 @@
+[Version]
+Signature			= "$Windows NT$"
+Class                   	= Extension
+ClassGUID               	= {e2f84ce7-8efa-411c-aa69-97454ca4cb57}
+ExtensionId               	= {54057be9-f362-4b6d-82d4-37ebfc5fa078}
+Provider = "ASUSTeK COMPUTER INC."
+DriverVer = 03/02/2026,7.0.0.859
+CatalogFile.NTARM64 = MyASUS_Splendid.cat
+
+[SourceDisksNames]
+1 = %DISK%,,,""
+
+[SourceDisksFiles]
+ASUS_DCIP3.icm=1
+ASUS_DisplayP3.icm=1
+ASUS_sRGB.icm=1
+ConfigInstaller.xml=1
+UX3407QA_QCOM_834C419D.icm=1
+UX3407QA_QCOM_834C419D_CMDEF.icm=1
+UX3407QA_QCOM_834C41A0.icm=1
+UX3407QA_QCOM_834C41A0_CMDEF.icm=1
+UX3407QA_QCOM_834C420D.icm=1
+UX3407QA_QCOM_834C420D_CMDEF.icm=1
+UX3407QA_QCOM_834C422A.icm=1
+UX3407QA_QCOM_834C422A_CMDEF.icm=1
+UX3407QA_QCOM_834C4249.icm=1
+UX3407QA_QCOM_834C4249_CMDEF.icm=1
+UX3407QA_QCOM_834C424D.icm=1
+UX3407QA_QCOM_834C424D_CMDEF.icm=1
+UX3407QA_QCOM_E5090CF6.icm=1
+UX3407RA_QCOM_834C419D.icm=1
+UX3407RA_QCOM_834C419D_CMDEF.icm=1
+UX3407RA_QCOM_834C41A0.icm=1
+UX3407RA_QCOM_834C41A0_CMDEF.icm=1
+UX3407RA_QCOM_834C420D.icm=1
+UX3407RA_QCOM_834C420D_CMDEF.icm=1
+UX3407RA_QCOM_834C422A.icm=1
+UX3407RA_QCOM_834C422A_CMDEF.icm=1
+UX3407RA_QCOM_834C424D.icm=1
+UX3407RA_QCOM_834C424D_CMDEF.icm=1
+UX3407RA_QCOM_E5090CF6.icm=1
+ForceUpdate.txt=1
+
+
+[DestinationDirs]
+DefaultDestDir  = 11
+PackageCopy_Profiles = 23,AsusICM
+
+[Manufacturer]
+%MfgName% = DeviceExtensions,NTARM64
+
+[DeviceExtensions.NTARM64]
+AsusDisplay1 = AsusDisplay1.Inst, MONITOR\SDC419D
+AsusDisplay2 = AsusDisplay2.Inst, MONITOR\SDC41A0
+AsusDisplay3 = AsusDisplay3.Inst, MONITOR\SDC420D
+AsusDisplay4 = AsusDisplay4.Inst, MONITOR\SDC422A
+AsusDisplay5 = AsusDisplay5.Inst, MONITOR\SDC4249
+AsusDisplay6 = AsusDisplay6.Inst, MONITOR\SDC424D
+AsusDisplay7 = AsusDisplay7.Inst, MONITOR\BOE0CF6
+
+
+[AsusDisplay1.Inst]
+CopyFiles = PackageCopy_Profiles
+AddReg = AsusDisplay1.Inst.AddReg;
+
+[AsusDisplay1.Inst.AddReg]
+HKR,,DisplayHdrLevel, %REG_MULTI_SZ_APPEND%, E55026B6-496B-4ACC-B371-A1211D829ABD
+
+[AsusDisplay1.Inst.HW]
+AddReg = AsusDisplay1.Inst.HW.AddReg;
+
+[AsusDisplay1.Inst.HW.AddReg]
+HKR,,FriendlyName,,%DeviceDescription%
+
+[AsusDisplay2.Inst]
+CopyFiles = PackageCopy_Profiles
+AddReg = AsusDisplay2.Inst.AddReg;
+
+[AsusDisplay2.Inst.AddReg]
+HKR,,DisplayHdrLevel, %REG_MULTI_SZ_APPEND%, E55026B6-496B-4ACC-B371-A1211D829ABD
+
+[AsusDisplay2.Inst.HW]
+AddReg = AsusDisplay2.Inst.HW.AddReg;
+
+[AsusDisplay2.Inst.HW.AddReg]
+HKR,,FriendlyName,,%DeviceDescription%
+
+[AsusDisplay3.Inst]
+CopyFiles = PackageCopy_Profiles
+AddReg = AsusDisplay3.Inst.AddReg;
+
+[AsusDisplay3.Inst.AddReg]
+HKR,,DisplayHdrLevel, %REG_MULTI_SZ_APPEND%, E55026B6-496B-4ACC-B371-A1211D829ABD
+
+[AsusDisplay3.Inst.HW]
+AddReg = AsusDisplay3.Inst.HW.AddReg;
+
+[AsusDisplay3.Inst.HW.AddReg]
+HKR,,FriendlyName,,%DeviceDescription%
+
+[AsusDisplay4.Inst]
+CopyFiles = PackageCopy_Profiles
+AddReg = AsusDisplay4.Inst.AddReg;
+
+[AsusDisplay4.Inst.AddReg]
+HKR,,DisplayHdrLevel, %REG_MULTI_SZ_APPEND%, 0E946CCB-FE35-4D22-A7E8-568FB06D145F
+
+[AsusDisplay4.Inst.HW]
+AddReg = AsusDisplay4.Inst.HW.AddReg;
+
+[AsusDisplay4.Inst.HW.AddReg]
+HKR,,FriendlyName,,%DeviceDescription%
+
+[AsusDisplay5.Inst]
+CopyFiles = PackageCopy_Profiles
+
+[AsusDisplay5.Inst.HW]
+AddReg = AsusDisplay5.Inst.HW.AddReg;
+
+[AsusDisplay5.Inst.HW.AddReg]
+HKR,,FriendlyName,,%DeviceDescription%
+
+[AsusDisplay6.Inst]
+CopyFiles = PackageCopy_Profiles
+AddReg = AsusDisplay6.Inst.AddReg;
+
+[AsusDisplay6.Inst.AddReg]
+HKR,,DisplayHdrLevel, %REG_MULTI_SZ_APPEND%, 0E946CCB-FE35-4D22-A7E8-568FB06D145F
+
+[AsusDisplay6.Inst.HW]
+AddReg = AsusDisplay6.Inst.HW.AddReg;
+
+[AsusDisplay6.Inst.HW.AddReg]
+HKR,,FriendlyName,,%DeviceDescription%
+
+[AsusDisplay7.Inst]
+CopyFiles = PackageCopy_Profiles
+
+[AsusDisplay7.Inst.HW]
+AddReg = AsusDisplay7.Inst.HW.AddReg;
+
+[AsusDisplay7.Inst.HW.AddReg]
+HKR,,FriendlyName,,%DeviceDescription%
+
+
+[PackageCopy_Profiles]
+ASUS_DCIP3.icm
+ASUS_DisplayP3.icm
+ASUS_sRGB.icm
+ConfigInstaller.xml
+UX3407QA_QCOM_834C419D.icm
+UX3407QA_QCOM_834C419D_CMDEF.icm
+UX3407QA_QCOM_834C41A0.icm
+UX3407QA_QCOM_834C41A0_CMDEF.icm
+UX3407QA_QCOM_834C420D.icm
+UX3407QA_QCOM_834C420D_CMDEF.icm
+UX3407QA_QCOM_834C422A.icm
+UX3407QA_QCOM_834C422A_CMDEF.icm
+UX3407QA_QCOM_834C4249.icm
+UX3407QA_QCOM_834C4249_CMDEF.icm
+UX3407QA_QCOM_834C424D.icm
+UX3407QA_QCOM_834C424D_CMDEF.icm
+UX3407QA_QCOM_E5090CF6.icm
+UX3407RA_QCOM_834C419D.icm
+UX3407RA_QCOM_834C419D_CMDEF.icm
+UX3407RA_QCOM_834C41A0.icm
+UX3407RA_QCOM_834C41A0_CMDEF.icm
+UX3407RA_QCOM_834C420D.icm
+UX3407RA_QCOM_834C420D_CMDEF.icm
+UX3407RA_QCOM_834C422A.icm
+UX3407RA_QCOM_834C422A_CMDEF.icm
+UX3407RA_QCOM_834C424D.icm
+UX3407RA_QCOM_834C424D_CMDEF.icm
+UX3407RA_QCOM_E5090CF6.icm
+ForceUpdate.txt
+
+
+[NO_DRV64]
+Include = machine.inf
+Needs = NO_DRV
+CopyFiles=PackageCopy_Profiles
+
+[Strings]
+MfgName = "ASUSTeK COMPUTER INC."
+DISK   = "MyASUS Splendid INF"
+REG_MULTI_SZ = 0x00010000
+DeviceDescription = "MyASUS_Splendid"
+REG_MULTI_SZ_APPEND = 0x00010008

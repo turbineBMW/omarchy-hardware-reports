@@ -1,0 +1,55 @@
+[Version]
+Signature   = "$WINDOWS NT$"
+Provider    = %Provider%
+Class       = Firmware
+ClassGuid   = {f2e7dd72-6468-4e36-b6f1-6488f42c1b52}
+DriverVer   = 07/23/2026,10.1.2.315
+CatalogFile = UX3407NA_315.cat
+PnpLockdown = 1
+
+[Manufacturer]
+%MfgName% = Firmware,NTarm64.10.0...17134
+; Prior to Windows 10, version 1803, the above should instead be:
+; %MfgName% = Firmware,NTarm64
+
+[Firmware.NTarm64.10.0...17134]
+; Prior to Windows 10, version 1803, the above should instead be:
+; [Firmware.NTarm64]
+%FirmwareDesc% = Firmware_Install,UEFI\RES_{d5b220de-1d41-5864-b380-78b513e8d9cd}
+
+[Firmware_Install.NT]
+CopyFiles = Firmware_CopyFiles
+
+[Firmware_CopyFiles]
+UX3407NA.315
+
+[Firmware_Install.NT.Hw]
+AddReg = Firmware_AddReg
+
+[Firmware_AddReg]
+HKR,,FirmwareId,,{d5b220de-1d41-5864-b380-78b513e8d9cd}
+HKR,,FirmwareVersion,%REG_DWORD%,0x00000315
+HKR,,FirmwareFilename,,%13%\UX3407NA.315
+; Prior to Windows 10, version 1803, the above should instead be:
+; HKR,,FirmwareFilename,,{d5b220de-1d41-5864-b380-78b513e8d9cd}\UX3407NA.315
+
+[SourceDisksNames]
+1 = %DiskName%
+
+[SourceDisksFiles]
+UX3407NA.315 = 1
+
+[DestinationDirs]
+DefaultDestDir = 13
+; Prior to Windows 10, version 1803, the above should be:
+; DefaultDestDir = 10,Firmware\{d5b220de-1d41-5864-b380-78b513e8d9cd}
+
+[Strings]
+; localizable
+Provider     = "ASUSTeK COMPUTER INC."
+MfgName      = "ASUSTeK COMPUTER INC."
+FirmwareDesc = "ASUS UEFI BIOS"
+DiskName     = "Firmware Update"
+
+; non-localizable
+REG_DWORD     = 0x00010001
