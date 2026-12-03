@@ -1,0 +1,157 @@
+;/*++
+;
+;Copyright (c) Microsoft Corporation.  All rights reserved.
+;
+;Module Name:
+;    SurfaceStorageFwUpdateEnum.inx
+;
+;Abstract:
+;    INF file for installing the SurfaceStorageFwUpdateEnum package. This will create a software DevNode
+;    which will service as the target HWID for the Disk storage firmware package.
+;--*/
+
+[Version]
+Signature="$Windows NT$"
+Class = Extension
+ClassGuid = {e2f84ce7-8efa-411c-aa69-97454ca4cb57}
+Provider=%ManufacturerName%
+ExtensionId = {926368F9-7527-4514-99C9-6E7363E7AEAC}
+CatalogFile=SurfaceStorageFwUpdateEnum.cat
+DriverVer = 01/14/2026,0.0.47.0
+PnPLockDown=1
+
+[SourceDisksNames]
+1 = %DiskName%
+
+[Manufacturer]
+%ManufacturerName%=Standard,NTARM64.10.0...22000
+
+[Standard.NTARM64.10.0...22000]
+%SurfaceStorageFwUpdateHynix_HFS256GEM3X173N.DeviceDesc%=Hynix_HFS256GEM3X173N, SCSI\DiskNVMe____HFS256GEM3X173N-
+%SurfaceStorageFwUpdateHynix_HFS512GEM3X173N.DeviceDesc%=Hynix_HFS512GEM3X173N, SCSI\DiskNVMe____HFS512GEM3X173N-
+%SurfaceStorageFwUpdateHynix_HFS001TEM3X173N.DeviceDesc%=Hynix_HFS001TEM3X173N, SCSI\DiskNVMe____HFS001TEM3X173N-
+
+%SurfaceStorageFwUpdateSamsung_MZ9L8256HFJD00BMV.DeviceDesc%=Samsung_MZ9L8256HFJD00BMV, SCSI\DiskNVMe____MZ9L8256HFJD-00B1M0Q
+%SurfaceStorageFwUpdateSamsung_MZ9L8512HFLU00BMV.DeviceDesc%=Samsung_MZ9L8512HFLU00BMV, SCSI\DiskNVMe____MZ9L8512HFLU-00B1M0Q
+%SurfaceStorageFwUpdateSamsung_MZ9L81T0HFLB00BMV.DeviceDesc%=Samsung_MZ9L81T0HFLB00BMV, SCSI\DiskNVMe____MZ9L81T0HFLB-00B1M0Q
+
+%SurfaceStorageFwUpdateKioxia_KBG60ZNS256G.DeviceDesc%=Kioxia_KBG60ZNS256G, SCSI\DiskNVMe____KBG60ZNS256G-KIO
+%SurfaceStorageFwUpdateKioxia_KBG60ZNS512G.DeviceDesc%=Kioxia_KBG60ZNS512G, SCSI\DiskNVMe____KBG60ZNS512G-KIO
+%SurfaceStorageFwUpdateKioxia_KBG60ZNS1T02.DeviceDesc%=Kioxia_KBG60ZNS1T02, SCSI\DiskNVMe____KBG60ZNS1T02-KIO
+
+%SurfaceStorageFwUpdateMicron_MTFDKBK256TGW1BP1AABMB.DeviceDesc%=Micron_MTFDKBK256TGW1BP1AABMB, SCSI\DiskNVMe____MTFDKBK256TGW-Mi
+%SurfaceStorageFwUpdateMicron_MTFDKBK512TGW1BP1AABMB.DeviceDesc%=Micron_MTFDKBK512TGW1BP1AABMB, SCSI\DiskNVMe____MTFDKBK512TGW-Mi
+%SurfaceStorageFwUpdateMicron_MTFDKBK1T0TGW1BP1AABMB.DeviceDesc%=Micron_MTFDKBK1T0TGW1BP1AABMB, SCSI\DiskNVMe____MTFDKBK1T0TGW-Mi
+
+;********************1*********************
+[Hynix_HFS256GEM3X173N.NT]
+[Hynix_HFS256GEM3X173N.NT.Components]
+AddComponent = Hynix_HFS256GEM3X173N_component,,Hynix_HFS256GEM3X173N_ComponentInstall
+
+[Hynix_HFS256GEM3X173N_ComponentInstall]
+ComponentIds=StorageFwUpdate_Hynix_HFS256GEM3X173N
+;********************2*********************
+[Hynix_HFS512GEM3X173N.NT]
+[Hynix_HFS512GEM3X173N.NT.Components]
+AddComponent = Hynix_HFS512GEM3X173N_component,,Hynix_HFS512GEM3X173N_ComponentInstall
+
+[Hynix_HFS512GEM3X173N_ComponentInstall]
+ComponentIds=StorageFwUpdate_Hynix_HFS512GEM3X173N
+;********************3*********************
+[Hynix_HFS001TEM3X173N.NT]
+[Hynix_HFS001TEM3X173N.NT.Components]
+AddComponent = Hynix_HFS001TEM3X173N_component,,Hynix_HFS001TEM3X173N_ComponentInstall
+
+[Hynix_HFS001TEM3X173N_ComponentInstall]
+ComponentIds=StorageFwUpdate_Hynix_HFS001TEM3X173N
+
+;********************4*********************
+[Samsung_MZ9L8256HFJD00BMV.NT]
+[Samsung_MZ9L8256HFJD00BMV.NT.Components]
+AddComponent = Samsung_MZ9L8256HFJD00BMV_component,,Samsung_MZ9L8256HFJD00BMV_ComponentInstall
+
+[Samsung_MZ9L8256HFJD00BMV_ComponentInstall]
+ComponentIds=StorageFwUpdate_Samsung_MZ9L8256HFJD00BMV
+;********************5*********************
+[Samsung_MZ9L8512HFLU00BMV.NT]
+[Samsung_MZ9L8512HFLU00BMV.NT.Components]
+AddComponent = Samsung_MZ9L8512HFLU00BMV_component,,Samsung_MZ9L8512HFLU00BMV_ComponentInstall
+
+[Samsung_MZ9L8512HFLU00BMV_ComponentInstall]
+ComponentIds=StorageFwUpdate_Samsung_MZ9L8512HFLU00BMV
+;********************6*********************
+[Samsung_MZ9L81T0HFLB00BMV.NT]
+[Samsung_MZ9L81T0HFLB00BMV.NT.Components]
+AddComponent = Samsung_MZ9L81T0HFLB00BMV_component,,Samsung_MZ9L81T0HFLB00BMV_ComponentInstall
+
+[Samsung_MZ9L81T0HFLB00BMV_ComponentInstall]
+ComponentIds=StorageFwUpdate_Samsung_MZ9L81T0HFLB00BMV
+
+;********************7*********************
+[Kioxia_KBG60ZNS256G.NT]
+[Kioxia_KBG60ZNS256G.NT.Components]
+AddComponent = Kioxia_KBG60ZNS256G_component,,Kioxia_KBG60ZNS256G_ComponentInstall
+
+[Kioxia_KBG60ZNS256G_ComponentInstall]
+ComponentIds=StorageFwUpdate_Kioxia_KBG60ZNS256G
+;********************8*********************
+[Kioxia_KBG60ZNS512G.NT]
+[Kioxia_KBG60ZNS512G.NT.Components]
+AddComponent = Kioxia_KBG60ZNS512G_component,,Kioxia_KBG60ZNS512G_ComponentInstall
+
+[Kioxia_KBG60ZNS512G_ComponentInstall]
+ComponentIds=StorageFwUpdate_Kioxia_KBG60ZNS512G
+;********************9*********************
+[Kioxia_KBG60ZNS1T02.NT]
+[Kioxia_KBG60ZNS1T02.NT.Components]
+AddComponent = Kioxia_KBG60ZNS1T02_component,,Kioxia_KBG60ZNS1T02_ComponentInstall
+
+[Kioxia_KBG60ZNS1T02_ComponentInstall]
+ComponentIds=StorageFwUpdate_Kioxia_KBG60ZNS1T02
+
+;********************10*********************
+[Micron_MTFDKBK256TGW1BP1AABMB.NT]
+[Micron_MTFDKBK256TGW1BP1AABMB.NT.Components]
+AddComponent = Micron_MTFDKBK256TGW1BP1AABMB_component,,Micron_MTFDKBK256TGW1BP1AABMB_ComponentInstall
+
+[Micron_MTFDKBK256TGW1BP1AABMB_ComponentInstall]
+ComponentIds=StorageFwUpdate_Micron_MTFDKBK256TGW1BP1AABMB
+
+;********************11*********************
+[Micron_MTFDKBK512TGW1BP1AABMB.NT]
+[Micron_MTFDKBK512TGW1BP1AABMB.NT.Components]
+AddComponent = Micron_MTFDKBK512TGW1BP1AABMB_component,,Micron_MTFDKBK512TGW1BP1AABMB_ComponentInstall
+
+[Micron_MTFDKBK512TGW1BP1AABMB_ComponentInstall]
+ComponentIds=StorageFwUpdate_Micron_MTFDKBK512TGW1BP1AABMB
+
+;********************12*********************
+[Micron_MTFDKBK1T0TGW1BP1AABMB.NT]
+[Micron_MTFDKBK1T0TGW1BP1AABMB.NT.Components]
+AddComponent = Micron_MTFDKBK1T0TGW1BP1AABMB_component,,Micron_MTFDKBK1T0TGW1BP1AABMB_ComponentInstall
+
+[Micron_MTFDKBK1T0TGW1BP1AABMB_ComponentInstall]
+ComponentIds=StorageFwUpdate_Micron_MTFDKBK1T0TGW1BP1AABMB
+
+;*****************************************
+; Strings section
+;*****************************************
+
+[Strings]
+ManufacturerName = "Surface"
+DiskName = "Surface Storage Firmware Update Enumerator package Installation"
+SurfaceStorageFwUpdateHynix_HFS256GEM3X173N.DeviceDesc = "Hynix HFS256GEM3X173N UFS 256GB Firmware Update Enumerator"
+SurfaceStorageFwUpdateHynix_HFS512GEM3X173N.DeviceDesc = "Hynix HFS512GEM3X173N UFS 512GB Firmware Update Enumerator"
+SurfaceStorageFwUpdateHynix_HFS001TEM3X173N.DeviceDesc = "Hynix HFS001TEM3X173N UFS  1TB Firmware Update Enumerator"
+
+SurfaceStorageFwUpdateSamsung_MZ9L8256HFJD00BMV.DeviceDesc = "Samsung MZ9L8256HFJD-00BMV NVME 256GB Firmware Update Enumerator"
+SurfaceStorageFwUpdateSamsung_MZ9L8512HFLU00BMV.DeviceDesc = "Samsung MZ9L8512HFLU-00BMV NVME 512GB Firmware Update Enumerator"
+SurfaceStorageFwUpdateSamsung_MZ9L81T0HFLB00BMV.DeviceDesc = "Samsung MZ9L81T0HFLB-00BMV NVME 1TB Firmware Update Enumerator"
+
+SurfaceStorageFwUpdateKioxia_KBG60ZNS256G.DeviceDesc = "Kioxia KBG60ZNS256G NVME 256GB Firmware Update Enumerator"
+SurfaceStorageFwUpdateKioxia_KBG60ZNS512G.DeviceDesc = "Kioxia KBG60ZNS512G NVME 512GB Firmware Update Enumerator"
+SurfaceStorageFwUpdateKioxia_KBG60ZNS1T02.DeviceDesc = "Kioxia KBG60ZNS1T02 NVME 1TB Firmware Update Enumerator"
+
+SurfaceStorageFwUpdateMicron_MTFDKBK256TGW1BP1AABMB.DeviceDesc = "Micron MTFDKBK256TGW-1BP1AABMB NVME 256GB Firmware Update Enumerator"
+SurfaceStorageFwUpdateMicron_MTFDKBK512TGW1BP1AABMB.DeviceDesc = "Micron MTFDKBK512TGW-1BP1AABMB NVME 512GB Firmware Update Enumerator"
+SurfaceStorageFwUpdateMicron_MTFDKBK1T0TGW1BP1AABMB.DeviceDesc = "Micron MTFDKBK1T0TGW-1BP1AABMB NVME 1TB Firmware Update Enumerator"

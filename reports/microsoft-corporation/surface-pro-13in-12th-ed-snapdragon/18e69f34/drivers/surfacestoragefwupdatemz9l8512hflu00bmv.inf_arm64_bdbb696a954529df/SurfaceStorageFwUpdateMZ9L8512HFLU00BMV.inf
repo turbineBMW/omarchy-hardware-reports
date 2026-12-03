@@ -1,0 +1,69 @@
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; File:               SurfaceStorageFwUpdateMZ9L8512HFLU00BMV.inx
+;
+; Description:        Driver installation file for firmware update.
+;
+; Copyright (C) Microsoft Corporation.  All Rights Reserved.
+; Licensed under the MIT license.
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+[Version]
+Signature="$Windows NT$"
+Class=Firmware
+ClassGuid={f2e7dd72-6468-4e36-b6f1-6488f42c1b52}
+Provider=%ManufacturerName%
+CatalogFile=SurfaceStorageFwUpdateMZ9L8512HFLU00BMVPackage.cat
+DriverVer = 01/14/2026,0.0.20.0
+PnPLockDown=1
+
+[SourceDisksNames]
+1= %DiskName%
+
+[DestinationDirs]
+StorFwUpdateSurface.CopyFiles=13
+
+[Manufacturer]
+%ManufacturerName%=Standard,NTARM64.10.0...19041
+
+[Standard.NTARM64.10.0...19041]
+%StorFwUpdateSurface.DeviceDesc%=StorFwUpdateSurface, SWC\StorageFwUpdate_Samsung_MZ9L8512HFLU00BMV
+
+[StorFwUpdateSurface.NT]
+Include            = StorFwUpdate.inf
+Needs              = StorFwUpdate.NT
+CopyFiles          = StorFwUpdateSurface.CopyFiles
+
+[StorFwUpdateSurface.NT.Wdf]
+Include            = StorFwUpdate.inf
+Needs              = StorFwUpdate.NT.Wdf
+
+[StorFwUpdateSurface.NT.HW]
+AddReg = StorFwUpdateSurface_HWAddReg
+
+[StorFwUpdateSurface_HWAddReg]
+HKR,,FriendlyName,,%FwUpdateFriendlyName%
+
+; Specify the location of the firmware offer and payload file in the registry.
+; The files are kept in driver store. When deployed, %13% would be expanded to the actual path
+; in driver store.
+;
+HKR,0D9EB3D6-6F14-4E8A-811B-F3B19F7ED98A\0,FirmwareImageVersion, 0x00000000, "KXF71M0Q"
+HKR,0D9EB3D6-6F14-4E8A-811B-F3B19F7ED98A\0,FirmwareFileName, 0x00000000, %13%\KXF71M0Q_Noformat.bin
+
+[SourceDisksFiles]
+KXF71M0Q_Noformat.bin=1
+
+[StorFwUpdateSurface.CopyFiles]
+KXF71M0Q_Noformat.bin
+
+[StorFwUpdateSurface.NT.Services]
+Include            = StorFwUpdate.inf
+Needs              = StorFwUpdate.NT.Services
+
+; =================== Generic ==================================
+
+[Strings]
+ManufacturerName="Surface"
+StorFwUpdateSurface.DeviceDesc = "Storage Firmware Update Samsung MZ9L8512HFLU-00BMV"
+DiskName = "Storage Firmware Update Installation Disk"
+FwUpdateFriendlyName= "Samsung NVME MZ9L8512HFLU-00BMV PM9C1b Storage Firmware Update"

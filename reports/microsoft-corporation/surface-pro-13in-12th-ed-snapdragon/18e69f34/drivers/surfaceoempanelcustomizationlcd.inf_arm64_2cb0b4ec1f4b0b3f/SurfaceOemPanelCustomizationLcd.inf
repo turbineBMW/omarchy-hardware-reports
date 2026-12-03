@@ -1,0 +1,84 @@
+[Version]
+Signature="$Windows NT$"
+Class=Extension
+ClassGuid={e2f84ce7-8efa-411c-aa69-97454ca4cb57}
+Provider=%ManufacturerName%
+CatalogFile=SurfaceOemPanelCustomizationLcd.cat
+ExtensionId = {3F9A2F57-9DA1-4EFA-B4EF-0DFCF3B77ED2}                 
+DriverVer = 02/25/2026,0.0.27.0
+PnpLockdown=1
+
+[Manufacturer]
+%ManufacturerName%=SurfaceOemPanelCustomizationLcd, NTARM64.10.0...22621
+
+[SourceDisksNames]
+1 = %DiskName%,,,""
+
+[SourceDisksFiles]
+SurfacesRGB.icm = 1
+SurfaceVivid.icm = 1
+SurfaceHDR.icm = 1
+PQConfig.dv = 1
+DisplayCalibrationConfig.bin = 1
+DisplayCalibrationMeasurements.bin = 1
+
+[DestinationDirs]
+;23 == Windows\system32\spool\drivers\color
+;13 == driverstore
+ProfilesCopy=23
+CalibrationCopy=13
+
+[SurfaceOemPanelCustomizationLcd.NTARM64.10.0...22621]
+%DeviceName%=SurfaceOemPanelCustomizationLcd_Install, Monitor\LGD07CF;
+
+; =================== Monitor\LGD07CF ==============================
+
+[SurfaceOemPanelCustomizationLcd_Install.NT]
+DelReg = DEL_CURRENT_REG
+CopyFiles=ProfilesCopy, CalibrationCopy
+AddReg=SurfaceOemPanelCustomizationLcd_Install_NT_AddReg
+
+[SurfaceOemPanelCustomizationLcd_Install.NT.Components]
+AddComponent = Vision_SoftwareComponent,, Vision_SoftwareComponent_Inst
+
+[ProfilesCopy]
+SurfacesRGB.icm
+SurfaceVivid.icm
+SurfaceHDR.icm
+PQConfig.dv
+
+[SurfaceOemPanelCustomizationLcd_Install_NT_AddReg]
+HKR,,ICMProfile,0x00010000,"SurfacesRGB.icm"
+HKR,,ICMProfile,0x00010008,"SurfaceVivid.icm"
+HKR,,ICMProfileAC,0x00010000,"SurfaceHDR.icm"
+HKR,,MicrosoftApprovedAcmSupport,%REG_DWORD%,1
+HKR,,EnableIntegratedPanelHdrByDefault,%REG_DWORD%,0
+HKR,,EnableBoostRefreshRateByDefault,%REG_DWORD%,1
+HKR,,CalibrationConfigTypicalBlobFile, REG_EXPAND_SZ, "%13%\DisplayCalibrationConfig.bin"
+HKR,,CalibrationMeasurementTypicalBlobFile, REG_EXPAND_SZ, "%13%\DisplayCalibrationMeasurements.bin"
+; HDR certification GUIDs below: DOLBYVISION_LOWLATENCY, DOLBYVISION_GENERIC
+HKR,,DisplayHdrLevel,0x00010008,6363AA90-A651-4154-A9E1-2D765C08E68F,4DDABBE3-5BC1-4F5C-9AA8-D611BC96F6ED 
+
+[SurfaceOemPanelCustomizationLcd_Install.HW]
+;
+; =================== Generic ==================================
+
+[Vision_SoftwareComponent_Inst]
+ComponentIDs = VEN_DOLBY&PID_HSA_DolbyVisionExt
+
+[DEL_CURRENT_REG]
+HKR,,ICMProfile
+
+[CalibrationCopy]
+DisplayCalibrationConfig.bin
+DisplayCalibrationMeasurements.bin
+
+[Strings]
+ManufacturerName="Surface"
+DeviceName="Surface Panel"
+DiskName="Surface Panel Driver Customization Installation Disk"
+REG_EXPAND_SZ          = 0x00020000
+REG_DWORD              = 0x00010001
+REG_MULTI_SZ           = 0x00010000
+REG_BINARY             = 0x00000001
+REG_SZ                 = 0x00000000
