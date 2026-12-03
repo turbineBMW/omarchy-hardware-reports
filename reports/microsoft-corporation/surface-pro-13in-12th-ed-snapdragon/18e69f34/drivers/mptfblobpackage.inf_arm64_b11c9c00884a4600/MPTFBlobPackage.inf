@@ -1,0 +1,94 @@
+[Version]
+Signature="$WINDOWS NT$"
+Class=Thermal
+ClassGuid={ca301ce1-74fc-45ea-a557-461ef48b9e37}
+Provider=%ManufacturerName%
+CatalogFile=MPTFBlobPackage.cat
+DriverVer = 03/05/2026,138.0.12.0
+PnpLockdown=1
+
+[Manufacturer]
+%ManufacturerName%=MPTFBlobPackage,NTARM64.10.0...19041
+
+[SourceDisksNames]
+1 = %DiskName%,,,""
+
+[SourceDisksFiles]
+867SAELCD.bin = 1
+867SAEOLED.bin = 1
+
+[DestinationDirs]
+Drivers_Dir = 13
+ServiceCopy = 13
+ConfigurationsCopy867SAELCD=13
+ConfigurationsCopy867SAEOLED=13
+
+[MPTFBlobPackage.NTARM64.10.0...19041]
+%DeviceName%=MPTFBlobPackage867SAELCD, {33dd7522-4a5a-4e98-aeca-90fc19a6f169}\MptfBlobPackage
+%DeviceName%=MPTFBlobPackage867SAEOLED, {ead62db9-bd91-4297-be63-7dfe51a1a804}\MptfBlobPackage
+
+; ================= Installation for 867 SAE LCD  ==================
+
+[MPTFBlobPackage867SAELCD.NT]
+Include=MPTFCore.inf
+Needs=MptfCore.Inst.NT
+CopyFiles=ConfigurationsCopy867SAELCD
+AddReg=MPTFBlobPackage867SAELCD_Install_NT_AddReg
+
+[MPTFBlobPackage867SAELCD.NT.HW]
+Include=MPTFCore.inf
+Needs=MptfCore.Inst.NT.HW
+
+[MPTFBlobPackage867SAELCD.NT.Services]
+Include=MPTFCore.inf
+Needs=MptfCore.Inst.NT.Services
+
+[MPTFBlobPackage867SAELCD.NT.Events]
+Include=MPTFCore.inf
+Needs=MptfCore.Inst.NT.Events
+
+[ConfigurationsCopy867SAELCD]
+867SAELCD.bin
+
+[MPTFBlobPackage867SAELCD_Install_NT_AddReg]
+HKR,,MptfConfigBlobFilePath, REG_EXPAND_SZ, "%13%\867SAELCD.bin"
+HKR,,SmfConfigBlobFilePath, REG_EXPAND_SZ, "%13%\867SAELCD.bin"
+
+; ================= Installation for 867 SAE OLED ==================
+
+[MPTFBlobPackage867SAEOLED.NT]
+Include=MPTFCore.inf
+Needs=MptfCore.Inst.NT
+CopyFiles=ConfigurationsCopy867SAEOLED
+AddReg=MPTFBlobPackage867SAEOLED_Install_NT_AddReg
+
+[MPTFBlobPackage867SAEOLED.NT.HW]
+Include=MPTFCore.inf
+Needs=MptfCore.Inst.NT.HW
+
+[MPTFBlobPackage867SAEOLED.NT.Services]
+Include=MPTFCore.inf
+Needs=MptfCore.Inst.NT.Services
+
+[MPTFBlobPackage867SAEOLED.NT.Events]
+Include=MPTFCore.inf
+Needs=MptfCore.Inst.NT.Events
+
+[ConfigurationsCopy867SAEOLED]
+867SAEOLED.bin
+
+[MPTFBlobPackage867SAEOLED_Install_NT_AddReg]
+HKR,,MptfConfigBlobFilePath, REG_EXPAND_SZ, "%13%\867SAEOLED.bin"
+HKR,,SmfConfigBlobFilePath, REG_EXPAND_SZ, "%13%\867SAEOLED.bin"
+
+; =================== Generic ==================================
+
+[Strings]
+ManufacturerName="Surface"
+DeviceName="MPTF Core" ; Do not change this name.
+DiskName="MPTF Configuration Blob Installation Disk"
+REG_EXPAND_SZ          = 0x00020000
+REG_DWORD              = 0x00010001
+REG_MULTI_SZ           = 0x00010000
+REG_BINARY             = 0x00000001
+REG_SZ                 = 0x00000000
