@@ -1,0 +1,120 @@
+;/*++
+;
+;Copyright (c) 2014, 2017-2021  QualComm Corporation
+;
+;Module Name:
+;    qccamfrontsensor8380.INF
+;
+;Abstract:
+;    INF file for installing the Driver Frameworks Camera Sensor Driver
+;
+;Reference:
+; https://docs.microsoft.com/en-us/windows-hardware/drivers/install/inf-copyfiles-directive
+; https://docs.microsoft.com/en-us/windows-hardware/drivers/install/using-dirids
+;--*/
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class=Camera
+ClassGuid={ca3e7ab9-b4c3-4ae6-8251-579ef933890f}
+Provider    = %QC%
+DriverVer = 11/17/2025,1.0.3921.7219
+CatalogFile = qccamfrontsensor8380.cat
+PnpLockDown = 1
+
+; ================= Class section =====================
+[SourceDisksNames]
+;
+; A SourceDisksNames section identifies the distribution disks or CD-ROM discs that contain
+; the source files to be transferred to the target computer during installation.
+;
+; diskid = disk-description[,[tag-or-cab-file],[unused],[path],[flags][,tag-file]]
+;
+; If the path value is omitted from an entry, files are assumed to be in the 
+; installation root of the distribution disk.
+;
+0 = %Desc_x860%
+
+[SourceDisksFiles]
+;
+; filename=diskid[,[ subdir][,size]]
+; if no path directory was specified, in the installation root.
+;
+qccamfrontsensor8380.sys               = 0       ; System file
+
+[DestinationDirs]
+;
+; [DefaultDestDir=dirid[,subdir]]
+; [file-list-section=dirid[,subdir]]... 
+; DIRIDs: 11, System directory; 12, Drivers directory
+;
+DefaultDestDir   = 13
+
+
+;*****************************************
+; Camera Sensor  Install Section
+;*****************************************
+[Manufacturer]
+%QC%=QC, NTARM64.10.0...16299
+
+[QC.NTARM64.10.0...16299]
+%CameraFrontSensor.DeviceDesc% = CameraFrontSensor_Device, ACPI\QCOM0C06
+%CameraFrontSensor.DeviceDesc% = CameraFrontSensor_Device, ACPI\VEN_QCOM&DEV_0C06
+
+[Drivers_Dir]
+qccamfrontsensor8380.sys
+
+[CameraFrontSensor_Device.NT]
+CopyFiles       = Drivers_Dir                   ; copy system file(s)
+AddProperty     = WDTFSOCDeviceCategory
+Reboot
+
+[WDTFSOCDeviceCategory]
+{5D078032-6378-437B-8DA5-9B32B7CA3FDD},2,7,,0
+
+[CameraFrontSensor_Device.NT.HW]
+AddReg = CameraFrontSensor_Device_Security_Reg, Hardware_Registry_Base, AOS_Reg, CameraFrontSensor_Device_ACL
+ 
+[CameraFrontSensor_Device_Security_Reg]
+HKR,,IQVersionYear,0x10001,2018
+HKR,,IQVersionMonth,0x10001,5
+HKR,,IQVersionRelease,0x10001,10
+HKR,,DeviceCharacteristics,0x10001,0x100
+
+[CameraFrontSensor_Device_ACL]
+HKR,,Security,,"D:P(A;;GA;;;BA)(A;;GA;;;SY)(A;;GA;;;AU)"
+
+[AOS_Reg]
+HKR,,AOSTestMode,0x00010001,0
+;HPDClient None = 0, FD = 1, Fusion = 2
+HKR,,HPDClient,0x00010001,2
+; do not change below values
+HKR,,FDModeIndex,0x00010001,0
+;FDAlgo Basic = 1, Pro = 2
+HKR,,FDAlgo,0x00010001,2
+;FDDelivery Motion = 0, Time = 1
+HKR,,FDDelivery,0x00010001,0
+
+[Hardware_Registry_Base]
+HKR,"WDF","WdfDirectedPowerTransitionEnable",0x00010001,1
+HKR,"WDF","WdfDirectedPowerTransitionChildrenOptional",0x00010001,1
+
+;-------------- Service installation
+[CameraFrontSensor_Device.NT.Services]
+AddService = CameraFrontSensor,%SPSVCINST_ASSOCSERVICE%, CameraFrontSensor_Service_Inst
+
+; -------------- CameraFrontSensor driver install sections
+[CameraFrontSensor_Service_Inst]
+DisplayName    = %CameraFrontSensor.SVCDESC%
+ServiceType    = 1               ; SERVICE_KERNEL_DRIVER
+StartType      = 3               ; SERVICE_DEMAND_START 
+ErrorControl   = 1               ; SERVICE_ERROR_NORMAL
+ServiceBinary  = %13%\qccamfrontsensor8380.sys
+
+[Strings]
+SPSVCINST_ASSOCSERVICE          = 0x00000002
+QC                              = "Qualcomm Incorporated"                                      
+CameraFrontSensor.DeviceDesc    = "Qualcomm(R) Spectra(TM) 695 ISP Camera Front Sensor Device"
+CameraFrontSensor.SVCDESC       = "Qualcomm(R) Spectra(TM) 695 ISP Camera Front Sensor Device"
+ClassName                       = "Qualcomm Camera Front Sensor Device"
+Desc_x860                       = "Qualcomm Camera Front Sensor Installation Disk"

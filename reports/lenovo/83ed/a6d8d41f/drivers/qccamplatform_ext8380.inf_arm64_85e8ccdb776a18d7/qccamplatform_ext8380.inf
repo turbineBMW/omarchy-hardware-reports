@@ -1,0 +1,120 @@
+;/*++
+;
+;Copyright (c) 2019-2021  QualComm Corporation
+;
+;Module Name:
+;    qccamplatform_ext8380.INF
+;
+;Abstract:
+;    INF file for installing the Driver Frameworks Camera Sensor Driver
+;
+;Reference:
+; https://docs.microsoft.com/en-us/windows-hardware/drivers/install/inf-copyfiles-directive
+; https://docs.microsoft.com/en-us/windows-hardware/drivers/install/using-dirids
+; https://msdn.microsoft.com/en-us/library/dn756642(v=vs.85).aspx
+;--*/
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class=Extension
+ClassGUID={e2f84ce7-8efa-411c-aa69-97454ca4cb57}
+ExtensionId={A882D99B-2BB1-484C-B438-A24B8B506686}
+Provider    = %QC%
+DriverVer = 11/17/2025,1.0.3921.7219
+CatalogFile = qccamplatform_ext8380.cat
+PnpLockDown = 1
+
+; ================= Class section =====================
+[SourceDisksNames]
+;
+; A SourceDisksNames section identifies the distribution disks or CD-ROM discs that contain
+; the source files to be transferred to the target computer during installation.
+;
+; diskid = disk-description[,[tag-or-cab-file],[unused],[path],[flags][,tag-file]]
+;
+; If the path value is omitted from an entry, files are assumed to be in the 
+; installation root of the distribution disk.
+;
+1=%DiskId%
+
+[SourceDisksFiles]
+;
+; filename=diskid[,[ subdir][,size]]
+; if no path directory was specified, in the installation root.
+;
+CAMP_RES_MTP.bin=1             ; PEP Resource binary file for Exa-soc
+CAMP_PERF_MTP.bin=1             ; PState-BW-Mapping binary file for Exa-soc
+CAMP_PCFG_MTP.bin=1             ; Platform configuration binary file for Exa-soc
+CAMP_PCF1_MTP.bin=1             ; Platform configuration binary file for DC
+CAMP_RES_QRD.bin=1             ; PEP Resource binary file for Exa-soc
+CAMP_PERF_QRD.bin=1             ; PState-BW-Mapping binary file for Exa-soc
+CAMP_PCFG_QRD.bin=1             ; Platform configuration binary file for Exa-soc
+CAMP_PRLD_QRD.bin=1             ; Platform configuration binary file for Exa-soc
+
+[DestinationDirs]
+;
+; [DefaultDestDir=dirid[,subdir]]
+; [file-list-section=dirid[,subdir]]... 
+; DIRIDs: 11, System directory; 12, Drivers directory
+;
+Driver_Store_Dir=13
+Driver_Store_Dir_QRD=13
+
+[Driver_Store_Dir]
+CAMP_RES_MTP.bin      ; PEP Resource binary file for Exa-soc
+CAMP_PERF_MTP.bin     ; PState-BW-Mapping binary file for Exa-soc
+CAMP_PCFG_MTP.bin     ; Platform configuration binary file for Exa-soc
+CAMP_PCF1_MTP.bin     ; Platform configuration binary file for Exa-soc
+
+[Driver_Store_Dir_QRD]
+CAMP_RES_QRD.bin      ; PEP Resource binary file for Exa-soc
+CAMP_PERF_QRD.bin     ; PState-BW-Mapping binary file for Exa-soc
+CAMP_PCFG_QRD.bin     ; Platform configuration binary file for Exa-soc
+CAMP_PRLD_QRD.bin     ; Privacy LED binary file for Exa-soc
+
+;*****************************************
+; Camera Sensor  Install Section
+;*****************************************
+[Manufacturer]
+%QC%=QC, NTARM64.10.0...16299
+
+[QC.NTARM64.10.0...16299]
+%CameraPlatform.DeviceDesc%=CameraPlatformExt_Device, ACPI\VEN_QCOM&DEV_0C32&SUBSYS_IDP08380
+%CameraPlatform.DeviceDesc%=CameraPlatformExt_Device, ACPI\VEN_QCOM&DEV_0C32&SUBSYS_IDPS8380
+%CameraPlatform.DeviceDesc%=CameraPlatformExt_Device_QRD, ACPI\VEN_QCOM&DEV_0C32&SUBSYS_CRD08380
+
+[FilePathSettings]                                                       <---- This is the registry key pointing to resource binary file
+HKR,Resources,"BinaryPath", %REG_SZ%, %13%\CAMP_RES_MTP.bin
+HKR,Resources,"PerfBinaryPath", %REG_SZ%, %13%\CAMP_PERF_MTP.bin
+HKR,Resources,"PcfgBinaryPath", %REG_SZ%, %13%\CAMP_PCFG_MTP.bin
+HKR,Resources,"PcfgExtnBinaryPath", %REG_SZ%, %13%\CAMP_PCF1_MTP.bin
+
+[FilePathSettings_QRD]                                                       <---- This is the registry key pointing to resource binary file
+HKR,Resources,"BinaryPath", %REG_SZ%, %13%\CAMP_RES_QRD.bin
+HKR,Resources,"PerfBinaryPath", %REG_SZ%, %13%\CAMP_PERF_QRD.bin
+HKR,Resources,"PcfgBinaryPath", %REG_SZ%, %13%\CAMP_PCFG_QRD.bin
+HKR,Resources,"PrldBinaryPath", %REG_SZ%, %13%\CAMP_PRLD_QRD.bin
+
+[CameraPlatformExt_Device.NT]
+CopyFiles  = Driver_Store_Dir              ; copy binary files
+
+[CameraPlatformExt_Device.NT.HW]
+AddReg = FilePathSettings
+
+[CameraPlatformExt_Device_QRD.NT]
+CopyFiles  = Driver_Store_Dir_QRD              ; copy binary files
+
+[CameraPlatformExt_Device_QRD.NT.HW]
+AddReg = FilePathSettings_QRD
+
+[Strings]
+
+QC = "Qualcomm"
+MSFT = "Microsoft"
+CameraPlatform.SVCDESC= "Qualcomm(R) Spectra(TM) 695 ISP Camera Platform Device"
+CameraPlatform.DeviceDesc = "Qualcomm Platform Ext(R) Spectra(TM) 695 ISP Camera Platform Device"
+DiskId = "Qualcomm Camera Platform Device Installation Disk"
+
+
+;Non-localizable Strings
+REG_SZ                 = 0x00000000

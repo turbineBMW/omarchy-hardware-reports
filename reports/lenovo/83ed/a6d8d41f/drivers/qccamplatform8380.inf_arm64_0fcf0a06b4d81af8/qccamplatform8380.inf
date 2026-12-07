@@ -1,0 +1,97 @@
+;/*++
+;
+; Copyright(c) 2017-2019 Qualcomm Technologies, Inc.All Rights Reserved.
+; Qualcomm Proprietary and Confidential.
+; Export of this technology or software is regulated by the U.S.Government.
+; Diversion contrary to U.S.law prohibited.
+;
+;Module Name:
+;    qccamplatform8380.INF
+;
+;Abstract:
+;    INF file for installing the Driver Frameworks Camera Platform Driver
+;
+;--*/
+
+[Version]
+Signature="$WINDOWS NT$"
+Class=Camera
+ClassGuid={ca3e7ab9-b4c3-4ae6-8251-579ef933890f}
+Provider=%QC%
+DriverVer = 11/17/2025,1.0.3921.7219
+CatalogFile=qccamplatform8380.cat
+PnpLockDown = 1
+
+[DestinationDirs]
+DefaultDestDir   = 13
+Binary_CopyFiles = 13
+
+[SourceDisksNames]
+0=%DiskId%
+
+[SourceDisksFiles]
+qccamplatform8380.sys = 0
+com.qti.tuned.default.bin   = 0
+
+;*****************************************
+; Camera Platform  Install Section
+;*****************************************
+
+[Manufacturer]
+%QC%=QC, NTARM64.10.0...16299
+
+[QC.NTARM64.10.0...16299]
+%CameraPlatform.DeviceDesc%=CameraPlatform_Device, ACPI\QCOM0C32
+
+[CameraPlatform_Device.NT]
+CopyFiles = Drivers_Dir
+CopyFiles = Binary_CopyFiles
+AddProperty=WDTFSOCDeviceCategory
+
+[Drivers_Dir]
+qccamplatform8380.sys
+
+[Binary_CopyFiles]
+com.qti.tuned.default.bin
+
+[WDTFSOCDeviceCategory]
+{5D078032-6378-437B-8DA5-9B32B7CA3FDD},2,7,,1
+
+[CameraPlatform_Device.NT.HW]
+AddReg=CameraPlatform_Device_Security_Reg, CameraPlatform_Device_ACL
+ 
+[CameraPlatform_Device_Security_Reg]
+HKR,,DeviceCharacteristics,   %REG_DWORD%, 0x100
+HKR,,EnableClockNominalLimit, %REG_DWORD%, 0x0
+HKR,,EnableVirtualCdm,        %REG_DWORD%, 0x0
+HKR,,TraceEnable,             %REG_DWORD%, 0x0
+HKR,,CoreDbgEnable,           %REG_DWORD%, 0x0
+HKR,,EnableLog,               %REG_DWORD%, 0x0
+HKR,,CameraBWHikePercent,	  %REG_DWORD%, 0x0
+
+[CameraPlatform_Device_ACL]
+HKR,,Security,,"D:P(A;;GA;;;BA)(A;;GA;;;SY)(A;;GA;;;AU)"
+
+;-------------- Service installation
+[CameraPlatform_Device.NT.Services]
+AddService = qcCameraPlatform,%SPSVCINST_ASSOCSERVICE%, CameraPlatform_Service_Inst
+
+; -------------- CameraPlatform driver install sections
+[CameraPlatform_Service_Inst]
+DisplayName    = %CameraPlatform.SVCDESC%
+ServiceType    = 1               ; SERVICE_KERNEL_DRIVER
+StartType      = 3               ; SERVICE_DEMAND_START 
+ErrorControl   = 1               ; SERVICE_ERROR_NORMAL
+ServiceBinary  = %13%\qccamplatform8380.sys
+
+[Strings]
+;localizable
+QC = "Qualcomm Inc."
+CameraPlatform.DeviceDesc = "Qualcomm(R) Spectra(TM) 695 ISP Camera Platform Device"
+CameraPlatform.SVCDESC = "Qualcomm(R) Spectra(TM) 695 ISP Camera Platform Device"
+DiskId= "Qualcomm Camera Platform Device Installation Disk"
+
+;non-localizable
+SPSVCINST_ASSOCSERVICE= 0x00000002
+
+REG_DWORD = 0x00010001

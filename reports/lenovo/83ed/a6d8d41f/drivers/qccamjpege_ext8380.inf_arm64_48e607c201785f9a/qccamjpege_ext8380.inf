@@ -1,0 +1,67 @@
+;/*++
+;
+;Copyright (c) 2014, 2017, 2020,2021  QualComm Corporation
+;
+;Module Name:
+;    qccamjpege_ext8380.INF
+;
+;Abstract:
+;    INF file for installing the Driver Frameworks Camera Sensor Driver
+;
+;Reference:
+; https://docs.microsoft.com/en-us/windows-hardware/drivers/install/inf-copyfiles-directive
+; https://docs.microsoft.com/en-us/windows-hardware/drivers/install/using-dirids
+; https://msdn.microsoft.com/en-us/library/dn756642(v=vs.85).aspx
+;--*/
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class=Extension
+ClassGUID={e2f84ce7-8efa-411c-aa69-97454ca4cb57}
+ExtensionId={A882D99B-2BB1-484C-B438-A24B8B506686}
+Provider    = %QC%
+DriverVer = 11/17/2025,1.0.3921.7219
+CatalogFile = qccamjpege_ext8380.cat
+PnpLockDown = 1
+
+; ================= Class section =====================
+[SourceDisksNames]
+;
+; A SourceDisksNames section identifies the distribution disks or CD-ROM discs that contain
+; the source files to be transferred to the target computer during installation.
+;
+; diskid = disk-description[,[tag-or-cab-file],[unused],[path],[flags][,tag-file]]
+;
+; If the path value is omitted from an entry, files are assumed to be in the 
+; installation root of the distribution disk.
+;
+1=%DiskId%
+
+;*****************************************
+; Camera Sensor  Install Section
+;*****************************************
+[Manufacturer]
+%QC%=QC, NTARM64.10.0...16299
+
+[QC.NTARM64.10.0...16299]
+%JpegE.DeviceDesc%=CameraJpegE_Device, ACPI\VEN_QCOM&DEV_0C33
+
+[CameraJpegE_Device.NT]
+;CopyFiles  = PLACEHOLDER          ; copy binary files
+
+[CameraJpegE_Device.NT.HW]
+AddReg = CameraJpegE_Exif_Reg
+
+[CameraJpegE_Exif_Reg]
+;EXIF Tags Make and Model
+HKR,, EXIF_Make, 0, "QCOM-AA"
+HKR,, EXIF_Model, 0, "QCAM-AA"
+
+[Strings]
+
+QC               = "Qualcomm"
+MSFT             = "Microsoft"
+JpegE.SVCDESC    = "Qualcomm(R) Spectra(TM) 695 ISP Camera JPEG Encoder Device"
+ClassName        = "Qualcomm Camera JPEG Encoder Driver"
+JpegE.DeviceDesc = "Qualcomm(R) Spectra(TM) 695 ISP Camera JPEG Encoder Device"
+DiskId           = "Qualcomm Camera JPEG Encoder Device Installation Disk"

@@ -1,0 +1,207 @@
+;/*++
+;
+; Copyright(c) 2017-2021 Qualcomm Technologies, Inc.All Rights Reserved.
+; Qualcomm Proprietary and Confidential.
+; Export of this technology or software is regulated by the U.S.Government.
+; Diversion contrary to U.S.law prohibited.
+;
+;Module Name:
+;    qccamauxsensor8380.INF
+;
+;Abstract:
+;    INF file for installing the Driver Frameworks Camera Sensor Driver
+;
+;Reference:
+; https://docs.microsoft.com/en-us/windows-hardware/drivers/install/inf-copyfiles-directive
+; https://docs.microsoft.com/en-us/windows-hardware/drivers/install/using-dirids
+;--*/
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class=Extension
+ClassGUID={e2f84ce7-8efa-411c-aa69-97454ca4cb57}
+ExtensionId={A882D99B-2BB1-484C-B438-A24B8B506686}
+Provider    = %QC%
+DriverVer = 11/17/2025,1.0.3921.7219
+CatalogFile = qccamauxsensor_extension8380.cat
+PnpLockDown = 1
+
+; ================= Class section =====================
+[SourceDisksNames]
+;
+; A SourceDisksNames section identifies the distribution disks or CD-ROM discs that contain
+; the source files to be transferred to the target computer during installation.
+;
+; diskid = disk-description[,[tag-or-cab-file],[unused],[path],[flags][,tag-file]]
+;
+; If the path value is omitted from an entry, files are assumed to be in the 
+; installation root of the distribution disk.
+;
+0 = %Desc_x860%
+
+[SourceDisksFiles]
+;
+; filename=diskid[,[ subdir][,size]]
+; if no path directory was specified, in the installation root.
+;
+com.qti.sensormodule.chicony_vd55g0.bin         = 0     ; Driver binary file
+																			
+com.qti.tuned.chicony_vd55g0.bin                = 0     ; Tuning binary file
+com.qti.tuned.default.bin                       = 0     ; Default tuning binary file
+SCFG_AUX_MTP.bin                                = 0     ; Default asl binary for sensor configuration
+SCFG_AUX_COMBO_MTP.bin                          = 0     ; Default asl binary for sensor configuration
+SCFG_AUX_QRD.bin                                = 0     ; Default asl binary for sensor configuration
+SCFG_AUX_8340_QRD.bin                           = 0     ; Default asl binary for sensor configuration
+CAMI_RES_MTP.bin                                = 0     ; Resource binary file
+CAMI_RES_QRD.bin                                = 0     ; Resource binary file
+com.qti.sensormodule.tpg.bin                    = 0     ; TPG Binary file
+
+[DestinationDirs]
+;
+; [DefaultDestDir=dirid[,subdir]]
+; [file-list-section=dirid[,subdir]]... 
+; DIRIDs: 11, System directory; 12, Drivers directory
+;
+DefaultDestDir          = 13  ; DriverStore directory
+Binary_CopyFiles        = 13  ; DriverStore directory
+Binary_CopyFiles_Hm     = 13   ; DriverStore directory
+Binary_CopyFiles_Pw     = 13   ; DriverStore directory
+Binary_CopyFiles_QRD    = 13  ; DriverStore directory
+Binary_CopyFiles_QRD_Hm = 13  ; DriverStore directory
+Binary_CopyFiles_QRD_Pw = 13  ; DriverStore directory
+
+[Binary_CopyFiles]
+com.qti.tuned.default.bin                       ;
+CAMI_RES_MTP.bin                                ; Resource binary file
+com.qti.sensormodule.tpg.bin                    ; TPG Binary file
+
+[Binary_CopyFiles_Hm]
+SCFG_AUX_MTP.bin                                ; Default asl binary for sensor configuration
+com.qti.sensormodule.chicony_vd55g0.bin         ; Driver binary
+com.qti.tuned.chicony_vd55g0.bin                ; Tuning binary
+
+[Binary_CopyFiles_Pw]
+SCFG_AUX_COMBO_MTP.bin                          ; Default asl binary for sensor configuration
+com.qti.sensormodule.chicony_vd55g0.bin          ; Driver binary file
+com.qti.tuned.chicony_vd55g0.bin                  ; Tuning binary
+
+[Binary_CopyFiles_QRD]
+com.qti.sensormodule.chicony_vd55g0.bin         ; Driver binary
+com.qti.tuned.default.bin                       ;
+CAMI_RES_QRD.bin                                  ; Resource binary file
+
+[Binary_CopyFiles_QRD_Hm]
+com.qti.tuned.chicony_vd55g0.bin                ; Tuning binary
+SCFG_AUX_QRD.bin                                ; Default asl binary for sensor configuration
+
+[Binary_CopyFiles_QRD_Pw]
+com.qti.tuned.chicony_vd55g0.bin                  ; Tuning binary
+SCFG_AUX_8340_QRD.bin                           ; Default asl binary for sensor configuration
+
+;*****************************************
+; Camera Sensor  Install Section
+;*****************************************
+[Manufacturer]
+%QC%=QC, NTARM64.10.0...16299
+
+[QC.NTARM64.10.0...16299]
+%CameraAuxSensor.DeviceDesc% = CameraAuxSensor_Device, ACPI\VEN_QCOM&DEV_0C99&SUBSYS_IDP08380
+%CameraAuxSensor.DeviceDesc% = CameraAuxSensor_Device, ACPI\VEN_QCOM&DEV_0C99&SUBSYS_IDPS8380
+%CameraAuxSensor.DeviceDesc% = CameraAuxSensor_Device_QRD, ACPI\VEN_QCOM&DEV_0C99&SUBSYS_CRD08380
+
+%CameraAuxSensor.DeviceDesc% = CameraAuxSensor_Device_Pw, ACPI\VEN_QCOM&DEV_0C99&SUBSYS_IDP08380&REV_0001
+%CameraAuxSensor.DeviceDesc% = CameraAuxSensor_Device_Pw, ACPI\VEN_QCOM&DEV_0C99&SUBSYS_IDPS8380&REV_0001
+%CameraAuxSensor.DeviceDesc% = CameraAuxSensor_Device_QRD_Pw, ACPI\VEN_QCOM&DEV_0C99&SUBSYS_CRD08380&REV_0001
+
+[Drivers_Dir]
+
+[Drivers_Dir_QRD]
+
+[CameraAuxSensor_Device.NT]
+CopyFiles       = Drivers_Dir                   ; copy system file(s)
+CopyFiles       = Binary_CopyFiles              ; copy binary files
+CopyFiles       = Binary_CopyFiles_Hm
+SubClass        = StillImage
+DeviceType      = 2
+
+[CameraAuxSensor_Device_Pw.NT]
+CopyFiles       = Drivers_Dir                   ; copy system file(s)
+CopyFiles       = Binary_CopyFiles              ; copy binary files
+CopyFiles       = Binary_CopyFiles_Pw
+SubClass        = StillImage
+DeviceType      = 2
+
+[CameraAuxSensor_Device.NT.HW]
+AddReg = CameraAuxSensor_SysReg,PrivacyShutterSetting
+
+[CameraAuxSensor_Device_Pw.NT.HW]
+AddReg = CameraAuxSensor_SysReg_Pw,PrivacyShutterSetting,CameraAUXSensor_AOS_ShareResource_Pw
+
+[CameraAuxSensor_Device_QRD.NT]
+CopyFiles       = Drivers_Dir_QRD               ; copy system file(s)
+CopyFiles       = Binary_CopyFiles_QRD          ; copy binary files
+CopyFiles       = Binary_CopyFiles_QRD_Hm
+SubClass        = StillImage
+DeviceType      = 2
+
+[CameraAuxSensor_Device_QRD_Pw.NT]
+CopyFiles       = Drivers_Dir_QRD                   ; copy system file(s)
+CopyFiles       = Binary_CopyFiles_QRD              ; copy binary files
+CopyFiles       = Binary_CopyFiles_QRD_Pw
+SubClass        = StillImage
+DeviceType      = 2
+
+[CameraAuxSensor_Device_QRD.NT.HW]
+AddReg = CameraAuxSensor_SysReg_QRD,PrivacyShutterSetting
+
+[CameraAuxSensor_Device_QRD_Pw.NT.HW]
+AddReg = CameraAuxSensor_SysReg_QRD_Pw,PrivacyShutterSetting,CameraAUXSensor_AOS_ShareResource_QRD_Pw
+
+ 
+[CameraAuxSensor_SysReg]
+;Image path for Camera bin files
+HKR,,"CameraImagesPath",%REG_SZ%,"%13%"
+HKR,Resources,"ScfgBinaryPath", %REG_SZ%, %13%\SCFG_AUX_MTP.bin
+HKR,Resources,"ScfgExtnBinaryPath", %REG_SZ%, %13%\SCF1_AUX_MTP.bin
+HKR,Resources,"BinaryPath", %REG_SZ%, %13%\CAMI_RES_MTP.bin
+HKR,Resources,"BinaryPathAlt", %REG_SZ%, %13%\CAMI_RES_MTP_ALT.bin       ; Alternative hardware resources
+
+[CameraAuxSensor_SysReg_Pw]
+;Image path for Camera bin files
+HKR,,"CameraImagesPath",%REG_SZ%,"%13%"
+HKR,Resources,"ScfgBinaryPath", %REG_SZ%, %13%\SCFG_AUX_COMBO_MTP.bin
+HKR,Resources,"ScfgExtnBinaryPath", %REG_SZ%, %13%\SCF1_AUX_MTP.bin
+HKR,Resources,"BinaryPath", %REG_SZ%, %13%\CAMI_RES_MTP.bin
+HKR,Resources,"BinaryPathAlt", %REG_SZ%, %13%\CAMI_RES_MTP_ALT.bin       ; Alternative hardware resources
+
+[CameraAuxSensor_SysReg_QRD]
+;Image path for Camera bin files
+HKR,,"CameraImagesPath",%REG_SZ%,"%13%"
+HKR,Resources,"ScfgBinaryPath", %REG_SZ%, %13%\SCFG_AUX_QRD.bin
+HKR,Resources,"BinaryPath", %REG_SZ%, %13%\CAMI_RES_QRD.bin
+
+[CameraAuxSensor_SysReg_QRD_Pw]
+;Image path for Camera bin files
+HKR,,"CameraImagesPath",%REG_SZ%,"%13%"
+HKR,Resources,"ScfgBinaryPath", %REG_SZ%, %13%\SCFG_AUX_8340_QRD.bin
+HKR,Resources,"BinaryPath", %REG_SZ%, %13%\CAMI_RES_QRD.bin
+
+[PrivacyShutterSetting]
+HKR,,Luma,0x10001,15
+
+[CameraAUXSensor_AOS_ShareResource_Pw]
+HKR,,AosShareResource,0x00010001,1
+
+[CameraAUXSensor_AOS_ShareResource_QRD_Pw]
+HKR,,AosShareResource,0x00010001,0
+
+[Strings]
+
+QC                         = "Qualcomm Incorporated"
+CameraAuxSensor.DeviceDesc = "Qualcomm(R) Spectra(TM) 695 ISP Camera Auxiliary Sensor Device"
+CameraAuxSensor.SVCDESC    = "Qualcomm(R) Spectra(TM) 695 ISP Camera Auxiliary Sensor Device"
+ClassName                  = "Qualcomm Camera Auxiliary Sensor Device"
+Desc_x860                  = "Qualcomm Camera Auxiliary Sensor Installation Disk"
+
+;Non-localizable Strings
+REG_SZ                 = 0x00000000

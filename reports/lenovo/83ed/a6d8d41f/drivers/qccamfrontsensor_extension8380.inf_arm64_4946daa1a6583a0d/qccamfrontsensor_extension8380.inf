@@ -1,0 +1,221 @@
+;/*++
+;
+;Copyright (c) 2014, 2017-2023  QualComm Corporation
+;
+;Module Name:
+;    qccamfrontsensor8380.INF
+;
+;Abstract:
+;    INF file for installing the Driver Frameworks Camera Sensor Driver
+;
+;Reference:
+; https://docs.microsoft.com/en-us/windows-hardware/drivers/install/inf-copyfiles-directive
+; https://docs.microsoft.com/en-us/windows-hardware/drivers/install/using-dirids
+;--*/
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class=Extension
+ClassGUID={e2f84ce7-8efa-411c-aa69-97454ca4cb57}
+ExtensionId={A882D99B-2BB1-484C-B438-A24B8B506686}
+Provider    = %QC%
+DriverVer = 11/17/2025,1.0.3921.7219
+CatalogFile = qccamfrontsensor_extension8380.cat
+PnpLockDown = 1
+
+; ================= Class section =====================
+[SourceDisksNames]
+;
+; A SourceDisksNames section identifies the distribution disks or CD-ROM discs that contain
+; the source files to be transferred to the target computer during installation.
+;
+; diskid = disk-description[,[tag-or-cab-file],[unused],[path],[flags][,tag-file]]
+;
+; If the path value is omitted from an entry, files are assumed to be in the 
+; installation root of the distribution disk.
+;
+1 = %Desc_x860%
+
+[SourceDisksFiles]
+;
+; filename=diskid[,[ subdir][,size]]
+; if no path directory was specified, in the installation root.
+;
+; com.qti.sensormodule.sunny_imx688.bin        = 1       ; Driver binary file for Hamoa (8380)
+																											   
+com.qti.sensormodule.chicony_ov02c10.bin     = 1       ; Driver binary file for alternative front camera
+																											   
+; com.qti.tuned.ofilm_imx688.bin               = 1       ; Tuning binary file for FFC
+com.qti.tuned.chicony_ov02c10.bin            = 1       ; Tuning binary file for FFC
+com.qti.tuned.default.bin                           = 1       ; Default tuning binary file
+SCFG_FRONT_MTP.bin                                  = 1       ; Default asl binary for sensor configuration
+SCFG_FRONT_COMBO_MTP.bin                            = 1       ; Default asl binary for sensor configuration
+SCFG_FRONT_QRD.bin                                  = 1       ; Default asl binary for sensor configuration
+SCFG_FRONT_D2L_QRD.bin                              = 1       ; Default asl binary for sensor configuration
+SCF1_FRONT_MTP.bin                                  = 1       ; DC sensor configuration 
+CAMF_RES_MTP.bin                                    = 1       ; Resource binary file
+CAMF_RES_MTP_Pw.bin                                 = 1       ; Resource binary file
+CAMF_RES_QRD.bin                                    = 1       ; Resource binary file
+com.qti.sensormodule.tpg.bin                        = 1       ; TPG Binary file
+
+[DestinationDirs]
+;
+; [DefaultDestDir=dirid[,subdir]]
+; [file-list-section=dirid[,subdir]]... 
+; DIRIDs: 11, System directory; 12, Drivers directory
+;
+DefaultDestDir          = 13
+Binary_CopyFiles        = 13
+Binary_CopyFiles_Pw     = 13
+Binary_CopyFiles_QRD    = 13
+Binary_CopyFiles_QRD_Pw = 13
+
+[Binary_CopyFiles]
+; com.qti.sensormodule.sunny_imx688.bin                   ; Driver binary file for Hamoa (8380)
+; com.qti.tuned.ofilm_imx688.bin                          ; Tuning binary file for FFC 
+com.qti.tuned.default.bin                               ; Default tuning binary file
+SCF1_FRONT_MTP.bin                                      ; Alternative resource binary file for DC
+SCFG_FRONT_MTP.bin                                      ; Default asl binary for sensor configuration
+CAMF_RES_MTP.bin                                        ; Resource binary file
+com.qti.sensormodule.tpg.bin                            ; TPG Binary file
+
+[Binary_CopyFiles_Pw]
+com.qti.sensormodule.chicony_ov02c10.bin                ; Driver binary file for Hamoa (8380)
+com.qti.tuned.chicony_ov02c10.bin                       ; Tuning binary file for FFC
+com.qti.tuned.default.bin                               ; Default tuning binary file
+SCF1_FRONT_MTP.bin                                      ; Alternative resource binary file for DC
+SCFG_FRONT_COMBO_MTP.bin                                ; Default asl binary for sensor configuration
+CAMF_RES_MTP_Pw.bin                                     ; Resource binary file
+com.qti.sensormodule.tpg.bin                            ; TPG Binary file
+
+[Binary_CopyFiles_QRD]
+com.qti.tuned.default.bin                               ; Default tuning binary file
+com.qti.sensormodule.chicony_ov02c10.bin                ; Driver binary file for Hamoa (8380)
+com.qti.tuned.chicony_ov02c10.bin                       ; Tuning binary file for FFC
+SCFG_FRONT_QRD.bin                                      ; Default asl binary for sensor configuration
+CAMF_RES_QRD.bin                                        ; Resource binary file
+
+[Binary_CopyFiles_QRD_Pw]
+com.qti.tuned.default.bin                               ; Default tuning binary file
+com.qti.sensormodule.chicony_ov02c10.bin                ; Driver binary file for Hamoa (8380)
+com.qti.tuned.chicony_ov02c10.bin                           ; Tuning binary file for FFC
+SCFG_FRONT_D2L_QRD.bin                                  ; Default asl binary for sensor configuration
+CAMF_RES_QRD.bin                                        ; Resource binary file
+
+;*****************************************
+; Camera Sensor  Install Section
+;*****************************************
+[Manufacturer]
+%QC%=QC, NTARM64.10.0...16299
+
+
+[QC.NTARM64.10.0...16299]
+%CameraFrontSensor.DeviceDesc% = CameraFrontSensor_Device, ACPI\VEN_QCOM&DEV_0C06&SUBSYS_IDP08380
+%CameraFrontSensor.DeviceDesc% = CameraFrontSensor_Device, ACPI\VEN_QCOM&DEV_0C06&SUBSYS_IDPS8380
+%CameraFrontSensor.DeviceDesc% = CameraFrontSensor_Device_QRD, ACPI\VEN_QCOM&DEV_0C06&SUBSYS_CRD08380
+
+%CameraFrontSensor.DeviceDesc% = CameraFrontSensor_Device_Pw, ACPI\VEN_QCOM&DEV_0C06&SUBSYS_IDP08380&REV_0001
+%CameraFrontSensor.DeviceDesc% = CameraFrontSensor_Device_Pw, ACPI\VEN_QCOM&DEV_0C06&SUBSYS_IDPS8380&REV_0001
+%CameraFrontSensor.DeviceDesc% = CameraFrontSensor_Device_QRD_Pw, ACPI\VEN_QCOM&DEV_0C06&SUBSYS_CRD08380&REV_0001
+
+[MFHDRSupportInfo]
+HKR,,MFHDRSupported,0x10001,1
+
+[ViullInfo]
+HKR,,ViullEnabled,0x10001,0
+
+[MMFFrameLightInfo]
+HKR,,MultiframeNormalLightGain,0x10001,1
+HKR,,MultiframeNormalLightNumFrames,0x10001,3
+HKR,,MultiframeLowLightGain,0x10001,8
+HKR,,MultiframeLowLightNumFrames,0x10001,8
+HKR,,AdrcBasedSelection,0x10001,0
+HKR,,MaxMmfFrameSupported,0x10001,8
+
+[Drivers_Dir]
+
+[Drivers_Dir_QRD]
+
+[CameraFrontSensor_Device.NT]
+CopyFiles       = Drivers_Dir                   ; copy system file(s)
+CopyFiles       = Binary_CopyFiles              ; copy binary files
+
+[CameraFrontSensor_Device.NT.HW]
+AddReg = CameraFrontSensor_SysReg,CameraFrontSensor_AOS_Capability,MFHDRSupportInfo,MMFFrameLightInfo,ViullInfo
+
+[CameraFrontSensor_Device_QRD.NT]
+CopyFiles       = Drivers_Dir_QRD                   ; copy system file(s)
+CopyFiles       = Binary_CopyFiles_QRD              ; copy binary files
+
+[CameraFrontSensor_Device_QRD.NT.HW]
+AddReg = CameraFrontSensor_SysReg_QRD,CameraFrontSensor_AOS_Capability_QRD,MFHDRSupportInfo,MMFFrameLightInfo,ViullInfo
+
+
+[CameraFrontSensor_Device_Pw.NT]
+CopyFiles       = Drivers_Dir                   ; copy system file(s)
+CopyFiles       = Binary_CopyFiles_Pw           ; copy binary files
+
+[CameraFrontSensor_Device_Pw.NT.HW]
+AddReg = CameraFrontSensor_SysReg_Pw,CameraFrontSensor_AOS_Capability_Pw,MFHDRSupportInfo,MMFFrameLightInfo,ViullInfo
+
+[CameraFrontSensor_Device_QRD_Pw.NT]
+CopyFiles       = Drivers_Dir_QRD                   ; copy system file(s)
+CopyFiles       = Binary_CopyFiles_QRD_Pw           ; copy binary files
+
+[CameraFrontSensor_Device_QRD_Pw.NT.HW]
+AddReg = CameraFrontSensor_SysReg_QRD_Pw,CameraFrontSensor_AOS_Capability_QRD,MFHDRSupportInfo,MMFFrameLightInfo,ViullInfo
+
+
+[CameraFrontSensor_SysReg]
+;Image path for Camera bin files
+HKR,,"CameraImagesPath",%REG_SZ%,"%13%"
+HKR,Resources,"ScfgBinaryPath", %REG_SZ%, %13%\SCFG_FRONT_MTP.bin
+HKR,Resources,"BinaryPath", %REG_SZ%, %13%\CAMF_RES_MTP.bin
+
+[CameraFrontSensor_SysReg_Pw]
+;Image path for Camera bin files
+HKR,,"CameraImagesPath",%REG_SZ%,"%13%"
+HKR,Resources,"ScfgBinaryPath", %REG_SZ%, %13%\SCFG_FRONT_COMBO_MTP.bin
+HKR,Resources,"BinaryPath", %REG_SZ%, %13%\CAMF_RES_MTP_Pw.bin
+
+[CameraFrontSensor_SysReg_QRD]
+;Image path for Camera bin files
+HKR,,"CameraImagesPath",%REG_SZ%,"%13%"
+HKR,Resources,"ScfgBinaryPath", %REG_SZ%, %13%\SCFG_FRONT_QRD.bin
+HKR,Resources,"BinaryPath", %REG_SZ%, %13%\CAMF_RES_QRD.bin
+
+[CameraFrontSensor_SysReg_QRD_Pw]
+;Image path for Camera bin files
+HKR,,"CameraImagesPath",%REG_SZ%,"%13%"
+HKR,Resources,"ScfgBinaryPath", %REG_SZ%, %13%\SCFG_FRONT_D2L_QRD.bin
+HKR,Resources,"BinaryPath", %REG_SZ%, %13%\CAMF_RES_QRD.bin
+
+[CameraFrontSensor_AOS_Capability]
+HKR,,AosCapability,0x00010001,1
+HKR,,AosSensorName,,"imx688"
+HKR,,AosSensorId,0x00010001,2
+HKR,,HorizontalViewAngle,0x00010001,62
+
+[CameraFrontSensor_AOS_Capability_Pw]
+HKR,,AosCapability,0x00010001,1
+HKR,,AosSensorName,,"ov08x"
+HKR,,AosSensorId,0x00010001,3
+HKR,,FDDelivery,0x00010001,1
+HKR,,HorizontalViewAngle,0x00010001,87
+
+[CameraFrontSensor_AOS_Capability_QRD]
+HKR,,AosCapability,0x00010001,1
+HKR,,AosSensorName,,"ov02c10"
+HKR,,AosSensorId,0x00010001,2
+HKR,,FDDelivery,0x00010001,1
+HKR,,HorizontalViewAngle,0x00010001,87
+
+[Strings]
+QC                              = "Qualcomm Incorporated"                                      
+CameraFrontSensor.DeviceDesc    = "Qualcomm(R) Spectra(TM) 695 ISP Camera Front Sensor Device"
+CameraFrontSensor.SVCDESC       = "Qualcomm(R) Spectra(TM) 695 ISP Camera Front Sensor Device"
+ClassName                       = "Qualcomm Camera Front Sensor Device"
+Desc_x860                       = "Qualcomm Camera Front Sensor Installation Disk"
+
+;Non-localizable Strings
+REG_SZ                 = 0x00000000

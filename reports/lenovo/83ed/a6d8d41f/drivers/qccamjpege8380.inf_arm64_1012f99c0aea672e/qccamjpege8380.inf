@@ -1,0 +1,142 @@
+;;/*++
+;
+;Copyright (c) 2010-2019,2021  QualComm Corporation
+;
+;Module Name:
+;    qccamjpege8380.INF
+;
+;Abstract:
+;    INF file for installing the Driver Frameworks Camera JPEG Encoder Driver
+;
+;--*/
+
+[Version]
+Signature="$WINDOWS NT$"
+Class=Camera
+ClassGuid={ca3e7ab9-b4c3-4ae6-8251-579ef933890f}
+Provider=%QC%
+DriverVer = 11/17/2025,1.0.3921.7219
+CatalogFile=qccamjpege8380.cat
+PnpLockDown = 1
+
+; ================= Class section =====================
+[SourceDisksNames]
+;
+; A SourceDisksNames section identifies the distribution disks or CD-ROM discs that contain
+; the source files to be transferred to the target computer during installation.
+;
+; diskid = disk-description[,[tag-or-cab-file],[unused],[path],[flags][,tag-file]]
+;
+; If the path value is omitted from an entry, files are assumed to be in the 
+; installation root of the distribution disk.
+;
+0 = %DiskId%
+
+[DestinationDirs]
+;
+; [DefaultDestDir=dirid[,subdir]]
+; [file-list-section=dirid[,subdir]]... 
+; DIRIDs: 11, System directory; 12, Drivers directory
+;
+Driver_Store_Dir = 13
+DefaultDestDir   = 13
+QCWic.Files      = 13
+
+[SourceDisksFiles]
+;
+; filename=diskid[,[ subdir][,size]]
+; if no path directory was specified, in the installation root.
+;
+qccamjpege8380.sys      = 0
+QcWICEncoder8380.dll    = 0
+C0MD.bin                      = 0             ; PEP Resource binary file for Jpeg
+C0PF.bin                      = 0             ; PState-BW-Mapping binary file for Jpeg
+
+[Driver_Store_Dir]
+C0MD.bin      ; PEP Resource binary file for Jpeg
+C0PF.bin      ; PState-BW-Mapping binary file for Jpeg
+
+;*****************************************
+; Camera JPEG Encoder Install Section
+;*****************************************
+[Manufacturer]
+%QC% = QC, NTARM64.10.0...16299
+
+; Decorated model section take precedence over undecorated 
+; ones on XP and later.
+[QC.NTARM64.10.0...16299]
+%JpegE.DeviceDesc% = CameraJpegE_Device, ACPI\QCOM0C33
+
+[CameraJpegE_Device.NT]
+CopyFiles   = Drivers_Dir, QCWic.Files, Driver_Store_Dir
+AddProperty = WDTFSOCDeviceCategory
+Reboot
+
+[Drivers_Dir]
+qccamjpege8380.sys
+
+[QCWic.Files]
+QcWICEncoder8380.dll
+
+[WDTFSOCDeviceCategory]
+{5D078032-6378-437B-8DA5-9B32B7CA3FDD},2,7,,0
+
+[FilePathSettings]                                                       <---- This is the registry key pointing to resource binary file
+HKR,Resources,"BinaryPath", %REG_SZ%, "%13%\C0MD.bin"
+HKR,Resources,"PerfBinaryPath", %REG_SZ%, "%13%\C0PF.bin"
+
+[CameraJpegE_Device.NT.HW]
+AddReg = CameraJpegE_Device_Security_Reg, CameraJpegE_Device_ACL, WicRegistration, FilePathSettings
+ 
+[CameraJpegE_Device_Security_Reg]
+HKR,,DeviceCharacteristics,0x10001,0x100
+
+[CameraJpegE_Device_ACL]
+HKR,,Security,,"D:P(A;;GA;;;BA)(A;;GA;;;SY)"
+
+[WicRegistration]
+; system32
+; QcWicEncoder and Postproc registry settings
+HKLM, SOFTWARE\Classes\CLSID\{68ED5C62-F534-4979-B2B3-686A12B2B34C},                    ,%REG_SZ%,"MFT"
+HKLM, SOFTWARE\Classes\CLSID\{68ED5C62-F534-4979-B2B3-686A12B2B34C}\InprocServer32,     ,%REG_EXPAND_SZ%,"%13%\QcWICEncoder8380.dll"
+HKLM, SOFTWARE\Classes\CLSID\{68ED5C62-F534-4979-B2B3-686A12B2B34C}\InprocServer32,     ThreadingModel,,"Both"
+HKLM, SOFTWARE\Classes\WowAA32Node\CLSID\{68ED5C62-F534-4979-B2B3-686A12B2B34C},                    ,%REG_SZ%,"MFT"
+HKLM, SOFTWARE\Classes\WowAA32Node\CLSID\{68ED5C62-F534-4979-B2B3-686A12B2B34C}\InprocServer32,     ThreadingModel,,"Both"
+
+[CameraJpegE_Device.NT.Interfaces]
+AddInterface = {D671C0E4-BB60-4104-A402-9A9C1BECFE4C},JpegKMD_Encoder,AddInterfaceSection
+AddInterface = {A434C8EA-75E6-4B55-AE87-88FFC34F6E20},JpegKMD_DMA,AddInterfaceSection
+
+[AddInterfaceSection]
+AddProperty = AddInterfaceSection.AddProps
+
+[AddInterfaceSection.AddProps]
+; DEVPKEY_DeviceInterface_UnrestrictedAppCapabilities
+{026e516e-b814-414b-83cd-856d6fef4822},8,0x2012,,"Webcam"
+
+;-------------- Service installation
+[CameraJpegE_Device.NT.Services]
+AddService = JpegE,%SPSVCINST_ASSOCSERVICE%, JpegE_Service_Inst
+
+; -------------- Jpeg Encoder driver install sections
+[JpegE_Service_Inst]
+DisplayName    = %JpegE.SVCDESC%
+ServiceType    = 1               ; SERVICE_KERNEL_DRIVER
+StartType      = 3               ; SERVICE_DEMAND_START 
+ErrorControl   = 1               ; SERVICE_ERROR_NORMAL
+ServiceBinary  = %13%\qccamjpege8380.sys
+
+[Strings]
+SPSVCINST_ASSOCSERVICE= 0x00000002
+QC               = "Qualcomm"
+MSFT             = "Microsoft"
+JpegE.SVCDESC    = "Qualcomm(R) Spectra(TM) 695 ISP Camera JPEG Encoder Device"
+ClassName        = "Qualcomm Camera JPEG Encoder Driver"
+JpegE.DeviceDesc = "Qualcomm(R) Spectra(TM) 695 ISP Camera JPEG Encoder Device"
+DiskId           = "Qualcomm Camera JPEG Encoder Device Installation Disk"
+
+REG_SZ        = 0x00000000
+REG_MULTI_SZ  = 0x00010000
+REG_EXPAND_SZ = 0x00020000
+REG_DWORD     = 0x00010001
+REG_BINARY    = 0x00000001
