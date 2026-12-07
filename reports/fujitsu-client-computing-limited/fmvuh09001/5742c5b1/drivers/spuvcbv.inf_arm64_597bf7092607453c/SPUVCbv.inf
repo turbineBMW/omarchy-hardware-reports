@@ -1,0 +1,134 @@
+; Localized     08/01/2025 10:00 (GMT+08:00) 5.1.9.1  SPUVCbv1.inf 
+; Video Capture Driver installation information 
+; Copyright (c) 2012-2019 Sunplus Innovation Tech 
+; Manufacturer: Sunplus Innovation Tech
+
+[OEMInf]
+VerifyMark="SunplusIT FJ Camera"
+
+[Version]
+signature="$CHICAGO$"
+Class=Camera
+ClassGuid={ca3e7ab9-b4c3-4ae6-8251-579ef933890f}
+Provider=%ProviderName%
+DriverVer=08/01/2025,5.1.9.1
+CatalogFile=SPUVCB.cat
+PnpLockDown = 1
+
+[SourceDisksNames]
+1 = %DiskName%,,,""
+
+[SourceDisksFiles]
+SPITDevMftARM64.dll =1
+
+[DestinationDirs]
+SPIT.CopyDmftARM64 = 11
+
+[SPIT.CopyDmftARM64]
+SPITDevMftARM64.dll
+
+[ControlFlags]
+ExcludeFromSelect=*
+
+; =================== Table of content =========================
+
+[Manufacturer]
+%Chicony.MfgName%=Chicony.Section,NTarm64.10.0...26100
+
+; =================== Sunplus ==================================
+
+[Chicony.Section.NTarm64.10.0...26100]
+%CAMERA.DeviceDesc%=SPUVCb.Device,USB\VID_04F2&PID_B7CB&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device,USB\VID_04F2&PID_B835&MI_00
+%CAMERA.DeviceDesc2%=SPUVCb.Device,USB\VID_04F2&PID_B81D&MI_00
+
+;==========================================================================
+; USB 2.0 Camera
+;==========================================================================
+[SPUVCb.Device.NTarm64]
+Include   = usbvideo.inf
+Needs     = usbvideo.NT
+CopyFiles = SPIT.CopyDmftARM64
+AddReg    = SPITDMFT_RegisterDlls_ARM64
+PreferDeviceInfo=1
+
+[SPITDMFT_RegisterDlls_ARM64]
+HKCR,CLSID\%SPIT_DMFT_GUID%,,,%SPID_DMFT_DESCRIPTOR%
+HKCR,CLSID\%SPIT_DMFT_GUID%\InprocServer32,,0x00020000,%SPID_DMFT_NAMEARM64%
+HKCR,CLSID\%SPIT_DMFT_GUID%\InprocServer32,ThreadingModel,,Both
+
+;---------------------------------------------------------------
+
+[SPUVCb.Device.NTarm64.Services]
+include     = usbvideo.inf
+needs       = USBVideo.NT.Services
+
+;---------------------------------------------------------------
+
+[SPUVCb.Device.NTarm64.HW]
+Include = usbvideo.inf
+Needs = usbvideo.NT.HW
+AddReg = SPUVCB.HW.AddReg
+
+[SPUVCB.HW.AddReg]
+HKR,,EnableDshowRedirection,0x00010001,0x00000001
+HKR,,UVC-FSColorInfoOverride,0x00010001,0x01050102
+
+; --------------------------------------------------------------
+
+[SPUVCb.Device.NTarm64.Interfaces]
+include    = usbvideo.inf
+needs      = USBVideo.NT.Interfaces
+AddInterface=%KSCATEGORY_CAPTURE%,"GLOBAL",SPUVCB.VideoCapture,
+AddInterface=%KSCATEGORY_VIDEO%,"GLOBAL",SPUVCB.VideoCapture,
+AddInterface=%KSCATEGORY_VIDEO_CAMERA%,"GLOBAL",SPUVCB.VideoCapture,
+
+[SPUVCB.VideoCapture]
+AddReg=SPUVCB.VideoCapture.AddReg
+
+[SPUVCB.VideoCapture.AddReg]
+HKR,,CameraDeviceMftClsidChain,0x00010000,%MS_DMFT0_CHAIN_GUID%,%SPIT_DMFT_GUID%
+HKR,,MJPGTranslationSubtype,,"YUY2"
+HKR,,FSColorInfoOverride,0x00010001,0x01050102
+
+;---------------------------------------------------------------
+
+[SPUVCb.Device.NTarm64.Wdf]
+include     = usbvideo.inf
+needs       = USBVideo.NT.Wdf
+KmdfService=WdmCompanionFilter, WdmCompanionFilter_KmdfSvcSect
+UmdfService = SecureUSBVideo, SecureUSBVideo_UmdfSvcSect
+CompanionConfiguration = WdmCompanionFilter, WdmCompanionFilter_CompanionSect
+
+[WdmCompanionFilter_CompanionSect]
+CompanionServices = SecureUSBVideo
+
+[WdmCompanionFilter_KmdfSvcSect]
+KmdfLibraryVersion = %KMDF_VERSION%
+
+[SecureUSBVideo_UmdfSvcSect]
+UmdfLibraryVersion = %UMDF_VERSION%
+ServiceBinary = %12%\UMDF\SecureUSBVideo.dll
+ServiceType = SecureCompanion ; allowed options are: Driver (default), SecureCompanion, NonSecureCompanion
+TrustletIdentity = 4096          ; required if it is SecureCompanion
+
+;---------------------------------------------------------------
+
+[Strings]
+ProviderName      = "SunplusIT"
+Chicony.MfgName   = "Chicony"
+DiskName          = "USB WebCam Driver Install Disk"
+CAMERA.DeviceDesc = "FJ Camera"
+CAMERA.DeviceDesc2= "Integrated Camera"
+
+KSCATEGORY_CAPTURE       = "{65E8773D-8F56-11D0-A3B9-00A0C9223196}"
+KSCATEGORY_VIDEO         = "{6994AD05-93EF-11D0-A3CC-00A0C9223196}"
+KSCATEGORY_VIDEO_CAMERA  = "{E5323777-F976-4f5b-9B55-B94699C46E44}"
+
+SPIT_DMFT_GUID           = "{55DF2DA5-6817-486f-933B-2324858CAE30}"
+SPID_DMFT_DESCRIPTOR     = "SunplusIT Camera Device MFT"
+SPID_DMFT_NAMEARM64      = "%SystemRoot%\system32\SpITDevMftARM64.dll"
+MS_DMFT0_CHAIN_GUID      = "{3D096DDE-8971-4AD5-98F9-C74F56492630}"
+
+KMDF_VERSION=1.23.0
+UMDF_VERSION=2.23.0
