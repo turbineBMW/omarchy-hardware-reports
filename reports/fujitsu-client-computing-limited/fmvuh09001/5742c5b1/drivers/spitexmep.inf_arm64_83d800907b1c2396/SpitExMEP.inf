@@ -1,0 +1,61 @@
+; Localized     05/27/2025 15:00 (GMT+08:00) 2.0.9.3 SpitExMEP.inf 
+; Video Capture Driver installation information 
+; Copyright (c) Sunplus Innovation Tech 
+; Manufacturer: Sunplus Innovation Tech
+
+[Version]
+signature="$CHICAGO$"
+Class= Extension
+ClassGuid = {e2f84ce7-8efa-411c-aa69-97454ca4cb57}
+ExtensionId={7A5554DB-040F-421E-AC4A-0B5F6484FD93}
+Provider=%ProviderName%
+DriverVer=05/27/2025,2.0.9.3
+CatalogFile=SpitExMEP.cat
+
+[Manufacturer]
+%SunplusIT.MfgName%=SunplusIT.Section,NTamd64,NTARM64
+
+[SunplusIT.Section.NTamd64]
+%CAMERA.DeviceDesc%=SPUVCb.Device,USB\VID_04F2&PID_B7CB&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device,USB\VID_04F2&PID_B81D&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device,USB\VID_04F2&PID_B835&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device,USB\VID_04F2&PID_B79B&MI_00
+
+[SunplusIT.Section.NTarm64]
+%CAMERA.DeviceDesc%=SPUVCb.Device,USB\VID_04F2&PID_B7CB&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device,USB\VID_04F2&PID_B81D&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device,USB\VID_04F2&PID_B835&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device,USB\VID_04F2&PID_B79B&MI_00
+
+;----------------------------------------------------------------------------------
+
+[SPUVCb.Device.NT]
+PreferDeviceInfo=1
+
+;----------------------------------------------------------------------------------
+
+[SPUVCb.Device.NT.HW]
+
+;----------------------------------------------------------------------------------
+
+[SPUVCb.Device.NT.Interfaces]
+AddInterface=%KSCATEGORY_CAPTURE%,"GLOBAL",SPUVCB.RGB.VideoCapture
+AddInterface=%KSCATEGORY_VIDEO%,"GLOBAL",SPUVCB.RGB.VideoCapture
+AddInterface=%KSCATEGORY_VIDEO_CAMERA%,"GLOBAL",SPUVCB.RGB.VideoCapture
+
+[SPUVCB.RGB.VideoCapture]
+AddReg=SPUVCB.RGB.VideoCapture.AddReg
+
+[SPUVCB.RGB.VideoCapture.AddReg]
+HKR,,FSMEnableMsEffects,0x00010001,0x00000001
+
+;----------------------------------------------------------------------------------
+
+[Strings]
+ProviderName      = "SunplusIT"
+SunplusIT.MfgName = "SunplusIT"
+CAMERA.DeviceDesc = "USB Camera"
+
+KSCATEGORY_CAPTURE       = "{65E8773D-8F56-11D0-A3B9-00A0C9223196}"
+KSCATEGORY_VIDEO         = "{6994AD05-93EF-11D0-A3CC-00A0C9223196}"
+KSCATEGORY_VIDEO_CAMERA  = "{E5323777-F976-4f5b-9B55-B94699C46E44}"
