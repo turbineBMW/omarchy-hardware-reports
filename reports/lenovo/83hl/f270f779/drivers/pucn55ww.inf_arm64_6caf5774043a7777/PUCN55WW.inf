@@ -1,0 +1,55 @@
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = Firmware
+ClassGuid   = {f2e7dd72-6468-4e36-b6f1-6488f42c1b52}
+Provider    = %Provider%
+DriverVer   = 09/09/2026,1.55.00.00
+PnpLockdown = 1
+CatalogFile = PUCN55WW.cat
+
+;[TargetComputers]
+;{30b031c0-9de7-5d31-a61c-dee772871b7d}
+; /mfg "LENOVO" /product "81JL"
+
+[Manufacturer]
+%MfgName% = Firmware,NTarm64.10.0...26100
+
+[Firmware.NTarm64.10.0...26100]
+%FirmwareDesc% = Firmware_Install,UEFI\RES_{6C358F1F-7F20-449C-AC1A-DB7733F650EB}
+
+[Firmware_Install.NT]
+CopyFiles = Firmware_CopyFiles
+
+[Firmware_Install.NT.Services]
+AddService=,2
+
+[Firmware_CopyFiles]
+PUCN55WW.bin
+
+[Firmware_Install.NT.Hw]
+AddReg = Firmware_AddReg.Hw
+
+[Firmware_AddReg.Hw]
+HKR,,FirmwareId,,{6C358F1F-7F20-449C-AC1A-DB7733F650EB}
+HKR,,FirmwareVersion,%REG_DWORD%,0x37
+HKR,,FirmwareFilename,,%13%\PUCN55WW.bin
+
+[SourceDisksNames]
+1 = %DiskName%
+
+[SourceDisksFiles]
+PUCN55WW.bin = 1
+
+[DestinationDirs]
+DefaultDestDir = 13
+
+[Strings]
+; localizable
+Provider     = "Lenovo Ltd."
+MfgName      = "Lenovo Ltd."
+FirmwareDesc = "Lenovo UEFI System Firmware 1.55"
+DiskName     = "Firmware Update"
+
+; non-localizable
+REG_DWORD     = 0x00010001
