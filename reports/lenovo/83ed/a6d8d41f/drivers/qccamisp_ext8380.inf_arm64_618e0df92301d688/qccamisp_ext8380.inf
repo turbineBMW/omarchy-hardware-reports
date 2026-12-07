@@ -1,0 +1,128 @@
+;/*++
+;
+;Copyright (c) 2019-2022  QualComm Corporation
+;
+;Module Name:
+;    qccamisp_ext8380.INF
+;
+;Abstract:
+;    INF file for installing the Driver Frameworks Camera Sensor Driver
+;
+;Reference:
+; https://docs.microsoft.com/en-us/windows-hardware/drivers/install/inf-copyfiles-directive
+; https://docs.microsoft.com/en-us/windows-hardware/drivers/install/using-dirids
+; https://msdn.microsoft.com/en-us/library/dn756642(v=vs.85).aspx
+;--*/
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class=Extension
+ClassGUID={e2f84ce7-8efa-411c-aa69-97454ca4cb57}
+ExtensionId={A882D99B-2BB1-484C-B438-A24B8B506686}
+Provider    = %QC%
+DriverVer = 11/17/2025,1.0.3921.7219
+CatalogFile = qccamisp_ext8380.cat
+PnpLockDown = 1
+
+; ================= Class section =====================
+[SourceDisksNames]
+;
+; A SourceDisksNames section identifies the distribution disks or CD-ROM discs that contain
+; the source files to be transferred to the target computer during installation.
+;
+; diskid = disk-description[,[tag-or-cab-file],[unused],[path],[flags][,tag-file]]
+;
+; If the path value is omitted from an entry, files are assumed to be in the 
+; installation root of the distribution disk.
+;
+1=%DiskId%
+
+[SourceDisksFiles]
+;
+; filename=diskid[,[ subdir][,size]]
+; if no path directory was specified, in the installation root.
+;
+C2MD.bin  = 1             ; PEP Resource binary file for ISP
+C2PD.bin  = 1             ; PEP Resource binary file for ISP
+CIPF.bin  = 1             ; PState-BW-Mapping binary file for ISP
+CIPA.bin  = 1             ; PState-BW-Mapping binary file for ISP
+IRS1.bin =1;
+IRS2.bin =1;
+IRS3.bin =1;
+IRP1.bin =1;
+IRP2.bin =1;
+IRP3.bin =1;
+
+[DestinationDirs]
+;
+; [DefaultDestDir=dirid[,subdir]]
+; [file-list-section=dirid[,subdir]]... 
+; DIRIDs: 11, System directory; 12, Drivers directory
+;
+Driver_Store_Dir=13
+Driver_Store_Dir_Pw=13
+
+[Driver_Store_Dir]
+C2MD.bin      ; PEP Resource binary file for ISP
+CIPF.bin      ; PState-BW-Mapping binary file for ISP
+IRS1.bin;
+IRS2.bin;
+IRS3.bin;
+
+[Driver_Store_Dir_Pw]
+C2PD.bin      ; PEP Resource binary file for ISP
+CIPA.bin      ; PState-BW-Mapping binary file for ISP
+IRP1.bin;
+IRP2.bin;
+IRP3.bin;
+
+;*****************************************
+; Camera Sensor  Install Section
+;*****************************************
+[Manufacturer]
+%QC%=QC, NTARM64.10.0...16299
+
+
+[QC.NTARM64.10.0...16299]
+%ISP.DeviceDesc%=CameraISP_Device, ACPI\VEN_QCOM&DEV_0C25
+%ISP.DeviceDesc%=CameraISP_Device_Pw, ACPI\VEN_QCOM&DEV_0C25&REV_0001
+
+[FilePathSettings]                                                       <---- This is the registry key pointing to resource binary file
+HKR,Resources,"BinaryPath", %REG_SZ%, "%13%\C2MD.bin"
+HKR,Resources,"PerfBinaryPath", %REG_SZ%, "%13%\CIPF.bin"
+HKR,Resources,"IRS1Path", %REG_SZ%, "%13%\IRS1.bin"
+HKR,Resources,"IRS2Path", %REG_SZ%, "%13%\IRS2.bin"
+HKR,Resources,"IRS3Path", %REG_SZ%, "%13%\IRS3.bin"
+
+[FilePathSettings_Pw]                                                       <---- This is the registry key pointing to resource binary file
+HKR,Resources,"BinaryPath", %REG_SZ%, "%13%\C2PD.bin"
+HKR,Resources,"PerfBinaryPath", %REG_SZ%, "%13%\CIPA.bin"
+HKR,Resources,"IRS1Path", %REG_SZ%, "%13%\IRP1.bin"
+HKR,Resources,"IRS2Path", %REG_SZ%, "%13%\IRP2.bin"
+HKR,Resources,"IRS3Path", %REG_SZ%, "%13%\IRP3.bin"
+
+[CameraISP_Device.NT]
+CopyFiles  = Driver_Store_Dir              ; copy binary files
+
+[CameraISP_Device_Pw.NT]
+CopyFiles  = Driver_Store_Dir_Pw              ; copy binary files
+
+
+[CameraISP_Device.NT.HW]
+AddReg = FilePathSettings
+
+[CameraISP_Device_Pw.NT.HW]
+AddReg = FilePathSettings_Pw
+
+[Strings]
+
+QC = "Qualcomm"
+MSFT = "Microsoft"
+ISP.SVCDESC= "Qualcomm(R) Spectra(TM) 695 ISP Camera Device"
+ClassName= "Qualcomm Camera ISP Driver"
+ISP.DeviceDesc = "Qualcomm(R) Spectra(TM) 695 ISP Camera Device"
+DiskId = "Qualcomm Camera ISP Installation Disk"
+
+
+;Non-localizable Strings
+REG_SZ                 = 0x00000000

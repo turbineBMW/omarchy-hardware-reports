@@ -1,0 +1,1480 @@
+;/*++
+;
+;Copyright (c) 2020-2023 by Qualcomm Technologies, Inc. All Rights Reserved.
+;
+;Module Name:
+;    qcSensorsConfigCRD.inf 
+;
+;Abstract:
+;    Extension INF file for installing device specific configuration
+;
+;--*/
+[Version]
+Signature = "$WINDOWS NT$"
+Class = Extension
+ClassGuid = {e2f84ce7-8efa-411c-aa69-97454ca4cb57}
+Provider  = %QCOM%
+ExtensionId = {A882D99B-2BB1-484C-B438-A24B8B506686}
+DriverVer = 11/17/2025,1.0.3921.7219
+CatalogFile = qcSensorsConfigCRD8380.cat
+PnpLockDown = 1
+
+
+[DestinationDirs]
+ConfigFiles   = 	  13
+PlatCRDInfoFiles = 	  13
+PathConfigFile = 	  13
+System_Dir = 		  13
+NonConfigFiles =          13
+
+;[DestinationDirs.Security]
+;"D:(A;CI;GA;;;WD)"
+
+[SourceDisksNames]
+1 = %MediaDescription%
+
+[SourceDisksFiles]
+
+sns_reg_config = 1,
+
+
+soc_id = 1,
+revision = 1,
+platform_version = 1,
+platform_subtype_id = 1,
+platform_subtype = 1,
+hw_platform = 1,
+
+
+ov08x_3.pb = 1,
+ov08x_2.pb = 1,
+ov02c10_2.pb = 1,
+imx688_2.pb = 1,
+
+
+tmd2755.json = 1,
+stm_lid_angle.json = 1,
+sns_transport_ppe.json = 1,
+sns_tilt_to_wake.json = 1,
+sns_tilt_sw_enabled.json = 1,
+sns_tilt_sw_disabled.json = 1,
+sns_tilt.json = 1,
+sns_smd.json = 1,
+sns_sim.json = 1,
+sns_rotv.json = 1,
+sns_rmd.json = 1,
+sns_mag_cal.json = 1,
+sns_gyro_cal.json = 1,
+sns_geomag_rv.json = 1,
+sns_fmv.json = 1,
+sns_dpc.json = 1,
+sns_distance_bound.json = 1,
+sns_direct_channel.json = 1,
+sns_diag_filter.json = 1,
+sns_device_orient.json = 1,
+sns_dae.json = 1,
+sns_cm.json = 1,
+sns_ccd.json = 1,
+sns_cal.json = 1,
+sns_aont.json = 1,
+sns_amd_sw_enabled.json = 1,
+sns_amd_sw_disabled.json = 1,
+sns_amd.json = 1,
+qsh_camera_ov08x_3.json = 1,
+qsh_camera_ov08x_2.json = 1,
+qsh_camera_ov02c10_2.json = 1,
+qsh_camera_imx688_2.json = 1,
+qsh_camera.json = 1,
+qsh_ble.json = 1,
+lsm6dsv_1_16g.json = 1,
+lsm6dsv_1.json = 1,
+lsm6dsv_0_16g.json = 1,
+lsm6dsv_0.json = 1,
+json.lst = 1,
+disable_mdsp_clients_cm.json = 1,
+default_sensors.json = 1,
+ak991x_dri_1.json = 1,
+ak991x_dri_0.json = 1,
+8380_qsh_ble_0.json = 1,
+8380_power_0.json = 1,
+8380_lps22df_0.json = 1,
+8380_irq.json = 1,
+8380_idp_tmd2755.json = 1,
+8380_idp_tcs3430_0.json = 1,
+8380_idp_tcs3408_0.json = 1,
+8380_idp_lsm6dsv_1.json = 1,
+8380_idp_lsm6dsv_0.json = 1,
+8380_idp_ak991x_1.json = 1,
+8380_idp_ak991x_0.json = 1,
+8380_dynamic_sensors.json = 1,
+8380_crd_tmd2755.json = 1,
+8380_crd_tcs3430_0.json = 1,
+8380_crd_tcs3408_0.json = 1,
+8380_crd_lsm6dsv_keyboard.json = 1,
+8380_crd_lsm6dsv_display.json = 1,
+8380_crd_ak991x_keyboard.json = 1,
+8380_crd_ak991x_display.json = 1,
+
+
+sns_reg_config = 1,
+
+
+soc_id = 1,
+revision = 1,
+platform_version = 1,
+platform_subtype_id = 1,
+platform_subtype = 1,
+hw_platform = 1,
+
+
+ov08x_3.pb = 1,
+ov08x_2.pb = 1,
+ov02c10_2.pb = 1,
+imx688_2.pb = 1,
+
+
+tmd2755.json = 1,
+stm_lid_angle.json = 1,
+sns_transport_ppe.json = 1,
+sns_tilt_to_wake.json = 1,
+sns_tilt_sw_enabled.json = 1,
+sns_tilt_sw_disabled.json = 1,
+sns_tilt.json = 1,
+sns_smd.json = 1,
+sns_sim.json = 1,
+sns_rotv.json = 1,
+sns_rmd.json = 1,
+sns_mag_cal.json = 1,
+sns_gyro_cal.json = 1,
+sns_geomag_rv.json = 1,
+sns_fmv.json = 1,
+sns_dpc.json = 1,
+sns_distance_bound.json = 1,
+sns_direct_channel.json = 1,
+sns_diag_filter.json = 1,
+sns_device_orient.json = 1,
+sns_dae.json = 1,
+sns_cm.json = 1,
+sns_ccd.json = 1,
+sns_cal.json = 1,
+sns_aont.json = 1,
+sns_amd_sw_enabled.json = 1,
+sns_amd_sw_disabled.json = 1,
+sns_amd.json = 1,
+qsh_camera_ov08x_3.json = 1,
+qsh_camera_ov08x_2.json = 1,
+qsh_camera_ov02c10_2.json = 1,
+qsh_camera_imx688_2.json = 1,
+qsh_camera.json = 1,
+qsh_ble.json = 1,
+lsm6dsv_1_16g.json = 1,
+lsm6dsv_1.json = 1,
+lsm6dsv_0_16g.json = 1,
+lsm6dsv_0.json = 1,
+json.lst = 1,
+disable_mdsp_clients_cm.json = 1,
+default_sensors.json = 1,
+ak991x_dri_1.json = 1,
+ak991x_dri_0.json = 1,
+8380_qsh_ble_0.json = 1,
+8380_power_0.json = 1,
+8380_lps22df_0.json = 1,
+8380_irq.json = 1,
+8380_idp_tmd2755.json = 1,
+8380_idp_tcs3430_0.json = 1,
+8380_idp_tcs3408_0.json = 1,
+8380_idp_lsm6dsv_1.json = 1,
+8380_idp_lsm6dsv_0.json = 1,
+8380_idp_ak991x_1.json = 1,
+8380_idp_ak991x_0.json = 1,
+8380_dynamic_sensors.json = 1,
+8380_crd_tmd2755.json = 1,
+8380_crd_tcs3430_0.json = 1,
+8380_crd_tcs3408_0.json = 1,
+8380_crd_lsm6dsv_keyboard.json = 1,
+8380_crd_lsm6dsv_display.json = 1,
+8380_crd_ak991x_keyboard.json = 1,
+8380_crd_ak991x_display.json = 1,
+
+sns_reg_config = 1,
+
+soc_id = 1,
+revision = 1,
+platform_version = 1,
+platform_subtype_id = 1,
+platform_subtype = 1,
+hw_platform = 1,
+
+ov08x_3.pb = 1,
+ov08x_2.pb = 1,
+ov02c10_2.pb = 1,
+imx688_2.pb = 1,
+
+tmd2755.json = 1,
+stm_lid_angle.json = 1,
+sns_transport_ppe.json = 1,
+sns_tilt_to_wake.json = 1,
+sns_tilt_sw_enabled.json = 1,
+sns_tilt_sw_disabled.json = 1,
+sns_tilt.json = 1,
+sns_smd.json = 1,
+sns_sim.json = 1,
+sns_rotv.json = 1,
+sns_rmd.json = 1,
+sns_mag_cal.json = 1,
+sns_gyro_cal.json = 1,
+sns_geomag_rv.json = 1,
+sns_fmv.json = 1,
+sns_dpc.json = 1,
+sns_distance_bound.json = 1,
+sns_direct_channel.json = 1,
+sns_diag_filter.json = 1,
+sns_device_orient.json = 1,
+sns_dae.json = 1,
+sns_cm.json = 1,
+sns_ccd.json = 1,
+sns_cal.json = 1,
+sns_aont.json = 1,
+sns_amd_sw_enabled.json = 1,
+sns_amd_sw_disabled.json = 1,
+sns_amd.json = 1,
+qsh_camera_ov08x_3.json = 1,
+qsh_camera_ov08x_2.json = 1,
+qsh_camera_ov02c10_2.json = 1,
+qsh_camera_imx688_2.json = 1,
+qsh_camera.json = 1,
+qsh_ble.json = 1,
+lsm6dsv_1_16g.json = 1,
+lsm6dsv_1.json = 1,
+lsm6dsv_0_16g.json = 1,
+lsm6dsv_0.json = 1,
+json.lst = 1,
+disable_mdsp_clients_cm.json = 1,
+default_sensors.json = 1,
+ak991x_dri_1.json = 1,
+ak991x_dri_0.json = 1,
+8380_qsh_ble_0.json = 1,
+8380_power_0.json = 1,
+8380_lps22df_0.json = 1,
+8380_irq.json = 1,
+8380_idp_tmd2755.json = 1,
+8380_idp_tcs3430_0.json = 1,
+8380_idp_tcs3408_0.json = 1,
+8380_idp_lsm6dsv_1.json = 1,
+8380_idp_lsm6dsv_0.json = 1,
+8380_idp_ak991x_1.json = 1,
+8380_idp_ak991x_0.json = 1,
+8380_dynamic_sensors.json = 1,
+8380_crd_tmd2755.json = 1,
+8380_crd_tcs3430_0.json = 1,
+8380_crd_tcs3408_0.json = 1,
+8380_crd_lsm6dsv_keyboard.json = 1,
+8380_crd_lsm6dsv_display.json = 1,
+8380_crd_ak991x_keyboard.json = 1,
+8380_crd_ak991x_display.json = 1,
+
+
+[Manufacturer]
+%QCOM%=Sensor_Config,NTARM64.10.0...16299
+
+;*******************************
+; qcSensors Install Section
+;*******************************
+
+[Sensor_Config.NTARM64.10.0...16299]
+%ConfigDesc_Display%=Sensor_Inst_Node1, ACPI\VEN_QCOM&DEV_0693&SUBSYS_CRD08380
+%ConfigDesc_Keyboard%=Sensor_Inst_Node2, ACPI\VEN_QCOM&DEV_0694&SUBSYS_CRD08380
+
+;------ copy files
+[Sensor_Inst_Node1.NT]
+CopyFiles=System_Dir,ConfigFiles,NonConfigFiles,PlatCRDInfoFiles,PathConfigFile  
+[Sensor_Inst_Node2.NT]
+;empty Section
+
+;------ Reg Keys
+[Sensor_Inst_Node1.NT.HW]
+AddReg=Sensor_Inst_Node1_AddReg,HashMapping_PathConfig,HashMapping_ConfigFiles,HashMapping_NonConfigFiles,HashMapping_PlatFiles
+[Sensor_Inst_Node2.NT.HW]
+AddReg=Sensor_Inst_Node2_AddReg,HashMapping_PathConfig,HashMapping_ConfigFiles,HashMapping_NonConfigFiles,HashMapping_PlatFiles
+
+[Sensor_Inst_Node1_AddReg]
+HKR,,"HW_ID",%REG_DWORD%, 0
+HKR,,"RIGID_BODY",%REG_DWORD%,0
+HKR,,FriendlyName,, %ConfigDesc_Display%
+
+[Sensor_Inst_Node2_AddReg]
+HKR,,"HW_ID",%REG_DWORD%, 1
+HKR,,"RIGID_BODY",%REG_DWORD%,1
+HKR,,FriendlyName,, %ConfigDesc_Keyboard%
+
+[System_Dir]
+
+;***************************************************************************************************************************
+;    DONOT DELETE THE EMPTY PLACEHOLDERS BELOW. THEY WILL BE AUTOPOPULATED DURING BUILD TIME
+;***************************************************************************************************************************
+[ConfigFiles]
+
+tmd2755.json
+stm_lid_angle.json
+sns_transport_ppe.json
+sns_tilt_to_wake.json
+sns_tilt_sw_enabled.json
+sns_tilt_sw_disabled.json
+sns_tilt.json
+sns_smd.json
+sns_sim.json
+sns_rotv.json
+sns_rmd.json
+sns_mag_cal.json
+sns_gyro_cal.json
+sns_geomag_rv.json
+sns_fmv.json
+sns_dpc.json
+sns_distance_bound.json
+sns_direct_channel.json
+sns_diag_filter.json
+sns_device_orient.json
+sns_dae.json
+sns_cm.json
+sns_ccd.json
+sns_cal.json
+sns_aont.json
+sns_amd_sw_enabled.json
+sns_amd_sw_disabled.json
+sns_amd.json
+qsh_camera_ov08x_3.json
+qsh_camera_ov08x_2.json
+qsh_camera_ov02c10_2.json
+qsh_camera_imx688_2.json
+qsh_camera.json
+qsh_ble.json
+lsm6dsv_1_16g.json
+lsm6dsv_1.json
+lsm6dsv_0_16g.json
+lsm6dsv_0.json
+json.lst
+disable_mdsp_clients_cm.json
+default_sensors.json
+ak991x_dri_1.json
+ak991x_dri_0.json
+8380_qsh_ble_0.json
+8380_power_0.json
+8380_lps22df_0.json
+8380_irq.json
+8380_idp_tmd2755.json
+8380_idp_tcs3430_0.json
+8380_idp_tcs3408_0.json
+8380_idp_lsm6dsv_1.json
+8380_idp_lsm6dsv_0.json
+8380_idp_ak991x_1.json
+8380_idp_ak991x_0.json
+8380_dynamic_sensors.json
+8380_crd_tmd2755.json
+8380_crd_tcs3430_0.json
+8380_crd_tcs3408_0.json
+8380_crd_lsm6dsv_keyboard.json
+8380_crd_lsm6dsv_display.json
+8380_crd_ak991x_keyboard.json
+8380_crd_ak991x_display.json
+
+
+tmd2755.json
+stm_lid_angle.json
+sns_transport_ppe.json
+sns_tilt_to_wake.json
+sns_tilt_sw_enabled.json
+sns_tilt_sw_disabled.json
+sns_tilt.json
+sns_smd.json
+sns_sim.json
+sns_rotv.json
+sns_rmd.json
+sns_mag_cal.json
+sns_gyro_cal.json
+sns_geomag_rv.json
+sns_fmv.json
+sns_dpc.json
+sns_distance_bound.json
+sns_direct_channel.json
+sns_diag_filter.json
+sns_device_orient.json
+sns_dae.json
+sns_cm.json
+sns_ccd.json
+sns_cal.json
+sns_aont.json
+sns_amd_sw_enabled.json
+sns_amd_sw_disabled.json
+sns_amd.json
+qsh_camera_ov08x_3.json
+qsh_camera_ov08x_2.json
+qsh_camera_ov02c10_2.json
+qsh_camera_imx688_2.json
+qsh_camera.json
+qsh_ble.json
+lsm6dsv_1_16g.json
+lsm6dsv_1.json
+lsm6dsv_0_16g.json
+lsm6dsv_0.json
+json.lst
+disable_mdsp_clients_cm.json
+default_sensors.json
+ak991x_dri_1.json
+ak991x_dri_0.json
+8380_qsh_ble_0.json
+8380_power_0.json
+8380_lps22df_0.json
+8380_irq.json
+8380_idp_tmd2755.json
+8380_idp_tcs3430_0.json
+8380_idp_tcs3408_0.json
+8380_idp_lsm6dsv_1.json
+8380_idp_lsm6dsv_0.json
+8380_idp_ak991x_1.json
+8380_idp_ak991x_0.json
+8380_dynamic_sensors.json
+8380_crd_tmd2755.json
+8380_crd_tcs3430_0.json
+8380_crd_tcs3408_0.json
+8380_crd_lsm6dsv_keyboard.json
+8380_crd_lsm6dsv_display.json
+8380_crd_ak991x_keyboard.json
+8380_crd_ak991x_display.json
+
+tmd2755.json
+stm_lid_angle.json
+sns_transport_ppe.json
+sns_tilt_to_wake.json
+sns_tilt_sw_enabled.json
+sns_tilt_sw_disabled.json
+sns_tilt.json
+sns_smd.json
+sns_sim.json
+sns_rotv.json
+sns_rmd.json
+sns_mag_cal.json
+sns_gyro_cal.json
+sns_geomag_rv.json
+sns_fmv.json
+sns_dpc.json
+sns_distance_bound.json
+sns_direct_channel.json
+sns_diag_filter.json
+sns_device_orient.json
+sns_dae.json
+sns_cm.json
+sns_ccd.json
+sns_cal.json
+sns_aont.json
+sns_amd_sw_enabled.json
+sns_amd_sw_disabled.json
+sns_amd.json
+qsh_camera_ov08x_3.json
+qsh_camera_ov08x_2.json
+qsh_camera_ov02c10_2.json
+qsh_camera_imx688_2.json
+qsh_camera.json
+qsh_ble.json
+lsm6dsv_1_16g.json
+lsm6dsv_1.json
+lsm6dsv_0_16g.json
+lsm6dsv_0.json
+json.lst
+disable_mdsp_clients_cm.json
+default_sensors.json
+ak991x_dri_1.json
+ak991x_dri_0.json
+8380_qsh_ble_0.json
+8380_power_0.json
+8380_lps22df_0.json
+8380_irq.json
+8380_idp_tmd2755.json
+8380_idp_tcs3430_0.json
+8380_idp_tcs3408_0.json
+8380_idp_lsm6dsv_1.json
+8380_idp_lsm6dsv_0.json
+8380_idp_ak991x_1.json
+8380_idp_ak991x_0.json
+8380_dynamic_sensors.json
+8380_crd_tmd2755.json
+8380_crd_tcs3430_0.json
+8380_crd_tcs3408_0.json
+8380_crd_lsm6dsv_keyboard.json
+8380_crd_lsm6dsv_display.json
+8380_crd_ak991x_keyboard.json
+8380_crd_ak991x_display.json
+
+
+[NonConfigFiles]
+
+ov08x_3.pb
+ov08x_2.pb
+ov02c10_2.pb
+imx688_2.pb
+
+
+ov08x_3.pb
+ov08x_2.pb
+ov02c10_2.pb
+imx688_2.pb
+
+ov08x_3.pb
+ov08x_2.pb
+ov02c10_2.pb
+imx688_2.pb
+
+
+[PlatCRDInfoFiles]
+
+soc_id
+revision
+platform_version
+platform_subtype_id
+platform_subtype
+hw_platform
+
+
+soc_id
+revision
+platform_version
+platform_subtype_id
+platform_subtype
+hw_platform
+
+soc_id
+revision
+platform_version
+platform_subtype_id
+platform_subtype
+hw_platform
+
+
+[PathConfigFile]
+
+sns_reg_config
+
+
+sns_reg_config
+
+sns_reg_config
+
+
+[HashMapping_PathConfig]
+
+; Updating registry of sns_reg_config to remote path \vendor\etc\sensors\sns_reg_config
+HKR,Mappings\FASTRPC\bbf3cae24853c58fb06f03b1ce0bed5e1795d58a59dae3054defa3f7e7b5bb6f,"Remote",%REG_SZ%, \vendor\etc\sensors\sns_reg_config
+HKR,Mappings\FASTRPC\bbf3cae24853c58fb06f03b1ce0bed5e1795d58a59dae3054defa3f7e7b5bb6f,"Local",%REG_SZ%, %13%\sns_reg_config
+
+
+; Updating registry of sns_reg_config to remote path \vendor\etc\sensors\sns_reg_config
+HKR,Mappings\FASTRPC\bbf3cae24853c58fb06f03b1ce0bed5e1795d58a59dae3054defa3f7e7b5bb6f,"Remote",%REG_SZ%, \vendor\etc\sensors\sns_reg_config
+HKR,Mappings\FASTRPC\bbf3cae24853c58fb06f03b1ce0bed5e1795d58a59dae3054defa3f7e7b5bb6f,"Local",%REG_SZ%, %13%\sns_reg_config
+
+
+; Updating registry of sns_reg_config to remote path \vendor\etc\sensors\sns_reg_config
+HKR,Mappings\FASTRPC\bbf3cae24853c58fb06f03b1ce0bed5e1795d58a59dae3054defa3f7e7b5bb6f,"Remote",%REG_SZ%, \vendor\etc\sensors\sns_reg_config
+HKR,Mappings\FASTRPC\bbf3cae24853c58fb06f03b1ce0bed5e1795d58a59dae3054defa3f7e7b5bb6f,"Local",%REG_SZ%, %13%\sns_reg_config
+
+
+[HashMapping_ConfigFiles]
+
+; Updating registry of tmd2755.json to remote path \vendor\etc\sensors\config\tmd2755.json
+HKR,Mappings\FASTRPC\932f76f0bda8570795b57fbd738d32962f80889c9c6adfcffe6dd737b57442f8,"Remote",%REG_SZ%, \vendor\etc\sensors\config\tmd2755.json
+HKR,Mappings\FASTRPC\932f76f0bda8570795b57fbd738d32962f80889c9c6adfcffe6dd737b57442f8,"Local",%REG_SZ%, %13%\tmd2755.json
+
+; Updating registry of stm_lid_angle.json to remote path \vendor\etc\sensors\config\stm_lid_angle.json
+HKR,Mappings\FASTRPC\e8813d98ec911fa220a53be31e52fe095870890f2c2b08add5843b957ad08cf0,"Remote",%REG_SZ%, \vendor\etc\sensors\config\stm_lid_angle.json
+HKR,Mappings\FASTRPC\e8813d98ec911fa220a53be31e52fe095870890f2c2b08add5843b957ad08cf0,"Local",%REG_SZ%, %13%\stm_lid_angle.json
+
+; Updating registry of sns_transport_ppe.json to remote path \vendor\etc\sensors\config\sns_transport_ppe.json
+HKR,Mappings\FASTRPC\8063288bff82d1fced170af17943275048e9d49acf39fa2cd857edf758654f57,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_transport_ppe.json
+HKR,Mappings\FASTRPC\8063288bff82d1fced170af17943275048e9d49acf39fa2cd857edf758654f57,"Local",%REG_SZ%, %13%\sns_transport_ppe.json
+
+; Updating registry of sns_tilt_to_wake.json to remote path \vendor\etc\sensors\config\sns_tilt_to_wake.json
+HKR,Mappings\FASTRPC\cf98ad20e1b870acc2e3e25977539f042039854e531e9e9eb897883506f38242,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_tilt_to_wake.json
+HKR,Mappings\FASTRPC\cf98ad20e1b870acc2e3e25977539f042039854e531e9e9eb897883506f38242,"Local",%REG_SZ%, %13%\sns_tilt_to_wake.json
+
+; Updating registry of sns_tilt_sw_enabled.json to remote path \vendor\etc\sensors\config\sns_tilt_sw_enabled.json
+HKR,Mappings\FASTRPC\bd60315fd8c6a886a6b956fffd1f587dae73b70a77b446d0bebb5981258ce621,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_tilt_sw_enabled.json
+HKR,Mappings\FASTRPC\bd60315fd8c6a886a6b956fffd1f587dae73b70a77b446d0bebb5981258ce621,"Local",%REG_SZ%, %13%\sns_tilt_sw_enabled.json
+
+; Updating registry of sns_tilt_sw_disabled.json to remote path \vendor\etc\sensors\config\sns_tilt_sw_disabled.json
+HKR,Mappings\FASTRPC\5cdcc0c7f69677a9006508d6468af7f7b3027fd8d8b91a913dce6cec3dd8ae93,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_tilt_sw_disabled.json
+HKR,Mappings\FASTRPC\5cdcc0c7f69677a9006508d6468af7f7b3027fd8d8b91a913dce6cec3dd8ae93,"Local",%REG_SZ%, %13%\sns_tilt_sw_disabled.json
+
+; Updating registry of sns_tilt.json to remote path \vendor\etc\sensors\config\sns_tilt.json
+HKR,Mappings\FASTRPC\e6a206352c7ec693cc1fdc4ee8b6ed7fb027582c28e3fcda178cdde035ab7480,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_tilt.json
+HKR,Mappings\FASTRPC\e6a206352c7ec693cc1fdc4ee8b6ed7fb027582c28e3fcda178cdde035ab7480,"Local",%REG_SZ%, %13%\sns_tilt.json
+
+; Updating registry of sns_smd.json to remote path \vendor\etc\sensors\config\sns_smd.json
+HKR,Mappings\FASTRPC\3740670ab403905844de0063a7159aa46724b493359b91eb143e84d944d1c0a3,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_smd.json
+HKR,Mappings\FASTRPC\3740670ab403905844de0063a7159aa46724b493359b91eb143e84d944d1c0a3,"Local",%REG_SZ%, %13%\sns_smd.json
+
+; Updating registry of sns_sim.json to remote path \vendor\etc\sensors\config\sns_sim.json
+HKR,Mappings\FASTRPC\d6089d99fd9cf488e9c050e0473cc777df688d750f5b3f359b4947aac14ba9f5,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_sim.json
+HKR,Mappings\FASTRPC\d6089d99fd9cf488e9c050e0473cc777df688d750f5b3f359b4947aac14ba9f5,"Local",%REG_SZ%, %13%\sns_sim.json
+
+; Updating registry of sns_rotv.json to remote path \vendor\etc\sensors\config\sns_rotv.json
+HKR,Mappings\FASTRPC\264177299ea594df2ddb3baf817f913c60202eee8a24611b69e85189f4f70319,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_rotv.json
+HKR,Mappings\FASTRPC\264177299ea594df2ddb3baf817f913c60202eee8a24611b69e85189f4f70319,"Local",%REG_SZ%, %13%\sns_rotv.json
+
+; Updating registry of sns_rmd.json to remote path \vendor\etc\sensors\config\sns_rmd.json
+HKR,Mappings\FASTRPC\9e0a728851e3dd779d5460ce672b1fab5080025ac52ff7d88c3771413e4ee530,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_rmd.json
+HKR,Mappings\FASTRPC\9e0a728851e3dd779d5460ce672b1fab5080025ac52ff7d88c3771413e4ee530,"Local",%REG_SZ%, %13%\sns_rmd.json
+
+; Updating registry of sns_mag_cal.json to remote path \vendor\etc\sensors\config\sns_mag_cal.json
+HKR,Mappings\FASTRPC\149a82b7b9c4b3e8a3bc0fc5cff177a8f55137d911ed2a3c53a8b92342af14d3,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_mag_cal.json
+HKR,Mappings\FASTRPC\149a82b7b9c4b3e8a3bc0fc5cff177a8f55137d911ed2a3c53a8b92342af14d3,"Local",%REG_SZ%, %13%\sns_mag_cal.json
+
+; Updating registry of sns_gyro_cal.json to remote path \vendor\etc\sensors\config\sns_gyro_cal.json
+HKR,Mappings\FASTRPC\20e67434ad11b4126130fd0e55f127b08048d9e5b578c7337bcabc21416bfdcd,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_gyro_cal.json
+HKR,Mappings\FASTRPC\20e67434ad11b4126130fd0e55f127b08048d9e5b578c7337bcabc21416bfdcd,"Local",%REG_SZ%, %13%\sns_gyro_cal.json
+
+; Updating registry of sns_geomag_rv.json to remote path \vendor\etc\sensors\config\sns_geomag_rv.json
+HKR,Mappings\FASTRPC\7db8dd6ee807b2e72cd986bac7e7fc357d6129e4df3a981e00cd3a0ddd6c5d00,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_geomag_rv.json
+HKR,Mappings\FASTRPC\7db8dd6ee807b2e72cd986bac7e7fc357d6129e4df3a981e00cd3a0ddd6c5d00,"Local",%REG_SZ%, %13%\sns_geomag_rv.json
+
+; Updating registry of sns_fmv.json to remote path \vendor\etc\sensors\config\sns_fmv.json
+HKR,Mappings\FASTRPC\8950e04fd4b978eb46e54b6a3e0b18792ab22efba1a4a9affed3d3ee4717f0e2,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_fmv.json
+HKR,Mappings\FASTRPC\8950e04fd4b978eb46e54b6a3e0b18792ab22efba1a4a9affed3d3ee4717f0e2,"Local",%REG_SZ%, %13%\sns_fmv.json
+
+; Updating registry of sns_dpc.json to remote path \vendor\etc\sensors\config\sns_dpc.json
+HKR,Mappings\FASTRPC\78380d32f2a16b557e45a823370d0eb753922d8abb4c07105ae8c5ea90a18d2c,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_dpc.json
+HKR,Mappings\FASTRPC\78380d32f2a16b557e45a823370d0eb753922d8abb4c07105ae8c5ea90a18d2c,"Local",%REG_SZ%, %13%\sns_dpc.json
+
+; Updating registry of sns_distance_bound.json to remote path \vendor\etc\sensors\config\sns_distance_bound.json
+HKR,Mappings\FASTRPC\cf25716acd786f77edd6cbe570de1227350160acfd7f6ad9a13dab6efbbf44c6,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_distance_bound.json
+HKR,Mappings\FASTRPC\cf25716acd786f77edd6cbe570de1227350160acfd7f6ad9a13dab6efbbf44c6,"Local",%REG_SZ%, %13%\sns_distance_bound.json
+
+; Updating registry of sns_direct_channel.json to remote path \vendor\etc\sensors\config\sns_direct_channel.json
+HKR,Mappings\FASTRPC\f12e26c26c6b7e59e5bdafd7591f603d69864ddc11361f3a4e07fd68892608d1,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_direct_channel.json
+HKR,Mappings\FASTRPC\f12e26c26c6b7e59e5bdafd7591f603d69864ddc11361f3a4e07fd68892608d1,"Local",%REG_SZ%, %13%\sns_direct_channel.json
+
+; Updating registry of sns_diag_filter.json to remote path \vendor\etc\sensors\config\sns_diag_filter.json
+HKR,Mappings\FASTRPC\c00402dc2a6a13969a21e20ed8d8b3cea699fa5557cbe68c1e02be0150e360ce,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_diag_filter.json
+HKR,Mappings\FASTRPC\c00402dc2a6a13969a21e20ed8d8b3cea699fa5557cbe68c1e02be0150e360ce,"Local",%REG_SZ%, %13%\sns_diag_filter.json
+
+; Updating registry of sns_device_orient.json to remote path \vendor\etc\sensors\config\sns_device_orient.json
+HKR,Mappings\FASTRPC\a31b0d556a661a3492dafc13d3281e2d004ac27b67532276d43345f0450d3ba6,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_device_orient.json
+HKR,Mappings\FASTRPC\a31b0d556a661a3492dafc13d3281e2d004ac27b67532276d43345f0450d3ba6,"Local",%REG_SZ%, %13%\sns_device_orient.json
+
+; Updating registry of sns_dae.json to remote path \vendor\etc\sensors\config\sns_dae.json
+HKR,Mappings\FASTRPC\aee6d93352d8f6dd71843d8737e86213a095514fe88605b66ee72264e35c5491,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_dae.json
+HKR,Mappings\FASTRPC\aee6d93352d8f6dd71843d8737e86213a095514fe88605b66ee72264e35c5491,"Local",%REG_SZ%, %13%\sns_dae.json
+
+; Updating registry of sns_cm.json to remote path \vendor\etc\sensors\config\sns_cm.json
+HKR,Mappings\FASTRPC\e90b1c5330b8e25ce7398dc377f060e5280a582dbe26fc36cce5dce97a1c4929,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_cm.json
+HKR,Mappings\FASTRPC\e90b1c5330b8e25ce7398dc377f060e5280a582dbe26fc36cce5dce97a1c4929,"Local",%REG_SZ%, %13%\sns_cm.json
+
+; Updating registry of sns_ccd.json to remote path \vendor\etc\sensors\config\sns_ccd.json
+HKR,Mappings\FASTRPC\da0d68f660d3623e7d47babb67760c33633cd6a30282936822317a2b7b57e0d8,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_ccd.json
+HKR,Mappings\FASTRPC\da0d68f660d3623e7d47babb67760c33633cd6a30282936822317a2b7b57e0d8,"Local",%REG_SZ%, %13%\sns_ccd.json
+
+; Updating registry of sns_cal.json to remote path \vendor\etc\sensors\config\sns_cal.json
+HKR,Mappings\FASTRPC\4f4816ffd850ad8b390e3919429866b51c83dc911d380ea68c4340e5e62cb80b,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_cal.json
+HKR,Mappings\FASTRPC\4f4816ffd850ad8b390e3919429866b51c83dc911d380ea68c4340e5e62cb80b,"Local",%REG_SZ%, %13%\sns_cal.json
+
+; Updating registry of sns_aont.json to remote path \vendor\etc\sensors\config\sns_aont.json
+HKR,Mappings\FASTRPC\1580e7950f854a62216f44163084ba83d301bc99fc6571bdced8af6f3e686ef6,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_aont.json
+HKR,Mappings\FASTRPC\1580e7950f854a62216f44163084ba83d301bc99fc6571bdced8af6f3e686ef6,"Local",%REG_SZ%, %13%\sns_aont.json
+
+; Updating registry of sns_amd_sw_enabled.json to remote path \vendor\etc\sensors\config\sns_amd_sw_enabled.json
+HKR,Mappings\FASTRPC\5c83e49989eb5a6a6a63d299fa67b29490f8268a7c1e40e6d6769971e0f6bb94,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_amd_sw_enabled.json
+HKR,Mappings\FASTRPC\5c83e49989eb5a6a6a63d299fa67b29490f8268a7c1e40e6d6769971e0f6bb94,"Local",%REG_SZ%, %13%\sns_amd_sw_enabled.json
+
+; Updating registry of sns_amd_sw_disabled.json to remote path \vendor\etc\sensors\config\sns_amd_sw_disabled.json
+HKR,Mappings\FASTRPC\47b8acbc15a5be0ea919ff188b4be9fc6b552641ccc96b55099f9a4789754cae,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_amd_sw_disabled.json
+HKR,Mappings\FASTRPC\47b8acbc15a5be0ea919ff188b4be9fc6b552641ccc96b55099f9a4789754cae,"Local",%REG_SZ%, %13%\sns_amd_sw_disabled.json
+
+; Updating registry of sns_amd.json to remote path \vendor\etc\sensors\config\sns_amd.json
+HKR,Mappings\FASTRPC\faab18abdfbcf08f24617fbd70e8ecb341dec5ba2f9fed8fc98b1f6d96dd381f,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_amd.json
+HKR,Mappings\FASTRPC\faab18abdfbcf08f24617fbd70e8ecb341dec5ba2f9fed8fc98b1f6d96dd381f,"Local",%REG_SZ%, %13%\sns_amd.json
+
+; Updating registry of qsh_camera_ov08x_3.json to remote path \vendor\etc\sensors\config\qsh_camera_ov08x_3.json
+HKR,Mappings\FASTRPC\37a6279c156639cf353a7eda619d40f2c301c3d00d4b9226b745f6860f21de3d,"Remote",%REG_SZ%, \vendor\etc\sensors\config\qsh_camera_ov08x_3.json
+HKR,Mappings\FASTRPC\37a6279c156639cf353a7eda619d40f2c301c3d00d4b9226b745f6860f21de3d,"Local",%REG_SZ%, %13%\qsh_camera_ov08x_3.json
+
+; Updating registry of qsh_camera_ov08x_2.json to remote path \vendor\etc\sensors\config\qsh_camera_ov08x_2.json
+HKR,Mappings\FASTRPC\e1b1113b0ea4d5b43782ab4b651799dd16ae7de2a0fe05de558607857e7b4889,"Remote",%REG_SZ%, \vendor\etc\sensors\config\qsh_camera_ov08x_2.json
+HKR,Mappings\FASTRPC\e1b1113b0ea4d5b43782ab4b651799dd16ae7de2a0fe05de558607857e7b4889,"Local",%REG_SZ%, %13%\qsh_camera_ov08x_2.json
+
+; Updating registry of qsh_camera_ov02c10_2.json to remote path \vendor\etc\sensors\config\qsh_camera_ov02c10_2.json
+HKR,Mappings\FASTRPC\5c19a48b955fa5562744d275654769a40f8a4a03de75c94f4de2d4c6b4245a8b,"Remote",%REG_SZ%, \vendor\etc\sensors\config\qsh_camera_ov02c10_2.json
+HKR,Mappings\FASTRPC\5c19a48b955fa5562744d275654769a40f8a4a03de75c94f4de2d4c6b4245a8b,"Local",%REG_SZ%, %13%\qsh_camera_ov02c10_2.json
+
+; Updating registry of qsh_camera_imx688_2.json to remote path \vendor\etc\sensors\config\qsh_camera_imx688_2.json
+HKR,Mappings\FASTRPC\396c6dcbf290ede01ad444ee581d1fd70065b730bbabb4df1feddb7206685c96,"Remote",%REG_SZ%, \vendor\etc\sensors\config\qsh_camera_imx688_2.json
+HKR,Mappings\FASTRPC\396c6dcbf290ede01ad444ee581d1fd70065b730bbabb4df1feddb7206685c96,"Local",%REG_SZ%, %13%\qsh_camera_imx688_2.json
+
+; Updating registry of qsh_camera.json to remote path \vendor\etc\sensors\config\qsh_camera.json
+HKR,Mappings\FASTRPC\bd604d4e86b193f02cd8e198f8cd2b38fb99c02b3ae446d308bc9c1094e75d53,"Remote",%REG_SZ%, \vendor\etc\sensors\config\qsh_camera.json
+HKR,Mappings\FASTRPC\bd604d4e86b193f02cd8e198f8cd2b38fb99c02b3ae446d308bc9c1094e75d53,"Local",%REG_SZ%, %13%\qsh_camera.json
+
+; Updating registry of qsh_ble.json to remote path \vendor\etc\sensors\config\qsh_ble.json
+HKR,Mappings\FASTRPC\5ec995e049ad3a7e0e8c3c55daf8c6977a67d604e410a7f7d0caf230f0380cc1,"Remote",%REG_SZ%, \vendor\etc\sensors\config\qsh_ble.json
+HKR,Mappings\FASTRPC\5ec995e049ad3a7e0e8c3c55daf8c6977a67d604e410a7f7d0caf230f0380cc1,"Local",%REG_SZ%, %13%\qsh_ble.json
+
+; Updating registry of lsm6dsv_1_16g.json to remote path \vendor\etc\sensors\config\lsm6dsv_1_16g.json
+HKR,Mappings\FASTRPC\c005232b1c31bde98c2feaf152f43af793b4ec8e27e47ee4e0179b96bc222bf4,"Remote",%REG_SZ%, \vendor\etc\sensors\config\lsm6dsv_1_16g.json
+HKR,Mappings\FASTRPC\c005232b1c31bde98c2feaf152f43af793b4ec8e27e47ee4e0179b96bc222bf4,"Local",%REG_SZ%, %13%\lsm6dsv_1_16g.json
+
+; Updating registry of lsm6dsv_1.json to remote path \vendor\etc\sensors\config\lsm6dsv_1.json
+HKR,Mappings\FASTRPC\2c9387aa64d8b7e2ba623cdb419496f4777dd9e86555f5423a4d3f1e8fc8f1ab,"Remote",%REG_SZ%, \vendor\etc\sensors\config\lsm6dsv_1.json
+HKR,Mappings\FASTRPC\2c9387aa64d8b7e2ba623cdb419496f4777dd9e86555f5423a4d3f1e8fc8f1ab,"Local",%REG_SZ%, %13%\lsm6dsv_1.json
+
+; Updating registry of lsm6dsv_0_16g.json to remote path \vendor\etc\sensors\config\lsm6dsv_0_16g.json
+HKR,Mappings\FASTRPC\338a091cbcff4bbccebbd0e31555c407cfdc7f708da1c451cb89c3eca26cec26,"Remote",%REG_SZ%, \vendor\etc\sensors\config\lsm6dsv_0_16g.json
+HKR,Mappings\FASTRPC\338a091cbcff4bbccebbd0e31555c407cfdc7f708da1c451cb89c3eca26cec26,"Local",%REG_SZ%, %13%\lsm6dsv_0_16g.json
+
+; Updating registry of lsm6dsv_0.json to remote path \vendor\etc\sensors\config\lsm6dsv_0.json
+HKR,Mappings\FASTRPC\2ba412a3f388830f960b8bc6e57d807e099970d37065af95d60d6134aec69495,"Remote",%REG_SZ%, \vendor\etc\sensors\config\lsm6dsv_0.json
+HKR,Mappings\FASTRPC\2ba412a3f388830f960b8bc6e57d807e099970d37065af95d60d6134aec69495,"Local",%REG_SZ%, %13%\lsm6dsv_0.json
+
+; Updating registry of json.lst to remote path \vendor\etc\sensors\config\json.lst
+HKR,Mappings\FASTRPC\1b690b3713fa3c372c073f2edea5d971cdd5492d59e3edbaac82d81c7b969d25,"Remote",%REG_SZ%, \vendor\etc\sensors\config\json.lst
+HKR,Mappings\FASTRPC\1b690b3713fa3c372c073f2edea5d971cdd5492d59e3edbaac82d81c7b969d25,"Local",%REG_SZ%, %13%\json.lst
+
+; Updating registry of disable_mdsp_clients_cm.json to remote path \vendor\etc\sensors\config\disable_mdsp_clients_cm.json
+HKR,Mappings\FASTRPC\6befdf2f252d8b74c7b326f8139269820b7645bcf2f55f19edad990f32963c41,"Remote",%REG_SZ%, \vendor\etc\sensors\config\disable_mdsp_clients_cm.json
+HKR,Mappings\FASTRPC\6befdf2f252d8b74c7b326f8139269820b7645bcf2f55f19edad990f32963c41,"Local",%REG_SZ%, %13%\disable_mdsp_clients_cm.json
+
+; Updating registry of default_sensors.json to remote path \vendor\etc\sensors\config\default_sensors.json
+HKR,Mappings\FASTRPC\52d65a4054ce611a95f8e472b705a2982c85bb54d8603636d10f4fa6dce3b1ba,"Remote",%REG_SZ%, \vendor\etc\sensors\config\default_sensors.json
+HKR,Mappings\FASTRPC\52d65a4054ce611a95f8e472b705a2982c85bb54d8603636d10f4fa6dce3b1ba,"Local",%REG_SZ%, %13%\default_sensors.json
+
+; Updating registry of ak991x_dri_1.json to remote path \vendor\etc\sensors\config\ak991x_dri_1.json
+HKR,Mappings\FASTRPC\8ad893fafe9a052270e3e2a71b0ec6fe204f7e17e72fae053c0983e642cead37,"Remote",%REG_SZ%, \vendor\etc\sensors\config\ak991x_dri_1.json
+HKR,Mappings\FASTRPC\8ad893fafe9a052270e3e2a71b0ec6fe204f7e17e72fae053c0983e642cead37,"Local",%REG_SZ%, %13%\ak991x_dri_1.json
+
+; Updating registry of ak991x_dri_0.json to remote path \vendor\etc\sensors\config\ak991x_dri_0.json
+HKR,Mappings\FASTRPC\e044be226739ef8bd79c99131b59bfbc4ec2ea98eb21d239bee32e0599490421,"Remote",%REG_SZ%, \vendor\etc\sensors\config\ak991x_dri_0.json
+HKR,Mappings\FASTRPC\e044be226739ef8bd79c99131b59bfbc4ec2ea98eb21d239bee32e0599490421,"Local",%REG_SZ%, %13%\ak991x_dri_0.json
+
+; Updating registry of 8380_qsh_ble_0.json to remote path \vendor\etc\sensors\config\8380_qsh_ble_0.json
+HKR,Mappings\FASTRPC\3e193c09f422701867255b60cf383a3a88a908224aa4680c2d152f51c08cb640,"Remote",%REG_SZ%, \vendor\etc\sensors\config\8380_qsh_ble_0.json
+HKR,Mappings\FASTRPC\3e193c09f422701867255b60cf383a3a88a908224aa4680c2d152f51c08cb640,"Local",%REG_SZ%, %13%\8380_qsh_ble_0.json
+
+; Updating registry of 8380_power_0.json to remote path \vendor\etc\sensors\config\8380_power_0.json
+HKR,Mappings\FASTRPC\150ccf3943dc23187d030c396903be8f452f522d10ae56bf060bda0929a15457,"Remote",%REG_SZ%, \vendor\etc\sensors\config\8380_power_0.json
+HKR,Mappings\FASTRPC\150ccf3943dc23187d030c396903be8f452f522d10ae56bf060bda0929a15457,"Local",%REG_SZ%, %13%\8380_power_0.json
+
+; Updating registry of 8380_lps22df_0.json to remote path \vendor\etc\sensors\config\8380_lps22df_0.json
+HKR,Mappings\FASTRPC\02fb0dce1c707790e1e551b0c7678e5faa6eb40b6a17fcce2a83a867d630c1b5,"Remote",%REG_SZ%, \vendor\etc\sensors\config\8380_lps22df_0.json
+HKR,Mappings\FASTRPC\02fb0dce1c707790e1e551b0c7678e5faa6eb40b6a17fcce2a83a867d630c1b5,"Local",%REG_SZ%, %13%\8380_lps22df_0.json
+
+; Updating registry of 8380_irq.json to remote path \vendor\etc\sensors\config\8380_irq.json
+HKR,Mappings\FASTRPC\4881cef573d663e3060520ac5b5c3ba098fdd9668b8a32e71e4b892c99563fab,"Remote",%REG_SZ%, \vendor\etc\sensors\config\8380_irq.json
+HKR,Mappings\FASTRPC\4881cef573d663e3060520ac5b5c3ba098fdd9668b8a32e71e4b892c99563fab,"Local",%REG_SZ%, %13%\8380_irq.json
+
+; Updating registry of 8380_idp_tmd2755.json to remote path \vendor\etc\sensors\config\8380_idp_tmd2755.json
+HKR,Mappings\FASTRPC\83b9c1588fc83ba90c8398837b478be8001789360d0745b6c442320370fe1f9e,"Remote",%REG_SZ%, \vendor\etc\sensors\config\8380_idp_tmd2755.json
+HKR,Mappings\FASTRPC\83b9c1588fc83ba90c8398837b478be8001789360d0745b6c442320370fe1f9e,"Local",%REG_SZ%, %13%\8380_idp_tmd2755.json
+
+; Updating registry of 8380_idp_tcs3430_0.json to remote path \vendor\etc\sensors\config\8380_idp_tcs3430_0.json
+HKR,Mappings\FASTRPC\913d6ac2b51e47451e1b2df7a908d9550e14df49029e08ecb5e603034ea9d7e3,"Remote",%REG_SZ%, \vendor\etc\sensors\config\8380_idp_tcs3430_0.json
+HKR,Mappings\FASTRPC\913d6ac2b51e47451e1b2df7a908d9550e14df49029e08ecb5e603034ea9d7e3,"Local",%REG_SZ%, %13%\8380_idp_tcs3430_0.json
+
+; Updating registry of 8380_idp_tcs3408_0.json to remote path \vendor\etc\sensors\config\8380_idp_tcs3408_0.json
+HKR,Mappings\FASTRPC\edbd2624c7002eac550d7c28912be523e772dea804be2f56740f2aa414558868,"Remote",%REG_SZ%, \vendor\etc\sensors\config\8380_idp_tcs3408_0.json
+HKR,Mappings\FASTRPC\edbd2624c7002eac550d7c28912be523e772dea804be2f56740f2aa414558868,"Local",%REG_SZ%, %13%\8380_idp_tcs3408_0.json
+
+; Updating registry of 8380_idp_lsm6dsv_1.json to remote path \vendor\etc\sensors\config\8380_idp_lsm6dsv_1.json
+HKR,Mappings\FASTRPC\c47bee0bfa83963d006bb53fdfbfb81c9f0c370e81833577fa0359a3d1b0f7c9,"Remote",%REG_SZ%, \vendor\etc\sensors\config\8380_idp_lsm6dsv_1.json
+HKR,Mappings\FASTRPC\c47bee0bfa83963d006bb53fdfbfb81c9f0c370e81833577fa0359a3d1b0f7c9,"Local",%REG_SZ%, %13%\8380_idp_lsm6dsv_1.json
+
+; Updating registry of 8380_idp_lsm6dsv_0.json to remote path \vendor\etc\sensors\config\8380_idp_lsm6dsv_0.json
+HKR,Mappings\FASTRPC\6181b7bb15b2eb2343bf449b823c1f9d74113db2425687eb98f55a3cd86a9b6a,"Remote",%REG_SZ%, \vendor\etc\sensors\config\8380_idp_lsm6dsv_0.json
+HKR,Mappings\FASTRPC\6181b7bb15b2eb2343bf449b823c1f9d74113db2425687eb98f55a3cd86a9b6a,"Local",%REG_SZ%, %13%\8380_idp_lsm6dsv_0.json
+
+; Updating registry of 8380_idp_ak991x_1.json to remote path \vendor\etc\sensors\config\8380_idp_ak991x_1.json
+HKR,Mappings\FASTRPC\8c13d914d041c701c821880a7936742cf8225e60ea77793f9be9e633311defcf,"Remote",%REG_SZ%, \vendor\etc\sensors\config\8380_idp_ak991x_1.json
+HKR,Mappings\FASTRPC\8c13d914d041c701c821880a7936742cf8225e60ea77793f9be9e633311defcf,"Local",%REG_SZ%, %13%\8380_idp_ak991x_1.json
+
+; Updating registry of 8380_idp_ak991x_0.json to remote path \vendor\etc\sensors\config\8380_idp_ak991x_0.json
+HKR,Mappings\FASTRPC\b3d550284102f930d14bac5687e409e446b1124a2a9f0bcf86f71773fffb950b,"Remote",%REG_SZ%, \vendor\etc\sensors\config\8380_idp_ak991x_0.json
+HKR,Mappings\FASTRPC\b3d550284102f930d14bac5687e409e446b1124a2a9f0bcf86f71773fffb950b,"Local",%REG_SZ%, %13%\8380_idp_ak991x_0.json
+
+; Updating registry of 8380_dynamic_sensors.json to remote path \vendor\etc\sensors\config\8380_dynamic_sensors.json
+HKR,Mappings\FASTRPC\0b6803b048de5f7c2990820c3be1fb9dcee10e0d4451e5d98737191a89a1aa5a,"Remote",%REG_SZ%, \vendor\etc\sensors\config\8380_dynamic_sensors.json
+HKR,Mappings\FASTRPC\0b6803b048de5f7c2990820c3be1fb9dcee10e0d4451e5d98737191a89a1aa5a,"Local",%REG_SZ%, %13%\8380_dynamic_sensors.json
+
+; Updating registry of 8380_crd_tmd2755.json to remote path \vendor\etc\sensors\config\8380_crd_tmd2755.json
+HKR,Mappings\FASTRPC\31b913a8d4915f19ae43c5aac61fb52cc421ee3b02bd3d41fc9743c14a8e3765,"Remote",%REG_SZ%, \vendor\etc\sensors\config\8380_crd_tmd2755.json
+HKR,Mappings\FASTRPC\31b913a8d4915f19ae43c5aac61fb52cc421ee3b02bd3d41fc9743c14a8e3765,"Local",%REG_SZ%, %13%\8380_crd_tmd2755.json
+
+; Updating registry of 8380_crd_tcs3430_0.json to remote path \vendor\etc\sensors\config\8380_crd_tcs3430_0.json
+HKR,Mappings\FASTRPC\684defbb6da9cb8bbba436a795c12bdcf14282fa4343006dbcc754f558cc7d40,"Remote",%REG_SZ%, \vendor\etc\sensors\config\8380_crd_tcs3430_0.json
+HKR,Mappings\FASTRPC\684defbb6da9cb8bbba436a795c12bdcf14282fa4343006dbcc754f558cc7d40,"Local",%REG_SZ%, %13%\8380_crd_tcs3430_0.json
+
+; Updating registry of 8380_crd_tcs3408_0.json to remote path \vendor\etc\sensors\config\8380_crd_tcs3408_0.json
+HKR,Mappings\FASTRPC\70400c320f872430e536a90950f1365b1c53cefbb5ebc5c068cf214d3058c9d6,"Remote",%REG_SZ%, \vendor\etc\sensors\config\8380_crd_tcs3408_0.json
+HKR,Mappings\FASTRPC\70400c320f872430e536a90950f1365b1c53cefbb5ebc5c068cf214d3058c9d6,"Local",%REG_SZ%, %13%\8380_crd_tcs3408_0.json
+
+; Updating registry of 8380_crd_lsm6dsv_keyboard.json to remote path \vendor\etc\sensors\config\8380_crd_lsm6dsv_keyboard.json
+HKR,Mappings\FASTRPC\9f3270bde7c1c0775e7c50d3f0c5b53c283dd671caee3c93b7f4c41650e1a7ff,"Remote",%REG_SZ%, \vendor\etc\sensors\config\8380_crd_lsm6dsv_keyboard.json
+HKR,Mappings\FASTRPC\9f3270bde7c1c0775e7c50d3f0c5b53c283dd671caee3c93b7f4c41650e1a7ff,"Local",%REG_SZ%, %13%\8380_crd_lsm6dsv_keyboard.json
+
+; Updating registry of 8380_crd_lsm6dsv_display.json to remote path \vendor\etc\sensors\config\8380_crd_lsm6dsv_display.json
+HKR,Mappings\FASTRPC\97dcf8d8d95da9365140c9906dd99dba15b29cb96ee5afcd7db9f010a422577a,"Remote",%REG_SZ%, \vendor\etc\sensors\config\8380_crd_lsm6dsv_display.json
+HKR,Mappings\FASTRPC\97dcf8d8d95da9365140c9906dd99dba15b29cb96ee5afcd7db9f010a422577a,"Local",%REG_SZ%, %13%\8380_crd_lsm6dsv_display.json
+
+; Updating registry of 8380_crd_ak991x_keyboard.json to remote path \vendor\etc\sensors\config\8380_crd_ak991x_keyboard.json
+HKR,Mappings\FASTRPC\034bcf5086fbb8a67b4d95efd6c910c4ebe0f6f1e5178bb9b9481c56bae9179d,"Remote",%REG_SZ%, \vendor\etc\sensors\config\8380_crd_ak991x_keyboard.json
+HKR,Mappings\FASTRPC\034bcf5086fbb8a67b4d95efd6c910c4ebe0f6f1e5178bb9b9481c56bae9179d,"Local",%REG_SZ%, %13%\8380_crd_ak991x_keyboard.json
+
+; Updating registry of 8380_crd_ak991x_display.json to remote path \vendor\etc\sensors\config\8380_crd_ak991x_display.json
+HKR,Mappings\FASTRPC\a38d332266b3c6a5c4d853583b54b4c20b08691ddc8d2fa0df3d0fdb78670dfd,"Remote",%REG_SZ%, \vendor\etc\sensors\config\8380_crd_ak991x_display.json
+HKR,Mappings\FASTRPC\a38d332266b3c6a5c4d853583b54b4c20b08691ddc8d2fa0df3d0fdb78670dfd,"Local",%REG_SZ%, %13%\8380_crd_ak991x_display.json
+
+
+; Updating registry of tmd2755.json to remote path \vendor\etc\sensors\config\tmd2755.json
+HKR,Mappings\FASTRPC\932f76f0bda8570795b57fbd738d32962f80889c9c6adfcffe6dd737b57442f8,"Remote",%REG_SZ%, \vendor\etc\sensors\config\tmd2755.json
+HKR,Mappings\FASTRPC\932f76f0bda8570795b57fbd738d32962f80889c9c6adfcffe6dd737b57442f8,"Local",%REG_SZ%, %13%\tmd2755.json
+
+; Updating registry of stm_lid_angle.json to remote path \vendor\etc\sensors\config\stm_lid_angle.json
+HKR,Mappings\FASTRPC\e8813d98ec911fa220a53be31e52fe095870890f2c2b08add5843b957ad08cf0,"Remote",%REG_SZ%, \vendor\etc\sensors\config\stm_lid_angle.json
+HKR,Mappings\FASTRPC\e8813d98ec911fa220a53be31e52fe095870890f2c2b08add5843b957ad08cf0,"Local",%REG_SZ%, %13%\stm_lid_angle.json
+
+; Updating registry of sns_transport_ppe.json to remote path \vendor\etc\sensors\config\sns_transport_ppe.json
+HKR,Mappings\FASTRPC\8063288bff82d1fced170af17943275048e9d49acf39fa2cd857edf758654f57,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_transport_ppe.json
+HKR,Mappings\FASTRPC\8063288bff82d1fced170af17943275048e9d49acf39fa2cd857edf758654f57,"Local",%REG_SZ%, %13%\sns_transport_ppe.json
+
+; Updating registry of sns_tilt_to_wake.json to remote path \vendor\etc\sensors\config\sns_tilt_to_wake.json
+HKR,Mappings\FASTRPC\cf98ad20e1b870acc2e3e25977539f042039854e531e9e9eb897883506f38242,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_tilt_to_wake.json
+HKR,Mappings\FASTRPC\cf98ad20e1b870acc2e3e25977539f042039854e531e9e9eb897883506f38242,"Local",%REG_SZ%, %13%\sns_tilt_to_wake.json
+
+; Updating registry of sns_tilt_sw_enabled.json to remote path \vendor\etc\sensors\config\sns_tilt_sw_enabled.json
+HKR,Mappings\FASTRPC\bd60315fd8c6a886a6b956fffd1f587dae73b70a77b446d0bebb5981258ce621,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_tilt_sw_enabled.json
+HKR,Mappings\FASTRPC\bd60315fd8c6a886a6b956fffd1f587dae73b70a77b446d0bebb5981258ce621,"Local",%REG_SZ%, %13%\sns_tilt_sw_enabled.json
+
+; Updating registry of sns_tilt_sw_disabled.json to remote path \vendor\etc\sensors\config\sns_tilt_sw_disabled.json
+HKR,Mappings\FASTRPC\5cdcc0c7f69677a9006508d6468af7f7b3027fd8d8b91a913dce6cec3dd8ae93,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_tilt_sw_disabled.json
+HKR,Mappings\FASTRPC\5cdcc0c7f69677a9006508d6468af7f7b3027fd8d8b91a913dce6cec3dd8ae93,"Local",%REG_SZ%, %13%\sns_tilt_sw_disabled.json
+
+; Updating registry of sns_tilt.json to remote path \vendor\etc\sensors\config\sns_tilt.json
+HKR,Mappings\FASTRPC\e6a206352c7ec693cc1fdc4ee8b6ed7fb027582c28e3fcda178cdde035ab7480,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_tilt.json
+HKR,Mappings\FASTRPC\e6a206352c7ec693cc1fdc4ee8b6ed7fb027582c28e3fcda178cdde035ab7480,"Local",%REG_SZ%, %13%\sns_tilt.json
+
+; Updating registry of sns_smd.json to remote path \vendor\etc\sensors\config\sns_smd.json
+HKR,Mappings\FASTRPC\3740670ab403905844de0063a7159aa46724b493359b91eb143e84d944d1c0a3,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_smd.json
+HKR,Mappings\FASTRPC\3740670ab403905844de0063a7159aa46724b493359b91eb143e84d944d1c0a3,"Local",%REG_SZ%, %13%\sns_smd.json
+
+; Updating registry of sns_sim.json to remote path \vendor\etc\sensors\config\sns_sim.json
+HKR,Mappings\FASTRPC\d6089d99fd9cf488e9c050e0473cc777df688d750f5b3f359b4947aac14ba9f5,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_sim.json
+HKR,Mappings\FASTRPC\d6089d99fd9cf488e9c050e0473cc777df688d750f5b3f359b4947aac14ba9f5,"Local",%REG_SZ%, %13%\sns_sim.json
+
+; Updating registry of sns_rotv.json to remote path \vendor\etc\sensors\config\sns_rotv.json
+HKR,Mappings\FASTRPC\264177299ea594df2ddb3baf817f913c60202eee8a24611b69e85189f4f70319,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_rotv.json
+HKR,Mappings\FASTRPC\264177299ea594df2ddb3baf817f913c60202eee8a24611b69e85189f4f70319,"Local",%REG_SZ%, %13%\sns_rotv.json
+
+; Updating registry of sns_rmd.json to remote path \vendor\etc\sensors\config\sns_rmd.json
+HKR,Mappings\FASTRPC\9e0a728851e3dd779d5460ce672b1fab5080025ac52ff7d88c3771413e4ee530,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_rmd.json
+HKR,Mappings\FASTRPC\9e0a728851e3dd779d5460ce672b1fab5080025ac52ff7d88c3771413e4ee530,"Local",%REG_SZ%, %13%\sns_rmd.json
+
+; Updating registry of sns_mag_cal.json to remote path \vendor\etc\sensors\config\sns_mag_cal.json
+HKR,Mappings\FASTRPC\149a82b7b9c4b3e8a3bc0fc5cff177a8f55137d911ed2a3c53a8b92342af14d3,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_mag_cal.json
+HKR,Mappings\FASTRPC\149a82b7b9c4b3e8a3bc0fc5cff177a8f55137d911ed2a3c53a8b92342af14d3,"Local",%REG_SZ%, %13%\sns_mag_cal.json
+
+; Updating registry of sns_gyro_cal.json to remote path \vendor\etc\sensors\config\sns_gyro_cal.json
+HKR,Mappings\FASTRPC\20e67434ad11b4126130fd0e55f127b08048d9e5b578c7337bcabc21416bfdcd,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_gyro_cal.json
+HKR,Mappings\FASTRPC\20e67434ad11b4126130fd0e55f127b08048d9e5b578c7337bcabc21416bfdcd,"Local",%REG_SZ%, %13%\sns_gyro_cal.json
+
+; Updating registry of sns_geomag_rv.json to remote path \vendor\etc\sensors\config\sns_geomag_rv.json
+HKR,Mappings\FASTRPC\7db8dd6ee807b2e72cd986bac7e7fc357d6129e4df3a981e00cd3a0ddd6c5d00,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_geomag_rv.json
+HKR,Mappings\FASTRPC\7db8dd6ee807b2e72cd986bac7e7fc357d6129e4df3a981e00cd3a0ddd6c5d00,"Local",%REG_SZ%, %13%\sns_geomag_rv.json
+
+; Updating registry of sns_fmv.json to remote path \vendor\etc\sensors\config\sns_fmv.json
+HKR,Mappings\FASTRPC\8950e04fd4b978eb46e54b6a3e0b18792ab22efba1a4a9affed3d3ee4717f0e2,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_fmv.json
+HKR,Mappings\FASTRPC\8950e04fd4b978eb46e54b6a3e0b18792ab22efba1a4a9affed3d3ee4717f0e2,"Local",%REG_SZ%, %13%\sns_fmv.json
+
+; Updating registry of sns_dpc.json to remote path \vendor\etc\sensors\config\sns_dpc.json
+HKR,Mappings\FASTRPC\78380d32f2a16b557e45a823370d0eb753922d8abb4c07105ae8c5ea90a18d2c,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_dpc.json
+HKR,Mappings\FASTRPC\78380d32f2a16b557e45a823370d0eb753922d8abb4c07105ae8c5ea90a18d2c,"Local",%REG_SZ%, %13%\sns_dpc.json
+
+; Updating registry of sns_distance_bound.json to remote path \vendor\etc\sensors\config\sns_distance_bound.json
+HKR,Mappings\FASTRPC\cf25716acd786f77edd6cbe570de1227350160acfd7f6ad9a13dab6efbbf44c6,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_distance_bound.json
+HKR,Mappings\FASTRPC\cf25716acd786f77edd6cbe570de1227350160acfd7f6ad9a13dab6efbbf44c6,"Local",%REG_SZ%, %13%\sns_distance_bound.json
+
+; Updating registry of sns_direct_channel.json to remote path \vendor\etc\sensors\config\sns_direct_channel.json
+HKR,Mappings\FASTRPC\f12e26c26c6b7e59e5bdafd7591f603d69864ddc11361f3a4e07fd68892608d1,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_direct_channel.json
+HKR,Mappings\FASTRPC\f12e26c26c6b7e59e5bdafd7591f603d69864ddc11361f3a4e07fd68892608d1,"Local",%REG_SZ%, %13%\sns_direct_channel.json
+
+; Updating registry of sns_diag_filter.json to remote path \vendor\etc\sensors\config\sns_diag_filter.json
+HKR,Mappings\FASTRPC\c00402dc2a6a13969a21e20ed8d8b3cea699fa5557cbe68c1e02be0150e360ce,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_diag_filter.json
+HKR,Mappings\FASTRPC\c00402dc2a6a13969a21e20ed8d8b3cea699fa5557cbe68c1e02be0150e360ce,"Local",%REG_SZ%, %13%\sns_diag_filter.json
+
+; Updating registry of sns_device_orient.json to remote path \vendor\etc\sensors\config\sns_device_orient.json
+HKR,Mappings\FASTRPC\a31b0d556a661a3492dafc13d3281e2d004ac27b67532276d43345f0450d3ba6,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_device_orient.json
+HKR,Mappings\FASTRPC\a31b0d556a661a3492dafc13d3281e2d004ac27b67532276d43345f0450d3ba6,"Local",%REG_SZ%, %13%\sns_device_orient.json
+
+; Updating registry of sns_dae.json to remote path \vendor\etc\sensors\config\sns_dae.json
+HKR,Mappings\FASTRPC\aee6d93352d8f6dd71843d8737e86213a095514fe88605b66ee72264e35c5491,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_dae.json
+HKR,Mappings\FASTRPC\aee6d93352d8f6dd71843d8737e86213a095514fe88605b66ee72264e35c5491,"Local",%REG_SZ%, %13%\sns_dae.json
+
+; Updating registry of sns_cm.json to remote path \vendor\etc\sensors\config\sns_cm.json
+HKR,Mappings\FASTRPC\e90b1c5330b8e25ce7398dc377f060e5280a582dbe26fc36cce5dce97a1c4929,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_cm.json
+HKR,Mappings\FASTRPC\e90b1c5330b8e25ce7398dc377f060e5280a582dbe26fc36cce5dce97a1c4929,"Local",%REG_SZ%, %13%\sns_cm.json
+
+; Updating registry of sns_ccd.json to remote path \vendor\etc\sensors\config\sns_ccd.json
+HKR,Mappings\FASTRPC\da0d68f660d3623e7d47babb67760c33633cd6a30282936822317a2b7b57e0d8,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_ccd.json
+HKR,Mappings\FASTRPC\da0d68f660d3623e7d47babb67760c33633cd6a30282936822317a2b7b57e0d8,"Local",%REG_SZ%, %13%\sns_ccd.json
+
+; Updating registry of sns_cal.json to remote path \vendor\etc\sensors\config\sns_cal.json
+HKR,Mappings\FASTRPC\4f4816ffd850ad8b390e3919429866b51c83dc911d380ea68c4340e5e62cb80b,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_cal.json
+HKR,Mappings\FASTRPC\4f4816ffd850ad8b390e3919429866b51c83dc911d380ea68c4340e5e62cb80b,"Local",%REG_SZ%, %13%\sns_cal.json
+
+; Updating registry of sns_aont.json to remote path \vendor\etc\sensors\config\sns_aont.json
+HKR,Mappings\FASTRPC\1580e7950f854a62216f44163084ba83d301bc99fc6571bdced8af6f3e686ef6,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_aont.json
+HKR,Mappings\FASTRPC\1580e7950f854a62216f44163084ba83d301bc99fc6571bdced8af6f3e686ef6,"Local",%REG_SZ%, %13%\sns_aont.json
+
+; Updating registry of sns_amd_sw_enabled.json to remote path \vendor\etc\sensors\config\sns_amd_sw_enabled.json
+HKR,Mappings\FASTRPC\5c83e49989eb5a6a6a63d299fa67b29490f8268a7c1e40e6d6769971e0f6bb94,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_amd_sw_enabled.json
+HKR,Mappings\FASTRPC\5c83e49989eb5a6a6a63d299fa67b29490f8268a7c1e40e6d6769971e0f6bb94,"Local",%REG_SZ%, %13%\sns_amd_sw_enabled.json
+
+; Updating registry of sns_amd_sw_disabled.json to remote path \vendor\etc\sensors\config\sns_amd_sw_disabled.json
+HKR,Mappings\FASTRPC\47b8acbc15a5be0ea919ff188b4be9fc6b552641ccc96b55099f9a4789754cae,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_amd_sw_disabled.json
+HKR,Mappings\FASTRPC\47b8acbc15a5be0ea919ff188b4be9fc6b552641ccc96b55099f9a4789754cae,"Local",%REG_SZ%, %13%\sns_amd_sw_disabled.json
+
+; Updating registry of sns_amd.json to remote path \vendor\etc\sensors\config\sns_amd.json
+HKR,Mappings\FASTRPC\faab18abdfbcf08f24617fbd70e8ecb341dec5ba2f9fed8fc98b1f6d96dd381f,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_amd.json
+HKR,Mappings\FASTRPC\faab18abdfbcf08f24617fbd70e8ecb341dec5ba2f9fed8fc98b1f6d96dd381f,"Local",%REG_SZ%, %13%\sns_amd.json
+
+; Updating registry of qsh_camera_ov08x_3.json to remote path \vendor\etc\sensors\config\qsh_camera_ov08x_3.json
+HKR,Mappings\FASTRPC\37a6279c156639cf353a7eda619d40f2c301c3d00d4b9226b745f6860f21de3d,"Remote",%REG_SZ%, \vendor\etc\sensors\config\qsh_camera_ov08x_3.json
+HKR,Mappings\FASTRPC\37a6279c156639cf353a7eda619d40f2c301c3d00d4b9226b745f6860f21de3d,"Local",%REG_SZ%, %13%\qsh_camera_ov08x_3.json
+
+; Updating registry of qsh_camera_ov08x_2.json to remote path \vendor\etc\sensors\config\qsh_camera_ov08x_2.json
+HKR,Mappings\FASTRPC\e1b1113b0ea4d5b43782ab4b651799dd16ae7de2a0fe05de558607857e7b4889,"Remote",%REG_SZ%, \vendor\etc\sensors\config\qsh_camera_ov08x_2.json
+HKR,Mappings\FASTRPC\e1b1113b0ea4d5b43782ab4b651799dd16ae7de2a0fe05de558607857e7b4889,"Local",%REG_SZ%, %13%\qsh_camera_ov08x_2.json
+
+; Updating registry of qsh_camera_ov02c10_2.json to remote path \vendor\etc\sensors\config\qsh_camera_ov02c10_2.json
+HKR,Mappings\FASTRPC\5c19a48b955fa5562744d275654769a40f8a4a03de75c94f4de2d4c6b4245a8b,"Remote",%REG_SZ%, \vendor\etc\sensors\config\qsh_camera_ov02c10_2.json
+HKR,Mappings\FASTRPC\5c19a48b955fa5562744d275654769a40f8a4a03de75c94f4de2d4c6b4245a8b,"Local",%REG_SZ%, %13%\qsh_camera_ov02c10_2.json
+
+; Updating registry of qsh_camera_imx688_2.json to remote path \vendor\etc\sensors\config\qsh_camera_imx688_2.json
+HKR,Mappings\FASTRPC\396c6dcbf290ede01ad444ee581d1fd70065b730bbabb4df1feddb7206685c96,"Remote",%REG_SZ%, \vendor\etc\sensors\config\qsh_camera_imx688_2.json
+HKR,Mappings\FASTRPC\396c6dcbf290ede01ad444ee581d1fd70065b730bbabb4df1feddb7206685c96,"Local",%REG_SZ%, %13%\qsh_camera_imx688_2.json
+
+; Updating registry of qsh_camera.json to remote path \vendor\etc\sensors\config\qsh_camera.json
+HKR,Mappings\FASTRPC\bd604d4e86b193f02cd8e198f8cd2b38fb99c02b3ae446d308bc9c1094e75d53,"Remote",%REG_SZ%, \vendor\etc\sensors\config\qsh_camera.json
+HKR,Mappings\FASTRPC\bd604d4e86b193f02cd8e198f8cd2b38fb99c02b3ae446d308bc9c1094e75d53,"Local",%REG_SZ%, %13%\qsh_camera.json
+
+; Updating registry of qsh_ble.json to remote path \vendor\etc\sensors\config\qsh_ble.json
+HKR,Mappings\FASTRPC\5ec995e049ad3a7e0e8c3c55daf8c6977a67d604e410a7f7d0caf230f0380cc1,"Remote",%REG_SZ%, \vendor\etc\sensors\config\qsh_ble.json
+HKR,Mappings\FASTRPC\5ec995e049ad3a7e0e8c3c55daf8c6977a67d604e410a7f7d0caf230f0380cc1,"Local",%REG_SZ%, %13%\qsh_ble.json
+
+; Updating registry of lsm6dsv_1_16g.json to remote path \vendor\etc\sensors\config\lsm6dsv_1_16g.json
+HKR,Mappings\FASTRPC\c005232b1c31bde98c2feaf152f43af793b4ec8e27e47ee4e0179b96bc222bf4,"Remote",%REG_SZ%, \vendor\etc\sensors\config\lsm6dsv_1_16g.json
+HKR,Mappings\FASTRPC\c005232b1c31bde98c2feaf152f43af793b4ec8e27e47ee4e0179b96bc222bf4,"Local",%REG_SZ%, %13%\lsm6dsv_1_16g.json
+
+; Updating registry of lsm6dsv_1.json to remote path \vendor\etc\sensors\config\lsm6dsv_1.json
+HKR,Mappings\FASTRPC\2c9387aa64d8b7e2ba623cdb419496f4777dd9e86555f5423a4d3f1e8fc8f1ab,"Remote",%REG_SZ%, \vendor\etc\sensors\config\lsm6dsv_1.json
+HKR,Mappings\FASTRPC\2c9387aa64d8b7e2ba623cdb419496f4777dd9e86555f5423a4d3f1e8fc8f1ab,"Local",%REG_SZ%, %13%\lsm6dsv_1.json
+
+; Updating registry of lsm6dsv_0_16g.json to remote path \vendor\etc\sensors\config\lsm6dsv_0_16g.json
+HKR,Mappings\FASTRPC\338a091cbcff4bbccebbd0e31555c407cfdc7f708da1c451cb89c3eca26cec26,"Remote",%REG_SZ%, \vendor\etc\sensors\config\lsm6dsv_0_16g.json
+HKR,Mappings\FASTRPC\338a091cbcff4bbccebbd0e31555c407cfdc7f708da1c451cb89c3eca26cec26,"Local",%REG_SZ%, %13%\lsm6dsv_0_16g.json
+
+; Updating registry of lsm6dsv_0.json to remote path \vendor\etc\sensors\config\lsm6dsv_0.json
+HKR,Mappings\FASTRPC\2ba412a3f388830f960b8bc6e57d807e099970d37065af95d60d6134aec69495,"Remote",%REG_SZ%, \vendor\etc\sensors\config\lsm6dsv_0.json
+HKR,Mappings\FASTRPC\2ba412a3f388830f960b8bc6e57d807e099970d37065af95d60d6134aec69495,"Local",%REG_SZ%, %13%\lsm6dsv_0.json
+
+; Updating registry of json.lst to remote path \vendor\etc\sensors\config\json.lst
+HKR,Mappings\FASTRPC\1b690b3713fa3c372c073f2edea5d971cdd5492d59e3edbaac82d81c7b969d25,"Remote",%REG_SZ%, \vendor\etc\sensors\config\json.lst
+HKR,Mappings\FASTRPC\1b690b3713fa3c372c073f2edea5d971cdd5492d59e3edbaac82d81c7b969d25,"Local",%REG_SZ%, %13%\json.lst
+
+; Updating registry of disable_mdsp_clients_cm.json to remote path \vendor\etc\sensors\config\disable_mdsp_clients_cm.json
+HKR,Mappings\FASTRPC\6befdf2f252d8b74c7b326f8139269820b7645bcf2f55f19edad990f32963c41,"Remote",%REG_SZ%, \vendor\etc\sensors\config\disable_mdsp_clients_cm.json
+HKR,Mappings\FASTRPC\6befdf2f252d8b74c7b326f8139269820b7645bcf2f55f19edad990f32963c41,"Local",%REG_SZ%, %13%\disable_mdsp_clients_cm.json
+
+; Updating registry of default_sensors.json to remote path \vendor\etc\sensors\config\default_sensors.json
+HKR,Mappings\FASTRPC\52d65a4054ce611a95f8e472b705a2982c85bb54d8603636d10f4fa6dce3b1ba,"Remote",%REG_SZ%, \vendor\etc\sensors\config\default_sensors.json
+HKR,Mappings\FASTRPC\52d65a4054ce611a95f8e472b705a2982c85bb54d8603636d10f4fa6dce3b1ba,"Local",%REG_SZ%, %13%\default_sensors.json
+
+; Updating registry of ak991x_dri_1.json to remote path \vendor\etc\sensors\config\ak991x_dri_1.json
+HKR,Mappings\FASTRPC\8ad893fafe9a052270e3e2a71b0ec6fe204f7e17e72fae053c0983e642cead37,"Remote",%REG_SZ%, \vendor\etc\sensors\config\ak991x_dri_1.json
+HKR,Mappings\FASTRPC\8ad893fafe9a052270e3e2a71b0ec6fe204f7e17e72fae053c0983e642cead37,"Local",%REG_SZ%, %13%\ak991x_dri_1.json
+
+; Updating registry of ak991x_dri_0.json to remote path \vendor\etc\sensors\config\ak991x_dri_0.json
+HKR,Mappings\FASTRPC\e044be226739ef8bd79c99131b59bfbc4ec2ea98eb21d239bee32e0599490421,"Remote",%REG_SZ%, \vendor\etc\sensors\config\ak991x_dri_0.json
+HKR,Mappings\FASTRPC\e044be226739ef8bd79c99131b59bfbc4ec2ea98eb21d239bee32e0599490421,"Local",%REG_SZ%, %13%\ak991x_dri_0.json
+
+; Updating registry of 8380_qsh_ble_0.json to remote path \vendor\etc\sensors\config\8380_qsh_ble_0.json
+HKR,Mappings\FASTRPC\3e193c09f422701867255b60cf383a3a88a908224aa4680c2d152f51c08cb640,"Remote",%REG_SZ%, \vendor\etc\sensors\config\8380_qsh_ble_0.json
+HKR,Mappings\FASTRPC\3e193c09f422701867255b60cf383a3a88a908224aa4680c2d152f51c08cb640,"Local",%REG_SZ%, %13%\8380_qsh_ble_0.json
+
+; Updating registry of 8380_power_0.json to remote path \vendor\etc\sensors\config\8380_power_0.json
+HKR,Mappings\FASTRPC\150ccf3943dc23187d030c396903be8f452f522d10ae56bf060bda0929a15457,"Remote",%REG_SZ%, \vendor\etc\sensors\config\8380_power_0.json
+HKR,Mappings\FASTRPC\150ccf3943dc23187d030c396903be8f452f522d10ae56bf060bda0929a15457,"Local",%REG_SZ%, %13%\8380_power_0.json
+
+; Updating registry of 8380_lps22df_0.json to remote path \vendor\etc\sensors\config\8380_lps22df_0.json
+HKR,Mappings\FASTRPC\02fb0dce1c707790e1e551b0c7678e5faa6eb40b6a17fcce2a83a867d630c1b5,"Remote",%REG_SZ%, \vendor\etc\sensors\config\8380_lps22df_0.json
+HKR,Mappings\FASTRPC\02fb0dce1c707790e1e551b0c7678e5faa6eb40b6a17fcce2a83a867d630c1b5,"Local",%REG_SZ%, %13%\8380_lps22df_0.json
+
+; Updating registry of 8380_irq.json to remote path \vendor\etc\sensors\config\8380_irq.json
+HKR,Mappings\FASTRPC\4881cef573d663e3060520ac5b5c3ba098fdd9668b8a32e71e4b892c99563fab,"Remote",%REG_SZ%, \vendor\etc\sensors\config\8380_irq.json
+HKR,Mappings\FASTRPC\4881cef573d663e3060520ac5b5c3ba098fdd9668b8a32e71e4b892c99563fab,"Local",%REG_SZ%, %13%\8380_irq.json
+
+; Updating registry of 8380_idp_tmd2755.json to remote path \vendor\etc\sensors\config\8380_idp_tmd2755.json
+HKR,Mappings\FASTRPC\83b9c1588fc83ba90c8398837b478be8001789360d0745b6c442320370fe1f9e,"Remote",%REG_SZ%, \vendor\etc\sensors\config\8380_idp_tmd2755.json
+HKR,Mappings\FASTRPC\83b9c1588fc83ba90c8398837b478be8001789360d0745b6c442320370fe1f9e,"Local",%REG_SZ%, %13%\8380_idp_tmd2755.json
+
+; Updating registry of 8380_idp_tcs3430_0.json to remote path \vendor\etc\sensors\config\8380_idp_tcs3430_0.json
+HKR,Mappings\FASTRPC\913d6ac2b51e47451e1b2df7a908d9550e14df49029e08ecb5e603034ea9d7e3,"Remote",%REG_SZ%, \vendor\etc\sensors\config\8380_idp_tcs3430_0.json
+HKR,Mappings\FASTRPC\913d6ac2b51e47451e1b2df7a908d9550e14df49029e08ecb5e603034ea9d7e3,"Local",%REG_SZ%, %13%\8380_idp_tcs3430_0.json
+
+; Updating registry of 8380_idp_tcs3408_0.json to remote path \vendor\etc\sensors\config\8380_idp_tcs3408_0.json
+HKR,Mappings\FASTRPC\edbd2624c7002eac550d7c28912be523e772dea804be2f56740f2aa414558868,"Remote",%REG_SZ%, \vendor\etc\sensors\config\8380_idp_tcs3408_0.json
+HKR,Mappings\FASTRPC\edbd2624c7002eac550d7c28912be523e772dea804be2f56740f2aa414558868,"Local",%REG_SZ%, %13%\8380_idp_tcs3408_0.json
+
+; Updating registry of 8380_idp_lsm6dsv_1.json to remote path \vendor\etc\sensors\config\8380_idp_lsm6dsv_1.json
+HKR,Mappings\FASTRPC\c47bee0bfa83963d006bb53fdfbfb81c9f0c370e81833577fa0359a3d1b0f7c9,"Remote",%REG_SZ%, \vendor\etc\sensors\config\8380_idp_lsm6dsv_1.json
+HKR,Mappings\FASTRPC\c47bee0bfa83963d006bb53fdfbfb81c9f0c370e81833577fa0359a3d1b0f7c9,"Local",%REG_SZ%, %13%\8380_idp_lsm6dsv_1.json
+
+; Updating registry of 8380_idp_lsm6dsv_0.json to remote path \vendor\etc\sensors\config\8380_idp_lsm6dsv_0.json
+HKR,Mappings\FASTRPC\6181b7bb15b2eb2343bf449b823c1f9d74113db2425687eb98f55a3cd86a9b6a,"Remote",%REG_SZ%, \vendor\etc\sensors\config\8380_idp_lsm6dsv_0.json
+HKR,Mappings\FASTRPC\6181b7bb15b2eb2343bf449b823c1f9d74113db2425687eb98f55a3cd86a9b6a,"Local",%REG_SZ%, %13%\8380_idp_lsm6dsv_0.json
+
+; Updating registry of 8380_idp_ak991x_1.json to remote path \vendor\etc\sensors\config\8380_idp_ak991x_1.json
+HKR,Mappings\FASTRPC\8c13d914d041c701c821880a7936742cf8225e60ea77793f9be9e633311defcf,"Remote",%REG_SZ%, \vendor\etc\sensors\config\8380_idp_ak991x_1.json
+HKR,Mappings\FASTRPC\8c13d914d041c701c821880a7936742cf8225e60ea77793f9be9e633311defcf,"Local",%REG_SZ%, %13%\8380_idp_ak991x_1.json
+
+; Updating registry of 8380_idp_ak991x_0.json to remote path \vendor\etc\sensors\config\8380_idp_ak991x_0.json
+HKR,Mappings\FASTRPC\b3d550284102f930d14bac5687e409e446b1124a2a9f0bcf86f71773fffb950b,"Remote",%REG_SZ%, \vendor\etc\sensors\config\8380_idp_ak991x_0.json
+HKR,Mappings\FASTRPC\b3d550284102f930d14bac5687e409e446b1124a2a9f0bcf86f71773fffb950b,"Local",%REG_SZ%, %13%\8380_idp_ak991x_0.json
+
+; Updating registry of 8380_dynamic_sensors.json to remote path \vendor\etc\sensors\config\8380_dynamic_sensors.json
+HKR,Mappings\FASTRPC\0b6803b048de5f7c2990820c3be1fb9dcee10e0d4451e5d98737191a89a1aa5a,"Remote",%REG_SZ%, \vendor\etc\sensors\config\8380_dynamic_sensors.json
+HKR,Mappings\FASTRPC\0b6803b048de5f7c2990820c3be1fb9dcee10e0d4451e5d98737191a89a1aa5a,"Local",%REG_SZ%, %13%\8380_dynamic_sensors.json
+
+; Updating registry of 8380_crd_tmd2755.json to remote path \vendor\etc\sensors\config\8380_crd_tmd2755.json
+HKR,Mappings\FASTRPC\31b913a8d4915f19ae43c5aac61fb52cc421ee3b02bd3d41fc9743c14a8e3765,"Remote",%REG_SZ%, \vendor\etc\sensors\config\8380_crd_tmd2755.json
+HKR,Mappings\FASTRPC\31b913a8d4915f19ae43c5aac61fb52cc421ee3b02bd3d41fc9743c14a8e3765,"Local",%REG_SZ%, %13%\8380_crd_tmd2755.json
+
+; Updating registry of 8380_crd_tcs3430_0.json to remote path \vendor\etc\sensors\config\8380_crd_tcs3430_0.json
+HKR,Mappings\FASTRPC\684defbb6da9cb8bbba436a795c12bdcf14282fa4343006dbcc754f558cc7d40,"Remote",%REG_SZ%, \vendor\etc\sensors\config\8380_crd_tcs3430_0.json
+HKR,Mappings\FASTRPC\684defbb6da9cb8bbba436a795c12bdcf14282fa4343006dbcc754f558cc7d40,"Local",%REG_SZ%, %13%\8380_crd_tcs3430_0.json
+
+; Updating registry of 8380_crd_tcs3408_0.json to remote path \vendor\etc\sensors\config\8380_crd_tcs3408_0.json
+HKR,Mappings\FASTRPC\70400c320f872430e536a90950f1365b1c53cefbb5ebc5c068cf214d3058c9d6,"Remote",%REG_SZ%, \vendor\etc\sensors\config\8380_crd_tcs3408_0.json
+HKR,Mappings\FASTRPC\70400c320f872430e536a90950f1365b1c53cefbb5ebc5c068cf214d3058c9d6,"Local",%REG_SZ%, %13%\8380_crd_tcs3408_0.json
+
+; Updating registry of 8380_crd_lsm6dsv_keyboard.json to remote path \vendor\etc\sensors\config\8380_crd_lsm6dsv_keyboard.json
+HKR,Mappings\FASTRPC\9f3270bde7c1c0775e7c50d3f0c5b53c283dd671caee3c93b7f4c41650e1a7ff,"Remote",%REG_SZ%, \vendor\etc\sensors\config\8380_crd_lsm6dsv_keyboard.json
+HKR,Mappings\FASTRPC\9f3270bde7c1c0775e7c50d3f0c5b53c283dd671caee3c93b7f4c41650e1a7ff,"Local",%REG_SZ%, %13%\8380_crd_lsm6dsv_keyboard.json
+
+; Updating registry of 8380_crd_lsm6dsv_display.json to remote path \vendor\etc\sensors\config\8380_crd_lsm6dsv_display.json
+HKR,Mappings\FASTRPC\97dcf8d8d95da9365140c9906dd99dba15b29cb96ee5afcd7db9f010a422577a,"Remote",%REG_SZ%, \vendor\etc\sensors\config\8380_crd_lsm6dsv_display.json
+HKR,Mappings\FASTRPC\97dcf8d8d95da9365140c9906dd99dba15b29cb96ee5afcd7db9f010a422577a,"Local",%REG_SZ%, %13%\8380_crd_lsm6dsv_display.json
+
+; Updating registry of 8380_crd_ak991x_keyboard.json to remote path \vendor\etc\sensors\config\8380_crd_ak991x_keyboard.json
+HKR,Mappings\FASTRPC\034bcf5086fbb8a67b4d95efd6c910c4ebe0f6f1e5178bb9b9481c56bae9179d,"Remote",%REG_SZ%, \vendor\etc\sensors\config\8380_crd_ak991x_keyboard.json
+HKR,Mappings\FASTRPC\034bcf5086fbb8a67b4d95efd6c910c4ebe0f6f1e5178bb9b9481c56bae9179d,"Local",%REG_SZ%, %13%\8380_crd_ak991x_keyboard.json
+
+; Updating registry of 8380_crd_ak991x_display.json to remote path \vendor\etc\sensors\config\8380_crd_ak991x_display.json
+HKR,Mappings\FASTRPC\a38d332266b3c6a5c4d853583b54b4c20b08691ddc8d2fa0df3d0fdb78670dfd,"Remote",%REG_SZ%, \vendor\etc\sensors\config\8380_crd_ak991x_display.json
+HKR,Mappings\FASTRPC\a38d332266b3c6a5c4d853583b54b4c20b08691ddc8d2fa0df3d0fdb78670dfd,"Local",%REG_SZ%, %13%\8380_crd_ak991x_display.json
+
+
+; Updating registry of tmd2755.json to remote path \vendor\etc\sensors\config\tmd2755.json
+HKR,Mappings\FASTRPC\932f76f0bda8570795b57fbd738d32962f80889c9c6adfcffe6dd737b57442f8,"Remote",%REG_SZ%, \vendor\etc\sensors\config\tmd2755.json
+HKR,Mappings\FASTRPC\932f76f0bda8570795b57fbd738d32962f80889c9c6adfcffe6dd737b57442f8,"Local",%REG_SZ%, %13%\tmd2755.json
+
+; Updating registry of stm_lid_angle.json to remote path \vendor\etc\sensors\config\stm_lid_angle.json
+HKR,Mappings\FASTRPC\e8813d98ec911fa220a53be31e52fe095870890f2c2b08add5843b957ad08cf0,"Remote",%REG_SZ%, \vendor\etc\sensors\config\stm_lid_angle.json
+HKR,Mappings\FASTRPC\e8813d98ec911fa220a53be31e52fe095870890f2c2b08add5843b957ad08cf0,"Local",%REG_SZ%, %13%\stm_lid_angle.json
+
+; Updating registry of sns_transport_ppe.json to remote path \vendor\etc\sensors\config\sns_transport_ppe.json
+HKR,Mappings\FASTRPC\8063288bff82d1fced170af17943275048e9d49acf39fa2cd857edf758654f57,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_transport_ppe.json
+HKR,Mappings\FASTRPC\8063288bff82d1fced170af17943275048e9d49acf39fa2cd857edf758654f57,"Local",%REG_SZ%, %13%\sns_transport_ppe.json
+
+; Updating registry of sns_tilt_to_wake.json to remote path \vendor\etc\sensors\config\sns_tilt_to_wake.json
+HKR,Mappings\FASTRPC\cf98ad20e1b870acc2e3e25977539f042039854e531e9e9eb897883506f38242,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_tilt_to_wake.json
+HKR,Mappings\FASTRPC\cf98ad20e1b870acc2e3e25977539f042039854e531e9e9eb897883506f38242,"Local",%REG_SZ%, %13%\sns_tilt_to_wake.json
+
+; Updating registry of sns_tilt_sw_enabled.json to remote path \vendor\etc\sensors\config\sns_tilt_sw_enabled.json
+HKR,Mappings\FASTRPC\bd60315fd8c6a886a6b956fffd1f587dae73b70a77b446d0bebb5981258ce621,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_tilt_sw_enabled.json
+HKR,Mappings\FASTRPC\bd60315fd8c6a886a6b956fffd1f587dae73b70a77b446d0bebb5981258ce621,"Local",%REG_SZ%, %13%\sns_tilt_sw_enabled.json
+
+; Updating registry of sns_tilt_sw_disabled.json to remote path \vendor\etc\sensors\config\sns_tilt_sw_disabled.json
+HKR,Mappings\FASTRPC\5cdcc0c7f69677a9006508d6468af7f7b3027fd8d8b91a913dce6cec3dd8ae93,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_tilt_sw_disabled.json
+HKR,Mappings\FASTRPC\5cdcc0c7f69677a9006508d6468af7f7b3027fd8d8b91a913dce6cec3dd8ae93,"Local",%REG_SZ%, %13%\sns_tilt_sw_disabled.json
+
+; Updating registry of sns_tilt.json to remote path \vendor\etc\sensors\config\sns_tilt.json
+HKR,Mappings\FASTRPC\e6a206352c7ec693cc1fdc4ee8b6ed7fb027582c28e3fcda178cdde035ab7480,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_tilt.json
+HKR,Mappings\FASTRPC\e6a206352c7ec693cc1fdc4ee8b6ed7fb027582c28e3fcda178cdde035ab7480,"Local",%REG_SZ%, %13%\sns_tilt.json
+
+; Updating registry of sns_smd.json to remote path \vendor\etc\sensors\config\sns_smd.json
+HKR,Mappings\FASTRPC\3740670ab403905844de0063a7159aa46724b493359b91eb143e84d944d1c0a3,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_smd.json
+HKR,Mappings\FASTRPC\3740670ab403905844de0063a7159aa46724b493359b91eb143e84d944d1c0a3,"Local",%REG_SZ%, %13%\sns_smd.json
+
+; Updating registry of sns_sim.json to remote path \vendor\etc\sensors\config\sns_sim.json
+HKR,Mappings\FASTRPC\d6089d99fd9cf488e9c050e0473cc777df688d750f5b3f359b4947aac14ba9f5,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_sim.json
+HKR,Mappings\FASTRPC\d6089d99fd9cf488e9c050e0473cc777df688d750f5b3f359b4947aac14ba9f5,"Local",%REG_SZ%, %13%\sns_sim.json
+
+; Updating registry of sns_rotv.json to remote path \vendor\etc\sensors\config\sns_rotv.json
+HKR,Mappings\FASTRPC\264177299ea594df2ddb3baf817f913c60202eee8a24611b69e85189f4f70319,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_rotv.json
+HKR,Mappings\FASTRPC\264177299ea594df2ddb3baf817f913c60202eee8a24611b69e85189f4f70319,"Local",%REG_SZ%, %13%\sns_rotv.json
+
+; Updating registry of sns_rmd.json to remote path \vendor\etc\sensors\config\sns_rmd.json
+HKR,Mappings\FASTRPC\9e0a728851e3dd779d5460ce672b1fab5080025ac52ff7d88c3771413e4ee530,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_rmd.json
+HKR,Mappings\FASTRPC\9e0a728851e3dd779d5460ce672b1fab5080025ac52ff7d88c3771413e4ee530,"Local",%REG_SZ%, %13%\sns_rmd.json
+
+; Updating registry of sns_mag_cal.json to remote path \vendor\etc\sensors\config\sns_mag_cal.json
+HKR,Mappings\FASTRPC\149a82b7b9c4b3e8a3bc0fc5cff177a8f55137d911ed2a3c53a8b92342af14d3,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_mag_cal.json
+HKR,Mappings\FASTRPC\149a82b7b9c4b3e8a3bc0fc5cff177a8f55137d911ed2a3c53a8b92342af14d3,"Local",%REG_SZ%, %13%\sns_mag_cal.json
+
+; Updating registry of sns_gyro_cal.json to remote path \vendor\etc\sensors\config\sns_gyro_cal.json
+HKR,Mappings\FASTRPC\20e67434ad11b4126130fd0e55f127b08048d9e5b578c7337bcabc21416bfdcd,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_gyro_cal.json
+HKR,Mappings\FASTRPC\20e67434ad11b4126130fd0e55f127b08048d9e5b578c7337bcabc21416bfdcd,"Local",%REG_SZ%, %13%\sns_gyro_cal.json
+
+; Updating registry of sns_geomag_rv.json to remote path \vendor\etc\sensors\config\sns_geomag_rv.json
+HKR,Mappings\FASTRPC\7db8dd6ee807b2e72cd986bac7e7fc357d6129e4df3a981e00cd3a0ddd6c5d00,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_geomag_rv.json
+HKR,Mappings\FASTRPC\7db8dd6ee807b2e72cd986bac7e7fc357d6129e4df3a981e00cd3a0ddd6c5d00,"Local",%REG_SZ%, %13%\sns_geomag_rv.json
+
+; Updating registry of sns_fmv.json to remote path \vendor\etc\sensors\config\sns_fmv.json
+HKR,Mappings\FASTRPC\8950e04fd4b978eb46e54b6a3e0b18792ab22efba1a4a9affed3d3ee4717f0e2,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_fmv.json
+HKR,Mappings\FASTRPC\8950e04fd4b978eb46e54b6a3e0b18792ab22efba1a4a9affed3d3ee4717f0e2,"Local",%REG_SZ%, %13%\sns_fmv.json
+
+; Updating registry of sns_dpc.json to remote path \vendor\etc\sensors\config\sns_dpc.json
+HKR,Mappings\FASTRPC\78380d32f2a16b557e45a823370d0eb753922d8abb4c07105ae8c5ea90a18d2c,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_dpc.json
+HKR,Mappings\FASTRPC\78380d32f2a16b557e45a823370d0eb753922d8abb4c07105ae8c5ea90a18d2c,"Local",%REG_SZ%, %13%\sns_dpc.json
+
+; Updating registry of sns_distance_bound.json to remote path \vendor\etc\sensors\config\sns_distance_bound.json
+HKR,Mappings\FASTRPC\cf25716acd786f77edd6cbe570de1227350160acfd7f6ad9a13dab6efbbf44c6,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_distance_bound.json
+HKR,Mappings\FASTRPC\cf25716acd786f77edd6cbe570de1227350160acfd7f6ad9a13dab6efbbf44c6,"Local",%REG_SZ%, %13%\sns_distance_bound.json
+
+; Updating registry of sns_direct_channel.json to remote path \vendor\etc\sensors\config\sns_direct_channel.json
+HKR,Mappings\FASTRPC\f12e26c26c6b7e59e5bdafd7591f603d69864ddc11361f3a4e07fd68892608d1,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_direct_channel.json
+HKR,Mappings\FASTRPC\f12e26c26c6b7e59e5bdafd7591f603d69864ddc11361f3a4e07fd68892608d1,"Local",%REG_SZ%, %13%\sns_direct_channel.json
+
+; Updating registry of sns_diag_filter.json to remote path \vendor\etc\sensors\config\sns_diag_filter.json
+HKR,Mappings\FASTRPC\c00402dc2a6a13969a21e20ed8d8b3cea699fa5557cbe68c1e02be0150e360ce,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_diag_filter.json
+HKR,Mappings\FASTRPC\c00402dc2a6a13969a21e20ed8d8b3cea699fa5557cbe68c1e02be0150e360ce,"Local",%REG_SZ%, %13%\sns_diag_filter.json
+
+; Updating registry of sns_device_orient.json to remote path \vendor\etc\sensors\config\sns_device_orient.json
+HKR,Mappings\FASTRPC\a31b0d556a661a3492dafc13d3281e2d004ac27b67532276d43345f0450d3ba6,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_device_orient.json
+HKR,Mappings\FASTRPC\a31b0d556a661a3492dafc13d3281e2d004ac27b67532276d43345f0450d3ba6,"Local",%REG_SZ%, %13%\sns_device_orient.json
+
+; Updating registry of sns_dae.json to remote path \vendor\etc\sensors\config\sns_dae.json
+HKR,Mappings\FASTRPC\aee6d93352d8f6dd71843d8737e86213a095514fe88605b66ee72264e35c5491,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_dae.json
+HKR,Mappings\FASTRPC\aee6d93352d8f6dd71843d8737e86213a095514fe88605b66ee72264e35c5491,"Local",%REG_SZ%, %13%\sns_dae.json
+
+; Updating registry of sns_cm.json to remote path \vendor\etc\sensors\config\sns_cm.json
+HKR,Mappings\FASTRPC\e90b1c5330b8e25ce7398dc377f060e5280a582dbe26fc36cce5dce97a1c4929,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_cm.json
+HKR,Mappings\FASTRPC\e90b1c5330b8e25ce7398dc377f060e5280a582dbe26fc36cce5dce97a1c4929,"Local",%REG_SZ%, %13%\sns_cm.json
+
+; Updating registry of sns_ccd.json to remote path \vendor\etc\sensors\config\sns_ccd.json
+HKR,Mappings\FASTRPC\da0d68f660d3623e7d47babb67760c33633cd6a30282936822317a2b7b57e0d8,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_ccd.json
+HKR,Mappings\FASTRPC\da0d68f660d3623e7d47babb67760c33633cd6a30282936822317a2b7b57e0d8,"Local",%REG_SZ%, %13%\sns_ccd.json
+
+; Updating registry of sns_cal.json to remote path \vendor\etc\sensors\config\sns_cal.json
+HKR,Mappings\FASTRPC\4f4816ffd850ad8b390e3919429866b51c83dc911d380ea68c4340e5e62cb80b,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_cal.json
+HKR,Mappings\FASTRPC\4f4816ffd850ad8b390e3919429866b51c83dc911d380ea68c4340e5e62cb80b,"Local",%REG_SZ%, %13%\sns_cal.json
+
+; Updating registry of sns_aont.json to remote path \vendor\etc\sensors\config\sns_aont.json
+HKR,Mappings\FASTRPC\1580e7950f854a62216f44163084ba83d301bc99fc6571bdced8af6f3e686ef6,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_aont.json
+HKR,Mappings\FASTRPC\1580e7950f854a62216f44163084ba83d301bc99fc6571bdced8af6f3e686ef6,"Local",%REG_SZ%, %13%\sns_aont.json
+
+; Updating registry of sns_amd_sw_enabled.json to remote path \vendor\etc\sensors\config\sns_amd_sw_enabled.json
+HKR,Mappings\FASTRPC\5c83e49989eb5a6a6a63d299fa67b29490f8268a7c1e40e6d6769971e0f6bb94,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_amd_sw_enabled.json
+HKR,Mappings\FASTRPC\5c83e49989eb5a6a6a63d299fa67b29490f8268a7c1e40e6d6769971e0f6bb94,"Local",%REG_SZ%, %13%\sns_amd_sw_enabled.json
+
+; Updating registry of sns_amd_sw_disabled.json to remote path \vendor\etc\sensors\config\sns_amd_sw_disabled.json
+HKR,Mappings\FASTRPC\47b8acbc15a5be0ea919ff188b4be9fc6b552641ccc96b55099f9a4789754cae,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_amd_sw_disabled.json
+HKR,Mappings\FASTRPC\47b8acbc15a5be0ea919ff188b4be9fc6b552641ccc96b55099f9a4789754cae,"Local",%REG_SZ%, %13%\sns_amd_sw_disabled.json
+
+; Updating registry of sns_amd.json to remote path \vendor\etc\sensors\config\sns_amd.json
+HKR,Mappings\FASTRPC\faab18abdfbcf08f24617fbd70e8ecb341dec5ba2f9fed8fc98b1f6d96dd381f,"Remote",%REG_SZ%, \vendor\etc\sensors\config\sns_amd.json
+HKR,Mappings\FASTRPC\faab18abdfbcf08f24617fbd70e8ecb341dec5ba2f9fed8fc98b1f6d96dd381f,"Local",%REG_SZ%, %13%\sns_amd.json
+
+; Updating registry of qsh_camera_ov08x_3.json to remote path \vendor\etc\sensors\config\qsh_camera_ov08x_3.json
+HKR,Mappings\FASTRPC\37a6279c156639cf353a7eda619d40f2c301c3d00d4b9226b745f6860f21de3d,"Remote",%REG_SZ%, \vendor\etc\sensors\config\qsh_camera_ov08x_3.json
+HKR,Mappings\FASTRPC\37a6279c156639cf353a7eda619d40f2c301c3d00d4b9226b745f6860f21de3d,"Local",%REG_SZ%, %13%\qsh_camera_ov08x_3.json
+
+; Updating registry of qsh_camera_ov08x_2.json to remote path \vendor\etc\sensors\config\qsh_camera_ov08x_2.json
+HKR,Mappings\FASTRPC\e1b1113b0ea4d5b43782ab4b651799dd16ae7de2a0fe05de558607857e7b4889,"Remote",%REG_SZ%, \vendor\etc\sensors\config\qsh_camera_ov08x_2.json
+HKR,Mappings\FASTRPC\e1b1113b0ea4d5b43782ab4b651799dd16ae7de2a0fe05de558607857e7b4889,"Local",%REG_SZ%, %13%\qsh_camera_ov08x_2.json
+
+; Updating registry of qsh_camera_ov02c10_2.json to remote path \vendor\etc\sensors\config\qsh_camera_ov02c10_2.json
+HKR,Mappings\FASTRPC\5c19a48b955fa5562744d275654769a40f8a4a03de75c94f4de2d4c6b4245a8b,"Remote",%REG_SZ%, \vendor\etc\sensors\config\qsh_camera_ov02c10_2.json
+HKR,Mappings\FASTRPC\5c19a48b955fa5562744d275654769a40f8a4a03de75c94f4de2d4c6b4245a8b,"Local",%REG_SZ%, %13%\qsh_camera_ov02c10_2.json
+
+; Updating registry of qsh_camera_imx688_2.json to remote path \vendor\etc\sensors\config\qsh_camera_imx688_2.json
+HKR,Mappings\FASTRPC\396c6dcbf290ede01ad444ee581d1fd70065b730bbabb4df1feddb7206685c96,"Remote",%REG_SZ%, \vendor\etc\sensors\config\qsh_camera_imx688_2.json
+HKR,Mappings\FASTRPC\396c6dcbf290ede01ad444ee581d1fd70065b730bbabb4df1feddb7206685c96,"Local",%REG_SZ%, %13%\qsh_camera_imx688_2.json
+
+; Updating registry of qsh_camera.json to remote path \vendor\etc\sensors\config\qsh_camera.json
+HKR,Mappings\FASTRPC\bd604d4e86b193f02cd8e198f8cd2b38fb99c02b3ae446d308bc9c1094e75d53,"Remote",%REG_SZ%, \vendor\etc\sensors\config\qsh_camera.json
+HKR,Mappings\FASTRPC\bd604d4e86b193f02cd8e198f8cd2b38fb99c02b3ae446d308bc9c1094e75d53,"Local",%REG_SZ%, %13%\qsh_camera.json
+
+; Updating registry of qsh_ble.json to remote path \vendor\etc\sensors\config\qsh_ble.json
+HKR,Mappings\FASTRPC\5ec995e049ad3a7e0e8c3c55daf8c6977a67d604e410a7f7d0caf230f0380cc1,"Remote",%REG_SZ%, \vendor\etc\sensors\config\qsh_ble.json
+HKR,Mappings\FASTRPC\5ec995e049ad3a7e0e8c3c55daf8c6977a67d604e410a7f7d0caf230f0380cc1,"Local",%REG_SZ%, %13%\qsh_ble.json
+
+; Updating registry of lsm6dsv_1_16g.json to remote path \vendor\etc\sensors\config\lsm6dsv_1_16g.json
+HKR,Mappings\FASTRPC\c005232b1c31bde98c2feaf152f43af793b4ec8e27e47ee4e0179b96bc222bf4,"Remote",%REG_SZ%, \vendor\etc\sensors\config\lsm6dsv_1_16g.json
+HKR,Mappings\FASTRPC\c005232b1c31bde98c2feaf152f43af793b4ec8e27e47ee4e0179b96bc222bf4,"Local",%REG_SZ%, %13%\lsm6dsv_1_16g.json
+
+; Updating registry of lsm6dsv_1.json to remote path \vendor\etc\sensors\config\lsm6dsv_1.json
+HKR,Mappings\FASTRPC\2c9387aa64d8b7e2ba623cdb419496f4777dd9e86555f5423a4d3f1e8fc8f1ab,"Remote",%REG_SZ%, \vendor\etc\sensors\config\lsm6dsv_1.json
+HKR,Mappings\FASTRPC\2c9387aa64d8b7e2ba623cdb419496f4777dd9e86555f5423a4d3f1e8fc8f1ab,"Local",%REG_SZ%, %13%\lsm6dsv_1.json
+
+; Updating registry of lsm6dsv_0_16g.json to remote path \vendor\etc\sensors\config\lsm6dsv_0_16g.json
+HKR,Mappings\FASTRPC\338a091cbcff4bbccebbd0e31555c407cfdc7f708da1c451cb89c3eca26cec26,"Remote",%REG_SZ%, \vendor\etc\sensors\config\lsm6dsv_0_16g.json
+HKR,Mappings\FASTRPC\338a091cbcff4bbccebbd0e31555c407cfdc7f708da1c451cb89c3eca26cec26,"Local",%REG_SZ%, %13%\lsm6dsv_0_16g.json
+
+; Updating registry of lsm6dsv_0.json to remote path \vendor\etc\sensors\config\lsm6dsv_0.json
+HKR,Mappings\FASTRPC\2ba412a3f388830f960b8bc6e57d807e099970d37065af95d60d6134aec69495,"Remote",%REG_SZ%, \vendor\etc\sensors\config\lsm6dsv_0.json
+HKR,Mappings\FASTRPC\2ba412a3f388830f960b8bc6e57d807e099970d37065af95d60d6134aec69495,"Local",%REG_SZ%, %13%\lsm6dsv_0.json
+
+; Updating registry of json.lst to remote path \vendor\etc\sensors\config\json.lst
+HKR,Mappings\FASTRPC\1b690b3713fa3c372c073f2edea5d971cdd5492d59e3edbaac82d81c7b969d25,"Remote",%REG_SZ%, \vendor\etc\sensors\config\json.lst
+HKR,Mappings\FASTRPC\1b690b3713fa3c372c073f2edea5d971cdd5492d59e3edbaac82d81c7b969d25,"Local",%REG_SZ%, %13%\json.lst
+
+; Updating registry of disable_mdsp_clients_cm.json to remote path \vendor\etc\sensors\config\disable_mdsp_clients_cm.json
+HKR,Mappings\FASTRPC\6befdf2f252d8b74c7b326f8139269820b7645bcf2f55f19edad990f32963c41,"Remote",%REG_SZ%, \vendor\etc\sensors\config\disable_mdsp_clients_cm.json
+HKR,Mappings\FASTRPC\6befdf2f252d8b74c7b326f8139269820b7645bcf2f55f19edad990f32963c41,"Local",%REG_SZ%, %13%\disable_mdsp_clients_cm.json
+
+; Updating registry of default_sensors.json to remote path \vendor\etc\sensors\config\default_sensors.json
+HKR,Mappings\FASTRPC\52d65a4054ce611a95f8e472b705a2982c85bb54d8603636d10f4fa6dce3b1ba,"Remote",%REG_SZ%, \vendor\etc\sensors\config\default_sensors.json
+HKR,Mappings\FASTRPC\52d65a4054ce611a95f8e472b705a2982c85bb54d8603636d10f4fa6dce3b1ba,"Local",%REG_SZ%, %13%\default_sensors.json
+
+; Updating registry of ak991x_dri_1.json to remote path \vendor\etc\sensors\config\ak991x_dri_1.json
+HKR,Mappings\FASTRPC\8ad893fafe9a052270e3e2a71b0ec6fe204f7e17e72fae053c0983e642cead37,"Remote",%REG_SZ%, \vendor\etc\sensors\config\ak991x_dri_1.json
+HKR,Mappings\FASTRPC\8ad893fafe9a052270e3e2a71b0ec6fe204f7e17e72fae053c0983e642cead37,"Local",%REG_SZ%, %13%\ak991x_dri_1.json
+
+; Updating registry of ak991x_dri_0.json to remote path \vendor\etc\sensors\config\ak991x_dri_0.json
+HKR,Mappings\FASTRPC\e044be226739ef8bd79c99131b59bfbc4ec2ea98eb21d239bee32e0599490421,"Remote",%REG_SZ%, \vendor\etc\sensors\config\ak991x_dri_0.json
+HKR,Mappings\FASTRPC\e044be226739ef8bd79c99131b59bfbc4ec2ea98eb21d239bee32e0599490421,"Local",%REG_SZ%, %13%\ak991x_dri_0.json
+
+; Updating registry of 8380_qsh_ble_0.json to remote path \vendor\etc\sensors\config\8380_qsh_ble_0.json
+HKR,Mappings\FASTRPC\3e193c09f422701867255b60cf383a3a88a908224aa4680c2d152f51c08cb640,"Remote",%REG_SZ%, \vendor\etc\sensors\config\8380_qsh_ble_0.json
+HKR,Mappings\FASTRPC\3e193c09f422701867255b60cf383a3a88a908224aa4680c2d152f51c08cb640,"Local",%REG_SZ%, %13%\8380_qsh_ble_0.json
+
+; Updating registry of 8380_power_0.json to remote path \vendor\etc\sensors\config\8380_power_0.json
+HKR,Mappings\FASTRPC\150ccf3943dc23187d030c396903be8f452f522d10ae56bf060bda0929a15457,"Remote",%REG_SZ%, \vendor\etc\sensors\config\8380_power_0.json
+HKR,Mappings\FASTRPC\150ccf3943dc23187d030c396903be8f452f522d10ae56bf060bda0929a15457,"Local",%REG_SZ%, %13%\8380_power_0.json
+
+; Updating registry of 8380_lps22df_0.json to remote path \vendor\etc\sensors\config\8380_lps22df_0.json
+HKR,Mappings\FASTRPC\02fb0dce1c707790e1e551b0c7678e5faa6eb40b6a17fcce2a83a867d630c1b5,"Remote",%REG_SZ%, \vendor\etc\sensors\config\8380_lps22df_0.json
+HKR,Mappings\FASTRPC\02fb0dce1c707790e1e551b0c7678e5faa6eb40b6a17fcce2a83a867d630c1b5,"Local",%REG_SZ%, %13%\8380_lps22df_0.json
+
+; Updating registry of 8380_irq.json to remote path \vendor\etc\sensors\config\8380_irq.json
+HKR,Mappings\FASTRPC\4881cef573d663e3060520ac5b5c3ba098fdd9668b8a32e71e4b892c99563fab,"Remote",%REG_SZ%, \vendor\etc\sensors\config\8380_irq.json
+HKR,Mappings\FASTRPC\4881cef573d663e3060520ac5b5c3ba098fdd9668b8a32e71e4b892c99563fab,"Local",%REG_SZ%, %13%\8380_irq.json
+
+; Updating registry of 8380_idp_tmd2755.json to remote path \vendor\etc\sensors\config\8380_idp_tmd2755.json
+HKR,Mappings\FASTRPC\83b9c1588fc83ba90c8398837b478be8001789360d0745b6c442320370fe1f9e,"Remote",%REG_SZ%, \vendor\etc\sensors\config\8380_idp_tmd2755.json
+HKR,Mappings\FASTRPC\83b9c1588fc83ba90c8398837b478be8001789360d0745b6c442320370fe1f9e,"Local",%REG_SZ%, %13%\8380_idp_tmd2755.json
+
+; Updating registry of 8380_idp_tcs3430_0.json to remote path \vendor\etc\sensors\config\8380_idp_tcs3430_0.json
+HKR,Mappings\FASTRPC\913d6ac2b51e47451e1b2df7a908d9550e14df49029e08ecb5e603034ea9d7e3,"Remote",%REG_SZ%, \vendor\etc\sensors\config\8380_idp_tcs3430_0.json
+HKR,Mappings\FASTRPC\913d6ac2b51e47451e1b2df7a908d9550e14df49029e08ecb5e603034ea9d7e3,"Local",%REG_SZ%, %13%\8380_idp_tcs3430_0.json
+
+; Updating registry of 8380_idp_tcs3408_0.json to remote path \vendor\etc\sensors\config\8380_idp_tcs3408_0.json
+HKR,Mappings\FASTRPC\edbd2624c7002eac550d7c28912be523e772dea804be2f56740f2aa414558868,"Remote",%REG_SZ%, \vendor\etc\sensors\config\8380_idp_tcs3408_0.json
+HKR,Mappings\FASTRPC\edbd2624c7002eac550d7c28912be523e772dea804be2f56740f2aa414558868,"Local",%REG_SZ%, %13%\8380_idp_tcs3408_0.json
+
+; Updating registry of 8380_idp_lsm6dsv_1.json to remote path \vendor\etc\sensors\config\8380_idp_lsm6dsv_1.json
+HKR,Mappings\FASTRPC\c47bee0bfa83963d006bb53fdfbfb81c9f0c370e81833577fa0359a3d1b0f7c9,"Remote",%REG_SZ%, \vendor\etc\sensors\config\8380_idp_lsm6dsv_1.json
+HKR,Mappings\FASTRPC\c47bee0bfa83963d006bb53fdfbfb81c9f0c370e81833577fa0359a3d1b0f7c9,"Local",%REG_SZ%, %13%\8380_idp_lsm6dsv_1.json
+
+; Updating registry of 8380_idp_lsm6dsv_0.json to remote path \vendor\etc\sensors\config\8380_idp_lsm6dsv_0.json
+HKR,Mappings\FASTRPC\6181b7bb15b2eb2343bf449b823c1f9d74113db2425687eb98f55a3cd86a9b6a,"Remote",%REG_SZ%, \vendor\etc\sensors\config\8380_idp_lsm6dsv_0.json
+HKR,Mappings\FASTRPC\6181b7bb15b2eb2343bf449b823c1f9d74113db2425687eb98f55a3cd86a9b6a,"Local",%REG_SZ%, %13%\8380_idp_lsm6dsv_0.json
+
+; Updating registry of 8380_idp_ak991x_1.json to remote path \vendor\etc\sensors\config\8380_idp_ak991x_1.json
+HKR,Mappings\FASTRPC\8c13d914d041c701c821880a7936742cf8225e60ea77793f9be9e633311defcf,"Remote",%REG_SZ%, \vendor\etc\sensors\config\8380_idp_ak991x_1.json
+HKR,Mappings\FASTRPC\8c13d914d041c701c821880a7936742cf8225e60ea77793f9be9e633311defcf,"Local",%REG_SZ%, %13%\8380_idp_ak991x_1.json
+
+; Updating registry of 8380_idp_ak991x_0.json to remote path \vendor\etc\sensors\config\8380_idp_ak991x_0.json
+HKR,Mappings\FASTRPC\b3d550284102f930d14bac5687e409e446b1124a2a9f0bcf86f71773fffb950b,"Remote",%REG_SZ%, \vendor\etc\sensors\config\8380_idp_ak991x_0.json
+HKR,Mappings\FASTRPC\b3d550284102f930d14bac5687e409e446b1124a2a9f0bcf86f71773fffb950b,"Local",%REG_SZ%, %13%\8380_idp_ak991x_0.json
+
+; Updating registry of 8380_dynamic_sensors.json to remote path \vendor\etc\sensors\config\8380_dynamic_sensors.json
+HKR,Mappings\FASTRPC\0b6803b048de5f7c2990820c3be1fb9dcee10e0d4451e5d98737191a89a1aa5a,"Remote",%REG_SZ%, \vendor\etc\sensors\config\8380_dynamic_sensors.json
+HKR,Mappings\FASTRPC\0b6803b048de5f7c2990820c3be1fb9dcee10e0d4451e5d98737191a89a1aa5a,"Local",%REG_SZ%, %13%\8380_dynamic_sensors.json
+
+; Updating registry of 8380_crd_tmd2755.json to remote path \vendor\etc\sensors\config\8380_crd_tmd2755.json
+HKR,Mappings\FASTRPC\31b913a8d4915f19ae43c5aac61fb52cc421ee3b02bd3d41fc9743c14a8e3765,"Remote",%REG_SZ%, \vendor\etc\sensors\config\8380_crd_tmd2755.json
+HKR,Mappings\FASTRPC\31b913a8d4915f19ae43c5aac61fb52cc421ee3b02bd3d41fc9743c14a8e3765,"Local",%REG_SZ%, %13%\8380_crd_tmd2755.json
+
+; Updating registry of 8380_crd_tcs3430_0.json to remote path \vendor\etc\sensors\config\8380_crd_tcs3430_0.json
+HKR,Mappings\FASTRPC\684defbb6da9cb8bbba436a795c12bdcf14282fa4343006dbcc754f558cc7d40,"Remote",%REG_SZ%, \vendor\etc\sensors\config\8380_crd_tcs3430_0.json
+HKR,Mappings\FASTRPC\684defbb6da9cb8bbba436a795c12bdcf14282fa4343006dbcc754f558cc7d40,"Local",%REG_SZ%, %13%\8380_crd_tcs3430_0.json
+
+; Updating registry of 8380_crd_tcs3408_0.json to remote path \vendor\etc\sensors\config\8380_crd_tcs3408_0.json
+HKR,Mappings\FASTRPC\70400c320f872430e536a90950f1365b1c53cefbb5ebc5c068cf214d3058c9d6,"Remote",%REG_SZ%, \vendor\etc\sensors\config\8380_crd_tcs3408_0.json
+HKR,Mappings\FASTRPC\70400c320f872430e536a90950f1365b1c53cefbb5ebc5c068cf214d3058c9d6,"Local",%REG_SZ%, %13%\8380_crd_tcs3408_0.json
+
+; Updating registry of 8380_crd_lsm6dsv_keyboard.json to remote path \vendor\etc\sensors\config\8380_crd_lsm6dsv_keyboard.json
+HKR,Mappings\FASTRPC\9f3270bde7c1c0775e7c50d3f0c5b53c283dd671caee3c93b7f4c41650e1a7ff,"Remote",%REG_SZ%, \vendor\etc\sensors\config\8380_crd_lsm6dsv_keyboard.json
+HKR,Mappings\FASTRPC\9f3270bde7c1c0775e7c50d3f0c5b53c283dd671caee3c93b7f4c41650e1a7ff,"Local",%REG_SZ%, %13%\8380_crd_lsm6dsv_keyboard.json
+
+; Updating registry of 8380_crd_lsm6dsv_display.json to remote path \vendor\etc\sensors\config\8380_crd_lsm6dsv_display.json
+HKR,Mappings\FASTRPC\97dcf8d8d95da9365140c9906dd99dba15b29cb96ee5afcd7db9f010a422577a,"Remote",%REG_SZ%, \vendor\etc\sensors\config\8380_crd_lsm6dsv_display.json
+HKR,Mappings\FASTRPC\97dcf8d8d95da9365140c9906dd99dba15b29cb96ee5afcd7db9f010a422577a,"Local",%REG_SZ%, %13%\8380_crd_lsm6dsv_display.json
+
+; Updating registry of 8380_crd_ak991x_keyboard.json to remote path \vendor\etc\sensors\config\8380_crd_ak991x_keyboard.json
+HKR,Mappings\FASTRPC\034bcf5086fbb8a67b4d95efd6c910c4ebe0f6f1e5178bb9b9481c56bae9179d,"Remote",%REG_SZ%, \vendor\etc\sensors\config\8380_crd_ak991x_keyboard.json
+HKR,Mappings\FASTRPC\034bcf5086fbb8a67b4d95efd6c910c4ebe0f6f1e5178bb9b9481c56bae9179d,"Local",%REG_SZ%, %13%\8380_crd_ak991x_keyboard.json
+
+; Updating registry of 8380_crd_ak991x_display.json to remote path \vendor\etc\sensors\config\8380_crd_ak991x_display.json
+HKR,Mappings\FASTRPC\a38d332266b3c6a5c4d853583b54b4c20b08691ddc8d2fa0df3d0fdb78670dfd,"Remote",%REG_SZ%, \vendor\etc\sensors\config\8380_crd_ak991x_display.json
+HKR,Mappings\FASTRPC\a38d332266b3c6a5c4d853583b54b4c20b08691ddc8d2fa0df3d0fdb78670dfd,"Local",%REG_SZ%, %13%\8380_crd_ak991x_display.json
+
+
+[HashMapping_NonConfigFiles]
+
+; Updating registry of ov08x_3.pb to remote path \vendor\lib64\camera\ov08x_3.pb
+HKR,Mappings\FASTRPC\e1b725e2817d82aca2cf5a02f04b6d46bdafbee5d2dc6354d1a5968bdc00445a,"Remote",%REG_SZ%, \vendor\lib64\camera\ov08x_3.pb
+HKR,Mappings\FASTRPC\e1b725e2817d82aca2cf5a02f04b6d46bdafbee5d2dc6354d1a5968bdc00445a,"Local",%REG_SZ%, %13%\ov08x_3.pb
+
+; Updating registry of ov08x_2.pb to remote path \vendor\lib64\camera\ov08x_2.pb
+HKR,Mappings\FASTRPC\51d9b4cb6f31069500dfa1efbe29105851a8c6ebb87b1613dcdf2ca864d8f39f,"Remote",%REG_SZ%, \vendor\lib64\camera\ov08x_2.pb
+HKR,Mappings\FASTRPC\51d9b4cb6f31069500dfa1efbe29105851a8c6ebb87b1613dcdf2ca864d8f39f,"Local",%REG_SZ%, %13%\ov08x_2.pb
+
+; Updating registry of ov02c10_2.pb to remote path \vendor\lib64\camera\ov02c10_2.pb
+HKR,Mappings\FASTRPC\09f89813138df044d3abc35354f826570a28c713d0a161b47874e34912f77321,"Remote",%REG_SZ%, \vendor\lib64\camera\ov02c10_2.pb
+HKR,Mappings\FASTRPC\09f89813138df044d3abc35354f826570a28c713d0a161b47874e34912f77321,"Local",%REG_SZ%, %13%\ov02c10_2.pb
+
+; Updating registry of imx688_2.pb to remote path \vendor\lib64\camera\imx688_2.pb
+HKR,Mappings\FASTRPC\21823283688926507be73cb28777cbb791be4733ca0eb33b20809cd90a01a027,"Remote",%REG_SZ%, \vendor\lib64\camera\imx688_2.pb
+HKR,Mappings\FASTRPC\21823283688926507be73cb28777cbb791be4733ca0eb33b20809cd90a01a027,"Local",%REG_SZ%, %13%\imx688_2.pb
+
+
+; Updating registry of ov08x_3.pb to remote path \vendor\lib64\camera\ov08x_3.pb
+HKR,Mappings\FASTRPC\e1b725e2817d82aca2cf5a02f04b6d46bdafbee5d2dc6354d1a5968bdc00445a,"Remote",%REG_SZ%, \vendor\lib64\camera\ov08x_3.pb
+HKR,Mappings\FASTRPC\e1b725e2817d82aca2cf5a02f04b6d46bdafbee5d2dc6354d1a5968bdc00445a,"Local",%REG_SZ%, %13%\ov08x_3.pb
+
+; Updating registry of ov08x_2.pb to remote path \vendor\lib64\camera\ov08x_2.pb
+HKR,Mappings\FASTRPC\51d9b4cb6f31069500dfa1efbe29105851a8c6ebb87b1613dcdf2ca864d8f39f,"Remote",%REG_SZ%, \vendor\lib64\camera\ov08x_2.pb
+HKR,Mappings\FASTRPC\51d9b4cb6f31069500dfa1efbe29105851a8c6ebb87b1613dcdf2ca864d8f39f,"Local",%REG_SZ%, %13%\ov08x_2.pb
+
+; Updating registry of ov02c10_2.pb to remote path \vendor\lib64\camera\ov02c10_2.pb
+HKR,Mappings\FASTRPC\09f89813138df044d3abc35354f826570a28c713d0a161b47874e34912f77321,"Remote",%REG_SZ%, \vendor\lib64\camera\ov02c10_2.pb
+HKR,Mappings\FASTRPC\09f89813138df044d3abc35354f826570a28c713d0a161b47874e34912f77321,"Local",%REG_SZ%, %13%\ov02c10_2.pb
+
+; Updating registry of imx688_2.pb to remote path \vendor\lib64\camera\imx688_2.pb
+HKR,Mappings\FASTRPC\21823283688926507be73cb28777cbb791be4733ca0eb33b20809cd90a01a027,"Remote",%REG_SZ%, \vendor\lib64\camera\imx688_2.pb
+HKR,Mappings\FASTRPC\21823283688926507be73cb28777cbb791be4733ca0eb33b20809cd90a01a027,"Local",%REG_SZ%, %13%\imx688_2.pb
+
+
+; Updating registry of ov08x_3.pb to remote path \vendor\lib64\camera\ov08x_3.pb
+HKR,Mappings\FASTRPC\e1b725e2817d82aca2cf5a02f04b6d46bdafbee5d2dc6354d1a5968bdc00445a,"Remote",%REG_SZ%, \vendor\lib64\camera\ov08x_3.pb
+HKR,Mappings\FASTRPC\e1b725e2817d82aca2cf5a02f04b6d46bdafbee5d2dc6354d1a5968bdc00445a,"Local",%REG_SZ%, %13%\ov08x_3.pb
+
+; Updating registry of ov08x_2.pb to remote path \vendor\lib64\camera\ov08x_2.pb
+HKR,Mappings\FASTRPC\51d9b4cb6f31069500dfa1efbe29105851a8c6ebb87b1613dcdf2ca864d8f39f,"Remote",%REG_SZ%, \vendor\lib64\camera\ov08x_2.pb
+HKR,Mappings\FASTRPC\51d9b4cb6f31069500dfa1efbe29105851a8c6ebb87b1613dcdf2ca864d8f39f,"Local",%REG_SZ%, %13%\ov08x_2.pb
+
+; Updating registry of ov02c10_2.pb to remote path \vendor\lib64\camera\ov02c10_2.pb
+HKR,Mappings\FASTRPC\09f89813138df044d3abc35354f826570a28c713d0a161b47874e34912f77321,"Remote",%REG_SZ%, \vendor\lib64\camera\ov02c10_2.pb
+HKR,Mappings\FASTRPC\09f89813138df044d3abc35354f826570a28c713d0a161b47874e34912f77321,"Local",%REG_SZ%, %13%\ov02c10_2.pb
+
+; Updating registry of imx688_2.pb to remote path \vendor\lib64\camera\imx688_2.pb
+HKR,Mappings\FASTRPC\21823283688926507be73cb28777cbb791be4733ca0eb33b20809cd90a01a027,"Remote",%REG_SZ%, \vendor\lib64\camera\imx688_2.pb
+HKR,Mappings\FASTRPC\21823283688926507be73cb28777cbb791be4733ca0eb33b20809cd90a01a027,"Local",%REG_SZ%, %13%\imx688_2.pb
+
+
+;Onetime Setting
+HKR,Mappings\FASTRPC\e43d866af7adc302302410808e211f956e6cb41a7483fa1a67f21bcd7264f17e,"Remote",%REG_SZ%, \vendor\etc\sensors\config
+HKR,Mappings\FASTRPC\e43d866af7adc302302410808e211f956e6cb41a7483fa1a67f21bcd7264f17e,"Local",%REG_SZ%, %13%
+
+[HashMapping_PlatFiles]
+
+; Updating registry of soc_id to remote path \sys\devices\soc0\soc_id
+HKR,Mappings\FASTRPC\a3303f30cb6f353f5025ea6e40cc2ef7d4654c3c0e505fe5a04cc4b688cde003,"Remote",%REG_SZ%, \sys\devices\soc0\soc_id
+HKR,Mappings\FASTRPC\a3303f30cb6f353f5025ea6e40cc2ef7d4654c3c0e505fe5a04cc4b688cde003,"Local",%REG_SZ%, %13%\soc_id
+
+; Updating registry of revision to remote path \sys\devices\soc0\revision
+HKR,Mappings\FASTRPC\2b214ddf3326016519afcb268f63623b80b91a65265277668e4d020d87dd9078,"Remote",%REG_SZ%, \sys\devices\soc0\revision
+HKR,Mappings\FASTRPC\2b214ddf3326016519afcb268f63623b80b91a65265277668e4d020d87dd9078,"Local",%REG_SZ%, %13%\revision
+
+; Updating registry of platform_version to remote path \sys\devices\soc0\platform_version
+HKR,Mappings\FASTRPC\8f88be320664d18a70520d01269c4fc73ed74028721e60e41a1fe9c61fe490c6,"Remote",%REG_SZ%, \sys\devices\soc0\platform_version
+HKR,Mappings\FASTRPC\8f88be320664d18a70520d01269c4fc73ed74028721e60e41a1fe9c61fe490c6,"Local",%REG_SZ%, %13%\platform_version
+
+; Updating registry of platform_subtype_id to remote path \sys\devices\soc0\platform_subtype_id
+HKR,Mappings\FASTRPC\a0124b002549cc2d59b3f54a22331eaa0a73255237842030cf5ca5f39ccb6358,"Remote",%REG_SZ%, \sys\devices\soc0\platform_subtype_id
+HKR,Mappings\FASTRPC\a0124b002549cc2d59b3f54a22331eaa0a73255237842030cf5ca5f39ccb6358,"Local",%REG_SZ%, %13%\platform_subtype_id
+
+; Updating registry of platform_subtype to remote path \sys\devices\soc0\platform_subtype
+HKR,Mappings\FASTRPC\790f252e03915bac9c490effa92c253c1f6f37096ec20f530548cbcc18f57893,"Remote",%REG_SZ%, \sys\devices\soc0\platform_subtype
+HKR,Mappings\FASTRPC\790f252e03915bac9c490effa92c253c1f6f37096ec20f530548cbcc18f57893,"Local",%REG_SZ%, %13%\platform_subtype
+
+; Updating registry of hw_platform to remote path \sys\devices\soc0\hw_platform
+HKR,Mappings\FASTRPC\1b86e9f30e6b65ca6648586f67860094e10e6b666781c87ef8c5be32262bde01,"Remote",%REG_SZ%, \sys\devices\soc0\hw_platform
+HKR,Mappings\FASTRPC\1b86e9f30e6b65ca6648586f67860094e10e6b666781c87ef8c5be32262bde01,"Local",%REG_SZ%, %13%\hw_platform
+
+
+; Updating registry of soc_id to remote path \sys\devices\soc0\soc_id
+HKR,Mappings\FASTRPC\a3303f30cb6f353f5025ea6e40cc2ef7d4654c3c0e505fe5a04cc4b688cde003,"Remote",%REG_SZ%, \sys\devices\soc0\soc_id
+HKR,Mappings\FASTRPC\a3303f30cb6f353f5025ea6e40cc2ef7d4654c3c0e505fe5a04cc4b688cde003,"Local",%REG_SZ%, %13%\soc_id
+
+; Updating registry of revision to remote path \sys\devices\soc0\revision
+HKR,Mappings\FASTRPC\2b214ddf3326016519afcb268f63623b80b91a65265277668e4d020d87dd9078,"Remote",%REG_SZ%, \sys\devices\soc0\revision
+HKR,Mappings\FASTRPC\2b214ddf3326016519afcb268f63623b80b91a65265277668e4d020d87dd9078,"Local",%REG_SZ%, %13%\revision
+
+; Updating registry of platform_version to remote path \sys\devices\soc0\platform_version
+HKR,Mappings\FASTRPC\8f88be320664d18a70520d01269c4fc73ed74028721e60e41a1fe9c61fe490c6,"Remote",%REG_SZ%, \sys\devices\soc0\platform_version
+HKR,Mappings\FASTRPC\8f88be320664d18a70520d01269c4fc73ed74028721e60e41a1fe9c61fe490c6,"Local",%REG_SZ%, %13%\platform_version
+
+; Updating registry of platform_subtype_id to remote path \sys\devices\soc0\platform_subtype_id
+HKR,Mappings\FASTRPC\a0124b002549cc2d59b3f54a22331eaa0a73255237842030cf5ca5f39ccb6358,"Remote",%REG_SZ%, \sys\devices\soc0\platform_subtype_id
+HKR,Mappings\FASTRPC\a0124b002549cc2d59b3f54a22331eaa0a73255237842030cf5ca5f39ccb6358,"Local",%REG_SZ%, %13%\platform_subtype_id
+
+; Updating registry of platform_subtype to remote path \sys\devices\soc0\platform_subtype
+HKR,Mappings\FASTRPC\790f252e03915bac9c490effa92c253c1f6f37096ec20f530548cbcc18f57893,"Remote",%REG_SZ%, \sys\devices\soc0\platform_subtype
+HKR,Mappings\FASTRPC\790f252e03915bac9c490effa92c253c1f6f37096ec20f530548cbcc18f57893,"Local",%REG_SZ%, %13%\platform_subtype
+
+; Updating registry of hw_platform to remote path \sys\devices\soc0\hw_platform
+HKR,Mappings\FASTRPC\1b86e9f30e6b65ca6648586f67860094e10e6b666781c87ef8c5be32262bde01,"Remote",%REG_SZ%, \sys\devices\soc0\hw_platform
+HKR,Mappings\FASTRPC\1b86e9f30e6b65ca6648586f67860094e10e6b666781c87ef8c5be32262bde01,"Local",%REG_SZ%, %13%\hw_platform
+
+
+; Updating registry of soc_id to remote path \sys\devices\soc0\soc_id
+HKR,Mappings\FASTRPC\a3303f30cb6f353f5025ea6e40cc2ef7d4654c3c0e505fe5a04cc4b688cde003,"Remote",%REG_SZ%, \sys\devices\soc0\soc_id
+HKR,Mappings\FASTRPC\a3303f30cb6f353f5025ea6e40cc2ef7d4654c3c0e505fe5a04cc4b688cde003,"Local",%REG_SZ%, %13%\soc_id
+
+; Updating registry of revision to remote path \sys\devices\soc0\revision
+HKR,Mappings\FASTRPC\2b214ddf3326016519afcb268f63623b80b91a65265277668e4d020d87dd9078,"Remote",%REG_SZ%, \sys\devices\soc0\revision
+HKR,Mappings\FASTRPC\2b214ddf3326016519afcb268f63623b80b91a65265277668e4d020d87dd9078,"Local",%REG_SZ%, %13%\revision
+
+; Updating registry of platform_version to remote path \sys\devices\soc0\platform_version
+HKR,Mappings\FASTRPC\8f88be320664d18a70520d01269c4fc73ed74028721e60e41a1fe9c61fe490c6,"Remote",%REG_SZ%, \sys\devices\soc0\platform_version
+HKR,Mappings\FASTRPC\8f88be320664d18a70520d01269c4fc73ed74028721e60e41a1fe9c61fe490c6,"Local",%REG_SZ%, %13%\platform_version
+
+; Updating registry of platform_subtype_id to remote path \sys\devices\soc0\platform_subtype_id
+HKR,Mappings\FASTRPC\a0124b002549cc2d59b3f54a22331eaa0a73255237842030cf5ca5f39ccb6358,"Remote",%REG_SZ%, \sys\devices\soc0\platform_subtype_id
+HKR,Mappings\FASTRPC\a0124b002549cc2d59b3f54a22331eaa0a73255237842030cf5ca5f39ccb6358,"Local",%REG_SZ%, %13%\platform_subtype_id
+
+; Updating registry of platform_subtype to remote path \sys\devices\soc0\platform_subtype
+HKR,Mappings\FASTRPC\790f252e03915bac9c490effa92c253c1f6f37096ec20f530548cbcc18f57893,"Remote",%REG_SZ%, \sys\devices\soc0\platform_subtype
+HKR,Mappings\FASTRPC\790f252e03915bac9c490effa92c253c1f6f37096ec20f530548cbcc18f57893,"Local",%REG_SZ%, %13%\platform_subtype
+
+; Updating registry of hw_platform to remote path \sys\devices\soc0\hw_platform
+HKR,Mappings\FASTRPC\1b86e9f30e6b65ca6648586f67860094e10e6b666781c87ef8c5be32262bde01,"Remote",%REG_SZ%, \sys\devices\soc0\hw_platform
+HKR,Mappings\FASTRPC\1b86e9f30e6b65ca6648586f67860094e10e6b666781c87ef8c5be32262bde01,"Local",%REG_SZ%, %13%\hw_platform
+
+
+;Onetime Setting
+HKR,Mappings\FASTRPC\ffaee78c94a2a70f9f84c8510369ed2c2743021bb9df14bf5aff9a5c2b337efb,"Remote",%REG_SZ%, \sys\devices\soc0
+HKR,Mappings\FASTRPC\ffaee78c94a2a70f9f84c8510369ed2c2743021bb9df14bf5aff9a5c2b337efb,"Local",%REG_SZ%, %13%
+
+
+
+[Strings]
+; non localizable
+REG_SZ                = 0x00000000
+REG_DWORD             = 0x00010001
+REG_BINARY            = 0x00000001
+REG_MULTI_SZ          = 0x00010000
+
+
+; localizable
+MediaDescription = "Qualcomm Sensor Configuration Disk"
+QCOM             = "Qualcomm Technologies Inc"
+ConfigDesc_Display       = "Qualcomm(R) All-Ways Aware(TM) Sensor Platform Device - Display"
+ConfigDesc_Keyboard      = "Qualcomm(R) All-Ways Aware(TM) Sensor Platform Device - Keyboard"

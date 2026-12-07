@@ -1,0 +1,617 @@
+;
+; Copyright (c) 2012-2021 Qualcomm Technologies, Inc. All Rights Reserved.
+;
+; Qualcomm Proprietary and Confidential.
+; Export of this technology or software is regulated by the U.S. Government.
+; Diversion contrary to U.S. law prohibited.
+;
+;
+;Module Name:
+;    qccamavs8380.inf
+;
+;Abstract:
+;    Qualcomm pin centric Camera AVStream mini driver (qccamavs8380.sys) installation file.
+;
+;
+
+;---------------------------------------------------------------
+;                       D D I n s t a l l
+;---------------------------------------------------------------
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = Extension
+ClassGUID={e2f84ce7-8efa-411c-aa69-97454ca4cb57}
+ExtensionId   = {A882D99B-2BB1-484C-B438-A24B8B506686}
+Provider    = %QC%
+Catalogfile = qccamavsqrd_extension8380.cat
+DriverVer = 11/17/2025,1.0.3921.7219
+PnpLockdown=1
+
+[Manufacturer]
+%QC%=Qualcomm,NTARM64.10.0...16299
+
+[Qualcomm.NTARM64.10.0...16299]
+%qccamavs.DeviceDesc%=QCCamAvs,VIDEO\QCOM_AVStream_8380
+
+[DestinationDirs]
+DefaultDestDir   = 13
+PostDeviceMFT.Files  = 13
+
+[SourceDisksNames]
+1 = %qccamavs.DiskName%
+
+[SourceDisksFiles]
+QcPDMFT8380.dll = 1,
+
+[PostDeviceMFT.Files]
+QcPDMFT8380.dll
+
+
+[QCCamAvs.NT]
+CopyFiles = PostDeviceMFT.Files
+
+
+[QCCamAvs.NT.HW]
+AddReg = QCCamAvs.Reg.Security,ESDSetting,DMFTRegistration1,PrivacyShutterSetting
+
+[QCCamAvs.Reg.Security]
+HKR,,DeviceCharacteristics,0x10001,0x100
+HKR,,PlatformId,0x10001,0x3
+
+[ESDSetting]
+HKR,,ESDRecoveryTimeoutValue,0x00010001,1000
+
+[DMFTRegistration1]
+; system32
+HKLM, SOFTWARE\Classes\CLSID\{0E313280-3169-4F41-A329-9E854169634F},                    ,%REG_SZ%,"MFT1"
+HKLM, SOFTWARE\Classes\CLSID\{0E313280-3169-4F41-A329-9E854169634F}\InprocServer32,     ,%REG_EXPAND_SZ%,"%13%\QcPDMFT8380.dll"
+HKLM, SOFTWARE\Classes\CLSID\{0E313280-3169-4F41-A329-9E854169634F}\InprocServer32,     ThreadingModel,,"Both"
+
+[PrivacyShutterSetting]
+HKR,,PrivacyShutterMethod,0x10001,1                         ; 0 - ImageAnalysis, 1 - GPIO
+HKR,,PrivacyShutterControl,0x10001,1                        ; 0 - ControlTypeShutter, 1 - ControlTypeSwitch
+
+; If privacy shutter supported, uncomment below, update 0x0 with desired GPIO index, 
+; and add PrivacyShutterSetting to the end of AddReg section under [QCCamAvs.NT.HW].
+;HKR,,PrivacyShutterGpioIndex,0x00010001,0x0
+
+[QCCamAvs.NT.Interfaces]
+AddInterface = %KSCATEGORY_VIDEO_CAMERA%,  "%BackSensor.RefGuid%",  BackSensor.CaptureInterface.NT,
+AddInterface = %KSCATEGORY_VIDEO_CAMERA%,  "%FrontSensor.RefGuid%", FrontSensor.CaptureInterface.NT,
+AddInterface = %KSCATEGORY_SENSOR_CAMERA%, "%AuxSensor.RefGuid%",   AuxSensor.CaptureInterface.NT,
+AddInterface = %KSCATEGORY_CAPTURE%,       "%BackSensor.RefGuid%",  BackSensor.CaptureInterface.NT,
+AddInterface = %KSCATEGORY_CAPTURE%,       "%FrontSensor.RefGuid%", FrontSensor.CaptureInterface.NT,
+AddInterface = %KSCATEGORY_VIDEO%,         "%BackSensor.RefGuid%",  BackSensor.CaptureInterface.NT,
+AddInterface = %KSCATEGORY_VIDEO%,         "%FrontSensor.RefGuid%", FrontSensor.CaptureInterface.NT,
+
+[BackSensor.CaptureInterface.NT]
+AddReg=QCCamAvs.Reg.BackSensor
+
+
+[FrontSensor.CaptureInterface.NT]
+AddReg=QCCamAvs.Reg.FrontSensor
+
+[AuxSensor.CaptureInterface.NT]
+AddReg=QCCamAvs.Reg.AuxSensor
+
+;---------------------------------------------------------------
+;              B a c k   S e n s o r   A d d R e g
+;---------------------------------------------------------------
+[QCCamAvs.Reg.BackSensor]
+;--------------------------------
+; Camera Profiles:  Back Sensor
+; 10 => 16:9 ratio resolutions
+; 20 => 4:3 ratio resolutions
+;--------------------------------
+
+;Legacy profile - Nativecam app is one of the apps to use this
+HKR,"Profiles\KSCAMERAPROFILE_Legacy,0","MTF0",0,"%PINNAME_VIDEO_PREVIEW%:((RES==;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_Legacy,0","MTF1",0,"%PINNAME_IMAGE%:((RES==;FRT<=30,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_Legacy,0","MTF2",0,"%PINNAME_VIDEO_CAPTURE%:((RES==;FRT<=60,1;SUT==NV12))"
+
+; [RFC] Balanced Video Photo,10, PreviewPin, Defaults
+HKR,"Profiles\KSCAMERAPROFILE_BalancedVideoAndPhoto,10","MTF0",0,"%PINNAME_VIDEO_PREVIEW%:((RES==%RES_FHD%;FRT==30,1;SUT==NV12))" ;FHD, 30FPS
+HKR,"Profiles\KSCAMERAPROFILE_BalancedVideoAndPhoto,10","MTF1",0,"%PINNAME_VIDEO_PREVIEW%:((RES==%RES_HD%;FRT==30,1;SUT==NV12))"  ;HD,  30FPS
+; [RFC] Balanced Video Photo,10, ImagePin, Defaults
+HKR,"Profiles\KSCAMERAPROFILE_BalancedVideoAndPhoto,10","MTF2",0,"%PINNAME_IMAGE%:((RES==%RES_FHD%;FRT==75,10;SUT==NV12))" ;FHD, 30FPS
+HKR,"Profiles\KSCAMERAPROFILE_BalancedVideoAndPhoto,10","MTF3",0,"%PINNAME_IMAGE%:((RES==%RES_HD%;FRT==75,10;SUT==NV12))"  ;HD, 30FPS
+; [RFC] Balanced Video Photo,10, VideoPin, Defaults
+HKR,"Profiles\KSCAMERAPROFILE_BalancedVideoAndPhoto,10","MTF4",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_FHD%;FRT==30,1;SUT==NV12))" ;FHD, 30FPS
+HKR,"Profiles\KSCAMERAPROFILE_BalancedVideoAndPhoto,10","MTF5",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_HD%;FRT==30,1;SUT==NV12))"  ;HD, 30FPS
+
+; [RFC] Balanced Video Photo,20, PreviewPin, Defaults
+HKR,"Profiles\KSCAMERAPROFILE_BalancedVideoAndPhoto,20","MTF0",0,"%PINNAME_VIDEO_PREVIEW%:((RES==%RES_1440x1080%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_BalancedVideoAndPhoto,20","MTF1",0,"%PINNAME_VIDEO_PREVIEW%:((RES==%RES_XGA%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_BalancedVideoAndPhoto,20","MTF2",0,"%PINNAME_VIDEO_PREVIEW%:((RES==%RES_SVGA%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_BalancedVideoAndPhoto,20","MTF3",0,"%PINNAME_VIDEO_PREVIEW%:((RES==%RES_VGA%;FRT==30,1;SUT==NV12))"
+
+; [RFC] Balanced Video Photo,20, ImagePin, Defaults
+HKR,"Profiles\KSCAMERAPROFILE_BalancedVideoAndPhoto,20","MTF4",0,"%PINNAME_IMAGE%:((RES==%RES_12MP%;FRT==75,10;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_BalancedVideoAndPhoto,20","MTF5",0,"%PINNAME_IMAGE%:((RES==%RES_8MP%;FRT==75,10;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_BalancedVideoAndPhoto,20","MTF6",0,"%PINNAME_IMAGE%:((RES==%RES_3072x2304%;FRT==75,10;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_BalancedVideoAndPhoto,20","MTF7",0,"%PINNAME_IMAGE%:((RES==%RES_5MP%;FRT==75,10;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_BalancedVideoAndPhoto,20","MTF8",0,"%PINNAME_IMAGE%:((RES==%RES_QXGA%;FRT==75,10;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_BalancedVideoAndPhoto,20","MTF9",0,"%PINNAME_IMAGE%:((RES==%RES_UXGA%;FRT==75,10;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_BalancedVideoAndPhoto,20","MTF10",0,"%PINNAME_IMAGE%:((RES==%RES_4VGA%;FRT==75,10;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_BalancedVideoAndPhoto,20","MTF11",0,"%PINNAME_IMAGE%:((RES==%RES_XGA%;FRT==75,10;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_BalancedVideoAndPhoto,20","MTF12",0,"%PINNAME_IMAGE%:((RES==%RES_SVGA%;FRT==75,10;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_BalancedVideoAndPhoto,20","MTF13",0,"%PINNAME_IMAGE%:((RES==%RES_VGA%;FRT==75,10;SUT==NV12))"
+
+; [RFC] Balanced Video Photo,20, VideoPin, Defaults
+HKR,"Profiles\KSCAMERAPROFILE_BalancedVideoAndPhoto,20","MTF14",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_XGA%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_BalancedVideoAndPhoto,20","MTF15",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_SVGA%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_BalancedVideoAndPhoto,20","MTF16",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_VGA%;FRT==30,1;SUT==NV12))"
+
+
+; [RFC] HighQualityPhoto,10, VideoPin, Defaults
+HKR,"Profiles\KSCAMERAPROFILE_HighQualityPhoto,10","MTF0",0,"%PINNAME_VIDEO_PREVIEW%:((RES==%RES_FHD%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_HighQualityPhoto,10","MTF1",0,"%PINNAME_VIDEO_PREVIEW%:((RES==%RES_HD%;FRT==30,1;SUT==NV12))"
+
+; [RFC] HighQualityPhoto,10, ImagePin, Defaults
+HKR,"Profiles\KSCAMERAPROFILE_HighQualityPhoto,10","MTF2",0,"%PINNAME_IMAGE%:((RES==%RES_UHD%;FRT==75,10;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_HighQualityPhoto,10","MTF3",0,"%PINNAME_IMAGE%:((RES==%RES_FHD%;FRT==75,10;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_HighQualityPhoto,10","MTF4",0,"%PINNAME_IMAGE%:((RES==%RES_HD%;FRT==75,10;SUT==NV12))"
+; [RFC] HighQualityPhoto,10, VideoPin, Defaults
+HKR,"Profiles\KSCAMERAPROFILE_HighQualityPhoto,10","MTF5",0,"%PINNAME_VIDEO_CAPTURE%:(!)"
+
+; [RFC] HighQualityPhoto,20, PreviewPin, Defaults
+HKR,"Profiles\KSCAMERAPROFILE_HighQualityPhoto,20","MTF0",0,"%PINNAME_VIDEO_PREVIEW%:((RES==%RES_XGA%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_HighQualityPhoto,20","MTF1",0,"%PINNAME_VIDEO_PREVIEW%:((RES==%RES_SVGA%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_HighQualityPhoto,20","MTF2",0,"%PINNAME_VIDEO_PREVIEW%:((RES==%RES_VGA%;FRT==30,1;SUT==NV12))"
+
+; [RFC] HighQualityPhoto,20, ImagePin, Defaults
+HKR,"Profiles\KSCAMERAPROFILE_HighQualityPhoto,20","MTF3",0,"%PINNAME_IMAGE%:((RES==%RES_12MP%;FRT==75,10;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_HighQualityPhoto,20","MTF4",0,"%PINNAME_IMAGE%:((RES==%RES_8MP%;FRT==75,10;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_HighQualityPhoto,20","MTF5",0,"%PINNAME_IMAGE%:((RES==%RES_3072x2304%;FRT==75,10;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_HighQualityPhoto,20","MTF6",0,"%PINNAME_IMAGE%:((RES==%RES_5MP%;FRT==75,10;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_HighQualityPhoto,20","MTF7",0,"%PINNAME_IMAGE%:((RES==%RES_QXGA%;FRT==75,10;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_HighQualityPhoto,20","MTF8",0,"%PINNAME_IMAGE%:((RES==%RES_UXGA%;FRT==75,10;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_HighQualityPhoto,20","MTF9",0,"%PINNAME_IMAGE%:((RES==%RES_4VGA%;FRT==75,10;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_HighQualityPhoto,20","MTF10",0,"%PINNAME_IMAGE%:((RES==%RES_XGA%;FRT==75,10;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_HighQualityPhoto,20","MTF11",0,"%PINNAME_IMAGE%:((RES==%RES_SVGA%;FRT==75,10;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_HighQualityPhoto,20","MTF12",0,"%PINNAME_IMAGE%:((RES==%RES_VGA%;FRT==75,10;SUT==NV12))"
+; [RFC] HighQualityPhoto,20, VideoPin, Defaults
+HKR,"Profiles\KSCAMERAPROFILE_HighQualityPhoto,20","MTF13",0,"%PINNAME_VIDEO_CAPTURE%:(!)"
+
+; [RFC] PhotoSequence,10, PreviewPin, Defaults
+HKR,"Profiles\KSCAMERAPROFILE_PhotoSequence,10","MTF0",0,"%PINNAME_VIDEO_PREVIEW%:((RES==%RES_FHD%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_PhotoSequence,10","MTF1",0,"%PINNAME_VIDEO_PREVIEW%:((RES==%RES_HD%;FRT==30,1;SUT==NV12))"
+
+; [RFC] PhotoSequence,10, ImagePin, Defaults
+HKR,"Profiles\KSCAMERAPROFILE_PhotoSequence,10","MTF2",0,"%PINNAME_IMAGE%:((RES==%RES_FHD%;FRT==50,10;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_PhotoSequence,10","MTF3",0,"%PINNAME_IMAGE%:((RES==%RES_HD%;FRT==50,10;SUT==NV12))"
+; [RFC] PhotoSequence,10, VideoPin, Defaults
+HKR,"Profiles\KSCAMERAPROFILE_PhotoSequence,10","MTF4",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_FHD%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_PhotoSequence,10","MTF5",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_HD%;FRT==30,1;SUT==NV12))"
+
+; [RFC] PhotoSequence,20, PreviewPin, Defaults
+HKR,"Profiles\KSCAMERAPROFILE_PhotoSequence,20","MTF0",0,"%PINNAME_VIDEO_PREVIEW%:((RES==%RES_1440x1080%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_PhotoSequence,20","MTF1",0,"%PINNAME_VIDEO_PREVIEW%:((RES==%RES_XGA%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_PhotoSequence,20","MTF2",0,"%PINNAME_VIDEO_PREVIEW%:((RES==%RES_SVGA%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_PhotoSequence,20","MTF3",0,"%PINNAME_VIDEO_PREVIEW%:((RES==%RES_VGA%;FRT==30,1;SUT==NV12))"
+
+; [RFC] PhotoSequence,20, ImagePin, Defaults
+HKR,"Profiles\KSCAMERAPROFILE_PhotoSequence,20","MTF4",0,"%PINNAME_IMAGE%:((RES==%RES_12MP%;FRT==50,10;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_PhotoSequence,20","MTF5",0,"%PINNAME_IMAGE%:((RES==%RES_8MP%;FRT==50,10;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_PhotoSequence,20","MTF6",0,"%PINNAME_IMAGE%:((RES==%RES_3072x2304%;FRT==50,10;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_PhotoSequence,20","MTF7",0,"%PINNAME_IMAGE%:((RES==%RES_5MP%;FRT==50,10;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_PhotoSequence,20","MTF8",0,"%PINNAME_IMAGE%:((RES==%RES_QXGA%;FRT==50,10;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_PhotoSequence,20","MTF9",0,"%PINNAME_IMAGE%:((RES==%RES_UXGA%;FRT==50,10;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_PhotoSequence,20","MTF10",0,"%PINNAME_IMAGE%:((RES==%RES_4VGA%;FRT==50,10;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_PhotoSequence,20","MTF11",0,"%PINNAME_IMAGE%:((RES==%RES_XGA%;FRT==50,10;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_PhotoSequence,20","MTF12",0,"%PINNAME_IMAGE%:((RES==%RES_SVGA%;FRT==50,10;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_PhotoSequence,20","MTF13",0,"%PINNAME_IMAGE%:((RES==%RES_VGA%;FRT==50,10;SUT==NV12))"
+; [RFC] PhotoSequence,10, VideoPin, Defaults
+HKR,"Profiles\KSCAMERAPROFILE_PhotoSequence,20","MTF14",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_XGA%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_PhotoSequence,20","MTF15",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_SVGA%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_PhotoSequence,20","MTF16",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_VGA%;FRT==30,1;SUT==NV12))"
+
+; [RFC] VideoRecording,10, PreviewPin, Defaults
+HKR,"Profiles\KSCAMERAPROFILE_VideoRecording,10","MTF0",0,"%PINNAME_VIDEO_PREVIEW%:((RES==%RES_FHD%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_VideoRecording,10","MTF1",0,"%PINNAME_VIDEO_PREVIEW%:((RES==%RES_HD%;FRT==30,1;SUT==NV12))"
+; [RFC] VideoRecording,10, ImagePin, Defaults
+HKR,"Profiles\KSCAMERAPROFILE_VideoRecording,10","MTF2",0,"%PINNAME_IMAGE%:(!)"
+; [RFC] VideoRecording,10, VideoPin, Defaults
+HKR,"Profiles\KSCAMERAPROFILE_VideoRecording,10","MTF3",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_UHD%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_VideoRecording,10","MTF4",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_FHD%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_VideoRecording,10","MTF5",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_HD%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_VideoRecording,10","MTF6",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_FHD%;FRT==60,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_VideoRecording,10","MTF7",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_HD%;FRT==60,1;SUT==NV12))"
+
+; [RFC] VideoRecording,20, PreviewPin, Defaults
+HKR,"Profiles\KSCAMERAPROFILE_VideoRecording,20","MTF0",0,"%PINNAME_VIDEO_PREVIEW%:((RES==%RES_VGA%;FRT==30,1;SUT==NV12))"
+; [RFC] VideoRecording,20, ImagePin, Defaults
+HKR,"Profiles\KSCAMERAPROFILE_VideoRecording,20","MTF1",0,"%PINNAME_IMAGE%:(!)"
+; [RFC] VideoRecording,20, VideoPin, Defaults
+HKR,"Profiles\KSCAMERAPROFILE_VideoRecording,20","MTF2",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_VGA%;FRT==60,1;SUT==NV12))"
+
+
+; [RFC] VideoRecording,30, PreviewPin, Defaults
+HKR,"Profiles\KSCAMERAPROFILE_VideoRecording,30","MTF0",0,"%PINNAME_VIDEO_PREVIEW%:((RES==%RES_FHD%;FRT==30,1;SUT==NV12))"
+; [RFC] VideoRecording,30, ImagePin, Defaults
+HKR,"Profiles\KSCAMERAPROFILE_VideoRecording,30","MTF1",0,"%PINNAME_IMAGE%:(!)"
+; [RFC] VideoRecording,30, VideoPin, Defaults
+HKR,"Profiles\KSCAMERAPROFILE_VideoRecording,30","MTF2",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_UHD%;FRT==30,1;SUT==NV12))"
+
+
+; [RFC] OEMCAMERAPROFILE_HighFrameRateFHD,10, PreviewPin, Defaults
+HKR,"Profiles\%OEMCAMERAPROFILE_HighFrameRateFHD%,10","MTF0",0,"%PINNAME_VIDEO_PREVIEW%:((RES==%RES_FHD%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\%OEMCAMERAPROFILE_HighFrameRateFHD%,10","MTF1",0,"%PINNAME_VIDEO_PREVIEW%:((RES==%RES_HD%;FRT==30,1;SUT==NV12))"
+; [RFC] OEMCAMERAPROFILE_HighFrameRateFHD,10, ImagePin, Defaults
+HKR,"Profiles\%OEMCAMERAPROFILE_HighFrameRateFHD%,10","MTF2",0,"%PINNAME_IMAGE%:(!)"
+; [RFC] OEMCAMERAPROFILE_HighFrameRateFHD,10, CapturePin, Defaults
+HKR,"Profiles\%OEMCAMERAPROFILE_HighFrameRateFHD%,10","MTF3",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_FHD%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\%OEMCAMERAPROFILE_HighFrameRateFHD%,10","MTF4",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_HD%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\%OEMCAMERAPROFILE_HighFrameRateFHD%,10","MTF5",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_FHD%;FRT==60,1;SUT==NV12))"
+HKR,"Profiles\%OEMCAMERAPROFILE_HighFrameRateFHD%,10","MTF6",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_HD%;FRT==60,1;SUT==NV12))"
+; HKR,"Profiles\%OEMCAMERAPROFILE_HighFrameRateFHD%,10","MTF7",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_FHD%;FRT==120,1;SUT==NV12))"
+; HKR,"Profiles\%OEMCAMERAPROFILE_HighFrameRateFHD%,10","MTF8",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_FHD%;FRT==240,1;SUT==NV12))"
+
+; [RFC] OEMCAMERAPROFILE_HighFrameRateFHD,20, PreviewPin, Defaults
+HKR,"Profiles\%OEMCAMERAPROFILE_HighFrameRateFHD%,20","MTF0",0,"%PINNAME_VIDEO_PREVIEW%:((RES==%RES_XGA%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\%OEMCAMERAPROFILE_HighFrameRateFHD%,20","MTF1",0,"%PINNAME_VIDEO_PREVIEW%:((RES==%RES_SVGA%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\%OEMCAMERAPROFILE_HighFrameRateFHD%,20","MTF2",0,"%PINNAME_VIDEO_PREVIEW%:((RES==%RES_VGA%;FRT==30,1;SUT==NV12))"
+; [RFC] OEMCAMERAPROFILE_HighFrameRateFHD,20, ImagePin, Defaults
+HKR,"Profiles\%OEMCAMERAPROFILE_HighFrameRateFHD%,20","MTF3",0,"%PINNAME_IMAGE%:(!)"
+; [RFC] OEMCAMERAPROFILE_HighFrameRateFHD,20, VideoPin, Defaults
+HKR,"Profiles\%OEMCAMERAPROFILE_HighFrameRateFHD%,20","MTF4",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_XGA%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\%OEMCAMERAPROFILE_HighFrameRateFHD%,20","MTF5",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_SVGA%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\%OEMCAMERAPROFILE_HighFrameRateFHD%,20","MTF6",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_VGA%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\%OEMCAMERAPROFILE_HighFrameRateFHD%,20","MTF7",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_VGA%;FRT==60,1;SUT==NV12))"
+
+; [RFC] OEMCAMERAPROFILE_HighFrameRateHD,10, PreviewPin, Defaults
+HKR,"Profiles\%OEMCAMERAPROFILE_HighFrameRateHD%,10","MTF0",0,"%PINNAME_VIDEO_PREVIEW%:((RES==%RES_HD%;FRT==30,1;SUT==NV12))"
+; [RFC] OEMCAMERAPROFILE_HighFrameRateHD,10, ImagePin, Defaults
+HKR,"Profiles\%OEMCAMERAPROFILE_HighFrameRateHD%,10","MTF1",0,"%PINNAME_IMAGE%:(!)"
+; [RFC] OEMCAMERAPROFILE_HighFrameRateHD,10, CapturePin, Defaults
+HKR,"Profiles\%OEMCAMERAPROFILE_HighFrameRateHD%,10","MTF2",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_HD%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\%OEMCAMERAPROFILE_HighFrameRateHD%,10","MTF3",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_HD%;FRT==60,1;SUT==NV12))"
+HKR,"Profiles\%OEMCAMERAPROFILE_HighFrameRateHD%,10","MTF4",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_HD%;FRT==120,1;SUT==NV12))"
+; HKR,"Profiles\%OEMCAMERAPROFILE_HighFrameRateHD%,10","MTF5",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_HD%;FRT==240,1;SUT==NV12))"
+
+; [RFC] OEMCAMERAPROFILE_HighFrameRateHD,20, PreviewPin, Defaults
+HKR,"Profiles\%OEMCAMERAPROFILE_HighFrameRateHD%,20","MTF0",0,"%PINNAME_VIDEO_PREVIEW%:((RES==%RES_SVGA%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\%OEMCAMERAPROFILE_HighFrameRateHD%,20","MTF1",0,"%PINNAME_VIDEO_PREVIEW%:((RES==%RES_VGA%;FRT==30,1;SUT==NV12))"
+; [RFC] OEMCAMERAPROFILE_HighFrameRateHD,20, ImagePin, Defaults
+HKR,"Profiles\%OEMCAMERAPROFILE_HighFrameRateHD%,20","MTF2",0,"%PINNAME_IMAGE%:(!)"
+; [RFC] OEMCAMERAPROFILE_HighFrameRateHD,20, CapturePin, Defaults
+HKR,"Profiles\%OEMCAMERAPROFILE_HighFrameRateHD%,20","MTF3",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_SVGA%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\%OEMCAMERAPROFILE_HighFrameRateHD%,20","MTF4",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_VGA%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\%OEMCAMERAPROFILE_HighFrameRateHD%,20","MTF5",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_VGA%;FRT==60,1;SUT==NV12))"
+HKR,"Profiles\%OEMCAMERAPROFILE_HighFrameRateHD%,20","MTF6",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_VGA%;FRT==120,1;SUT==NV12))"
+
+
+; [RFC] VideoConferencing,50, PreviewPin, Defaults
+HKR,"Profiles\KSCAMERAPROFILE_VideoConferencing,50","MTF0",0,"%PINNAME_VIDEO_PREVIEW%:((RES==%RES_HD%;FRT==30,1;SUT==NV12))"
+; [RFC] VideoConferencing,50, ImagePin, Defaults
+HKR,"Profiles\KSCAMERAPROFILE_VideoConferencing,50","MTF1",0,"%PINNAME_IMAGE%:(!)"
+; [RFC] VideoConferencing,50, CapturePin, Defaults
+HKR,"Profiles\KSCAMERAPROFILE_VideoConferencing,50","MTF2",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_HD%;FRT==30,1;SUT==NV12))"
+
+; [RFC] VideoConferencing,20, PreviewPin, Defaults
+HKR,"Profiles\KSCAMERAPROFILE_VideoConferencing,20","MTF0",0,"%PINNAME_VIDEO_PREVIEW%:((RES==%RES_SVGA%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_VideoConferencing,20","MTF1",0,"%PINNAME_VIDEO_PREVIEW%:((RES==%RES_VGA%;FRT==30,1;SUT==NV12))"
+; [RFC] VideoConferencing,20, ImagePin, Defaults
+HKR,"Profiles\KSCAMERAPROFILE_VideoConferencing,20","MTF2",0,"%PINNAME_IMAGE%:(!)"
+; [RFC] VideoConferencing,20, CapturePin, Defaults
+HKR,"Profiles\KSCAMERAPROFILE_VideoConferencing,20","MTF3",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_SVGA%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_VideoConferencing,20","MTF4",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_VGA%;FRT==30,1;SUT==NV12))"
+
+HKR,,CameraDeviceMftClsidChain,0x00010000,%DMFT.CLSID%,%DMFT1.CLSID%
+
+;---------------------------------------------------------------
+;             F r o n t   S e n s o r   A d d R e g
+;---------------------------------------------------------------
+[QCCamAvs.Reg.FrontSensor]
+;--------------------------------
+; Camera Profiles:  Front Sensor
+; 1000 => 16:9 ratio resolutions
+; 2000 => 4:3 ratio resolutions
+; 3000 => Concurrent with FFC\IR
+;--------------------------------
+
+;Legacy profile - Nativecam app is one of the apps to use this
+HKR,"Profiles\KSCAMERAPROFILE_Legacy,0","MTF0",0,"%PINNAME_VIDEO_PREVIEW%:((RES==;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_Legacy,0","MTF1",0,"%PINNAME_IMAGE%:((RES==;FRT<=30,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_Legacy,0","MTF2",0,"%PINNAME_VIDEO_CAPTURE%:((RES==;FRT<=30,1;SUT==NV12))"
+
+; [FFC] Balanced Video Photo,1000, PreviewPin, Defaults
+HKR,"Profiles\KSCAMERAPROFILE_BalancedVideoAndPhoto,1000","MTF0",0,"%PINNAME_VIDEO_PREVIEW%:((RES==%RES_FHD%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_BalancedVideoAndPhoto,1000","MTF1",0,"%PINNAME_VIDEO_PREVIEW%:((RES==%RES_HD%;FRT==30,1;SUT==NV12))"
+; [FFC] Balanced Video Photo,1000 ImagePin, Defaults
+HKR,"Profiles\KSCAMERAPROFILE_BalancedVideoAndPhoto,1000","MTF2",0,"%PINNAME_IMAGE%:((RES==%RES_FHD%;FRT==75,10;SUT==NV12))"
+; HKR,"Profiles\KSCAMERAPROFILE_BalancedVideoAndPhoto,1000","MTF3",0,"%PINNAME_IMAGE%:((RES==%RES_UHD%;FRT==75,10;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_BalancedVideoAndPhoto,1000","MTF3",0,"%PINNAME_IMAGE%:((RES==%RES_HD%;FRT==75,10;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_BalancedVideoAndPhoto,1000","MTF4",0,"%PINNAME_IMAGE%:((RES==%RES_960x540%;FRT==75,10;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_BalancedVideoAndPhoto,1000","MTF5",0,"%PINNAME_IMAGE%:((RES==%RES_nHD%;FRT==75,10;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_BalancedVideoAndPhoto,1000","MTF6",0,"%PINNAME_IMAGE%:((RES==%RES_320x180%;FRT==75,10;SUT==NV12))"
+; [FFC] Balanced Video Photo,1000 CapturePin, Defaults
+HKR,"Profiles\KSCAMERAPROFILE_BalancedVideoAndPhoto,1000","MTF7",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_FHD%;FRT==30,1;SUT==NV12))"
+; HKR,"Profiles\KSCAMERAPROFILE_BalancedVideoAndPhoto,1000","MTF6",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_UHD%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_BalancedVideoAndPhoto,1000","MTF8",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_FHD%;FRT==60,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_BalancedVideoAndPhoto,1000","MTF9",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_HD%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_BalancedVideoAndPhoto,1000","MTF10",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_960x540%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_BalancedVideoAndPhoto,1000","MTF11",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_nHD%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_BalancedVideoAndPhoto,1000","MTF12",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_320x180%;FRT==30,1;SUT==NV12))"
+
+; [FFC] Balanced Video Photo,2000 PreviewPin, Defaults
+; HKR,"Profiles\KSCAMERAPROFILE_BalancedVideoAndPhoto,2000","MTF0",0,"%PINNAME_VIDEO_PREVIEW%:((RES==%RES_1440x1080%;FRT==30,1;SUT==NV12))"
+; HKR,"Profiles\KSCAMERAPROFILE_BalancedVideoAndPhoto,2000","MTF1",0,"%PINNAME_VIDEO_PREVIEW%:((RES==%RES_XGA%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_BalancedVideoAndPhoto,2000","MTF0",0,"%PINNAME_VIDEO_PREVIEW%:((RES==%RES_VGA%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_BalancedVideoAndPhoto,2000","MTF1",0,"%PINNAME_VIDEO_PREVIEW%:((RES==%RES_QVGA%;FRT==30,1;SUT==NV12))"
+
+; [FFC] Balanced Video Photo,2000 ImagePin, Defaults
+; HKR,"Profiles\KSCAMERAPROFILE_BalancedVideoAndPhoto,2000","MTF3",0,"%PINNAME_IMAGE%:((RES==%RES_4VGA%;FRT==75,10;SUT==NV12))"
+; HKR,"Profiles\KSCAMERAPROFILE_BalancedVideoAndPhoto,2000","MTF4",0,"%PINNAME_IMAGE%:((RES==%RES_XGA%;FRT==75,10;SUT==NV12))"
+; HKR,"Profiles\KSCAMERAPROFILE_BalancedVideoAndPhoto,2000","MTF5",0,"%PINNAME_IMAGE%:((RES==%RES_SVGA%;FRT==75,10;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_BalancedVideoAndPhoto,2000","MTF2",0,"%PINNAME_IMAGE%:((RES==%RES_VGA%;FRT==75,10;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_BalancedVideoAndPhoto,2000","MTF3",0,"%PINNAME_IMAGE%:((RES==%RES_QVGA%;FRT==75,10;SUT==NV12))"
+
+; [FFC] Balanced Video Photo,2000 VideoPin, Defaults
+; HKR,"Profiles\KSCAMERAPROFILE_BalancedVideoAndPhoto,2000","MTF7",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_SVGA%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_BalancedVideoAndPhoto,2000","MTF4",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_VGA%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_BalancedVideoAndPhoto,2000","MTF5",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_QVGA%;FRT==30,1;SUT==NV12))"
+
+
+
+; [FFC] HighQualityPhoto,1000 PreviewPin, Defaults
+HKR,"Profiles\KSCAMERAPROFILE_HighQualityPhoto,1000","MTF0",0,"%PINNAME_VIDEO_PREVIEW%:((RES==%RES_FHD%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_HighQualityPhoto,1000","MTF1",0,"%PINNAME_VIDEO_PREVIEW%:((RES==%RES_HD%;FRT==30,1;SUT==NV12))"
+; [FFC] HighQualityPhoto,1000 ImagePin, Defaults
+HKR,"Profiles\KSCAMERAPROFILE_HighQualityPhoto,1000","MTF2",0,"%PINNAME_IMAGE%:((RES==%RES_FHD%;FRT==75,10;SUT==NV12))"
+; HKR,"Profiles\KSCAMERAPROFILE_HighQualityPhoto,1000","MTF3",0,"%PINNAME_IMAGE%:((RES==%RES_UHD%;FRT==75,10;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_HighQualityPhoto,1000","MTF3",0,"%PINNAME_IMAGE%:((RES==%RES_HD%;FRT==75,10;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_HighQualityPhoto,1000","MTF4",0,"%PINNAME_IMAGE%:((RES==%RES_960x540%;FRT==75,10;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_HighQualityPhoto,1000","MTF5",0,"%PINNAME_IMAGE%:((RES==%RES_nHD%;FRT==75,10;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_HighQualityPhoto,1000","MTF6",0,"%PINNAME_IMAGE%:((RES==%RES_320x180%;FRT==75,10;SUT==NV12))"
+; [FFC] HighQualityPhoto,1000 CapturePin, Defaults
+HKR,"Profiles\KSCAMERAPROFILE_HighQualityPhoto,1000","MTF7",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_FHD%;FRT==30,1;SUT==NV12))"
+; HKR,"Profiles\KSCAMERAPROFILE_HighQualityPhoto,1000","MTF6",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_UHD%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_HighQualityPhoto,1000","MTF8",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_FHD%;FRT==60,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_HighQualityPhoto,1000","MTF9",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_HD%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_HighQualityPhoto,1000","MTF10",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_960x540%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_HighQualityPhoto,1000","MTF11",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_nHD%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_HighQualityPhoto,1000","MTF12",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_320x180%;FRT==30,1;SUT==NV12))"
+
+; [FFC] HighQualityPhoto,2000 PreviewPin, Defaults
+HKR,"Profiles\KSCAMERAPROFILE_HighQualityPhoto,2000","MTF0",0,"%PINNAME_VIDEO_PREVIEW%:((RES==%RES_VGA%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_HighQualityPhoto,2000","MTF1",0,"%PINNAME_VIDEO_PREVIEW%:((RES==%RES_QVGA%;FRT==30,1;SUT==NV12))"
+; [FFC] HighQualityPhoto,2000 ImagePin, Defaults
+; HKR,"Profiles\KSCAMERAPROFILE_HighQualityPhoto,2000","MTF2",0,"%PINNAME_IMAGE%:((RES==%RES_UXGA%;FRT==75,10;SUT==NV12))"
+; HKR,"Profiles\KSCAMERAPROFILE_HighQualityPhoto,2000","MTF3",0,"%PINNAME_IMAGE%:((RES==%RES_4VGA%;FRT==75,10;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_HighQualityPhoto,2000","MTF2",0,"%PINNAME_IMAGE%:((RES==%RES_VGA%;FRT==75,10;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_HighQualityPhoto,2000","MTF3",0,"%PINNAME_IMAGE%:((RES==%RES_QVGA%;FRT==75,10;SUT==NV12))"
+; [FFC] HighQualityPhoto,2000 CapturePin, Defaults
+HKR,"Profiles\KSCAMERAPROFILE_HighQualityPhoto,2000","MTF4",0,"%PINNAME_VIDEO_CAPTURE%:(!)"
+
+; [FFC] PhotoSequence,1000 PreviewPin, Defaults
+HKR,"Profiles\KSCAMERAPROFILE_PhotoSequence,1000","MTF0",0,"%PINNAME_VIDEO_PREVIEW%:((RES==%RES_FHD%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_PhotoSequence,1000","MTF1",0,"%PINNAME_VIDEO_PREVIEW%:((RES==%RES_HD%;FRT==30,1;SUT==NV12))"
+; [FFC] PhotoSequence,1000 ImagePin, Defaults
+HKR,"Profiles\KSCAMERAPROFILE_PhotoSequence,1000","MTF2",0,"%PINNAME_IMAGE%:((RES==%RES_FHD%;FRT==50,10;SUT==NV12))"
+; HKR,"Profiles\KSCAMERAPROFILE_PhotoSequence,1000","MTF3",0,"%PINNAME_IMAGE%:((RES==%RES_UHD%;FRT==50,10;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_PhotoSequence,1000","MTF3",0,"%PINNAME_IMAGE%:((RES==%RES_HD%;FRT==50,10;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_PhotoSequence,1000","MTF4",0,"%PINNAME_IMAGE%:((RES==%RES_960x540%;FRT==50,10;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_PhotoSequence,1000","MTF5",0,"%PINNAME_IMAGE%:((RES==%RES_nHD%;FRT==50,10;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_PhotoSequence,1000","MTF6",0,"%PINNAME_IMAGE%:((RES==%RES_320x180%;FRT==50,10;SUT==NV12))"
+; [FFC] PhotoSequence,1000 VideoPin, Defaults
+HKR,"Profiles\KSCAMERAPROFILE_PhotoSequence,1000","MTF7",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_FHD%;FRT==30,1;SUT==NV12))"
+; HKR,"Profiles\KSCAMERAPROFILE_PhotoSequence,1000","MTF6",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_UHD%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_PhotoSequence,1000","MTF8",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_FHD%;FRT==60,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_PhotoSequence,1000","MTF9",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_HD%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_PhotoSequence,1000","MTF10",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_960x540%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_PhotoSequence,1000","MTF11",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_nHD%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_PhotoSequence,1000","MTF12",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_320x180%;FRT==30,1;SUT==NV12))"
+
+; [FFC] PhotoSequence,2000 PreviewPin, Defaults
+; HKR,"Profiles\KSCAMERAPROFILE_PhotoSequence,2000","MTF0",0,"%PINNAME_VIDEO_PREVIEW%:((RES==%RES_1440x1080%;FRT==30,1;SUT==NV12))"
+; HKR,"Profiles\KSCAMERAPROFILE_PhotoSequence,2000","MTF1",0,"%PINNAME_VIDEO_PREVIEW%:((RES==%RES_XGA%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_PhotoSequence,2000","MTF0",0,"%PINNAME_VIDEO_PREVIEW%:((RES==%RES_VGA%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_PhotoSequence,2000","MTF1",0,"%PINNAME_VIDEO_PREVIEW%:((RES==%RES_QVGA%;FRT==30,1;SUT==NV12))"
+
+
+; [FFC] PhotoSequence,2000 ImagePin, Defaults
+; HKR,"Profiles\KSCAMERAPROFILE_PhotoSequence,2000","MTF3",0,"%PINNAME_IMAGE%:((RES==%RES_4VGA%;FRT==50,10;SUT==NV12))"
+; HKR,"Profiles\KSCAMERAPROFILE_PhotoSequence,2000","MTF4",0,"%PINNAME_IMAGE%:((RES==%RES_XGA%;FRT==50,10;SUT==NV12))"
+; HKR,"Profiles\KSCAMERAPROFILE_PhotoSequence,2000","MTF5",0,"%PINNAME_IMAGE%:((RES==%RES_SVGA%;FRT==50,10;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_PhotoSequence,2000","MTF2",0,"%PINNAME_IMAGE%:((RES==%RES_VGA%;FRT==50,10;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_PhotoSequence,2000","MTF3",0,"%PINNAME_IMAGE%:((RES==%RES_QVGA%;FRT==50,10;SUT==NV12))"
+
+; [FFC] PhotoSequence,2000 VideoPin, Defaults
+; HKR,"Profiles\KSCAMERAPROFILE_PhotoSequence,2000","MTF7",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_SVGA%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_PhotoSequence,2000","MTF4",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_VGA%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_PhotoSequence,2000","MTF5",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_QVGA%;FRT==30,1;SUT==NV12))"
+
+
+; [FFC] VideoRecording,1000 PreviewPin, Defaults
+HKR,"Profiles\KSCAMERAPROFILE_VideoRecording,1000","MTF0",0,"%PINNAME_VIDEO_PREVIEW%:((RES==%RES_FHD%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_VideoRecording,1000","MTF1",0,"%PINNAME_VIDEO_PREVIEW%:((RES==%RES_HD%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_VideoRecording,1000","MTF2",0,"%PINNAME_VIDEO_PREVIEW%:((RES==%RES_960x540%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_VideoRecording,1000","MTF3",0,"%PINNAME_VIDEO_PREVIEW%:((RES==%RES_nHD%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_VideoRecording,1000","MTF4",0,"%PINNAME_VIDEO_PREVIEW%:((RES==%RES_320x180%;FRT==30,1;SUT==NV12))"
+; [FFC] VideoRecording,1000 ImagePin, Defaults
+HKR,"Profiles\KSCAMERAPROFILE_VideoRecording,1000","MTF5",0,"%PINNAME_IMAGE%:(!)"
+; [FFC] VideoRecording,1000 VideoPin, Defaults
+HKR,"Profiles\KSCAMERAPROFILE_VideoRecording,1000","MTF6",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_FHD%;FRT==30,1;SUT==NV12))"
+; HKR,"Profiles\KSCAMERAPROFILE_VideoRecording,1000","MTF4",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_UHD%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_VideoRecording,1000","MTF7",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_FHD%;FRT==60,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_VideoRecording,1000","MTF8",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_HD%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_VideoRecording,1000","MTF9",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_960x540%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_VideoRecording,1000","MTF10",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_nHD%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_VideoRecording,1000","MTF11",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_320x180%;FRT==30,1;SUT==NV12))"
+
+; [FFC] VideoRecording,2000 PreviewPin, Defaults
+HKR,"Profiles\KSCAMERAPROFILE_VideoRecording,2000","MTF0",0,"%PINNAME_VIDEO_PREVIEW%:((RES==%RES_VGA%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_VideoRecording,2000","MTF1",0,"%PINNAME_VIDEO_PREVIEW%:((RES==%RES_QVGA%;FRT==30,1;SUT==NV12))"
+; [FFC] VideoRecording,2000 ImagePin, Defaults
+HKR,"Profiles\KSCAMERAPROFILE_VideoRecording,2000","MTF2",0,"%PINNAME_IMAGE%:(!)"
+; [FFC] VideoRecording,2000 VideoPin, Defaults
+HKR,"Profiles\KSCAMERAPROFILE_VideoRecording,2000","MTF3",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_VGA%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_VideoRecording,2000","MTF4",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_QVGA%;FRT==30,1;SUT==NV12))"
+
+
+; [FFC] OEMCAMERAPROFILE_HighFrameRateHD,30, PreviewPin, Defaults
+HKR,"Profiles\%OEMCAMERAPROFILE_HighFrameRateHD%,30","MTF0",0,"%PINNAME_VIDEO_PREVIEW%:((RES==%RES_HD%;FRT==30,1;SUT==NV12))"
+; [FFC] OEMCAMERAPROFILE_HighFrameRateHD,30, ImagePin, Defaults
+HKR,"Profiles\%OEMCAMERAPROFILE_HighFrameRateHD%,30","MTF1",0,"%PINNAME_IMAGE%:(!)"
+; [FFC] OEMCAMERAPROFILE_HighFrameRateHD,30, CapturePin, Defaults
+HKR,"Profiles\%OEMCAMERAPROFILE_HighFrameRateHD%,30","MTF2",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_HD%;FRT==60,1;SUT==NV12))"
+; HKR,"Profiles\%OEMCAMERAPROFILE_HighFrameRateHD%,30","MTF3",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_HD%;FRT==90,1;SUT==NV12))"
+
+; [FFC] OEMCAMERAPROFILE_HighFrameRateHD,40, PreviewPin, Defaults
+HKR,"Profiles\%OEMCAMERAPROFILE_HighFrameRateHD%,40","MTF0",0,"%PINNAME_VIDEO_PREVIEW%:((RES==%RES_FHD%;FRT==30,1;SUT==NV12))"
+; [FFC] OEMCAMERAPROFILE_HighFrameRateHD,40, ImagePin, Defaults
+HKR,"Profiles\%OEMCAMERAPROFILE_HighFrameRateHD%,40","MTF1",0,"%PINNAME_IMAGE%:(!)"
+; [FFC] OEMCAMERAPROFILE_HighFrameRateHD,40, CapturePin, Defaults
+HKR,"Profiles\%OEMCAMERAPROFILE_HighFrameRateHD%,40","MTF2",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_FHD%;FRT==60,1;SUT==NV12))"
+
+; [FFC] VideoConferencing,50 PreviewPin, Defaults
+HKR,"Profiles\KSCAMERAPROFILE_VideoConferencing,50","MTF0",0,"%PINNAME_VIDEO_PREVIEW%:((RES==%RES_HD%;FRT==30,1;SUT==NV12))"
+; [FFC] VideoConferencing,50 ImagePin, Defaults
+HKR,"Profiles\KSCAMERAPROFILE_VideoConferencing,50","MTF1",0,"%PINNAME_IMAGE%:((RES==%RES_FHD%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_VideoConferencing,50","MTF2",0,"%PINNAME_IMAGE%:((RES==%RES_HD%;FRT==30,1;SUT==NV12))"
+; [FFC] VideoConferencing,50 CapturePin, Defaults
+HKR,"Profiles\KSCAMERAPROFILE_VideoConferencing,50","MTF3",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_HD%;FRT==30,1;SUT==NV12))"
+
+; [FFC] VideoConferencing,2000 PreviewPin, Defaults
+HKR,"Profiles\KSCAMERAPROFILE_VideoConferencing,2000","MTF0",0,"%PINNAME_VIDEO_PREVIEW%:((RES==%RES_VGA%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_VideoConferencing,2000","MTF1",0,"%PINNAME_VIDEO_PREVIEW%:((RES==%RES_QVGA%;FRT==30,1;SUT==NV12))"
+; [FFC] VideoConferencing,2000 ImagePin, Defaults
+HKR,"Profiles\KSCAMERAPROFILE_VideoConferencing,2000","MTF2",0,"%PINNAME_IMAGE%:((RES==%RES_VGA%;FRT==15,1;SUT==NV12))"
+; [FFC] VideoConferencing,2000 VideoPin, Defaults
+HKR,"Profiles\KSCAMERAPROFILE_VideoConferencing,2000","MTF3",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_VGA%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_VideoConferencing,2000","MTF4",0,"%PINNAME_VIDEO_CAPTURE%:((RES==%RES_QVGA%;FRT==30,1;SUT==NV12))"
+
+; [FFC] FaceAuth,0 PreviewPin, Defaults
+HKR,"Profiles\KSCAMERAPROFILE_FaceAuth_Mode,3000","MTF0",0,"%PINNAME_VIDEO_PREVIEW%:((RES==%RES_VGA%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_FaceAuth_Mode,3000","MTF1",0,"%PINNAME_IMAGE%:(!)"
+HKR,"Profiles\KSCAMERAPROFILE_FaceAuth_Mode,3000","MTF2",0,"%PINNAME_VIDEO_CAPTURE%:(!)"
+
+HKR,,CameraDeviceMftClsid,,%DMFT.CLSID%
+
+HKR,,FSMEnableMSEffects,0x00010001,0x00000001
+;---------------------------------------------------------------
+;             A u x   S e n s o r   A d d R e g
+;---------------------------------------------------------------
+[QCCamAvs.Reg.AuxSensor]
+;----------------------------------------
+; Camera Profiles:  Auxiliary Sensor
+;----------------------------------------
+;Legacy profile 
+HKR,"Profiles\KSCAMERAPROFILE_Legacy,0","MTF0",0,"%PINNAME_VIDEO_PREVIEW%:((RES==%RES_616x462%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_Legacy,0","MTF1",0,"%PINNAME_VIDEO_PREVIEW%:((RES==%RES_616x462%;FRT==30,1;SUT==L8))"
+HKR,"Profiles\KSCAMERAPROFILE_Legacy,0","MTF2",0,"%PINNAME_IMAGE%:((RES==%RES_616x462%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_Legacy,0","MTF3",0,"%PINNAME_VIDEO_CAPTURE%:(!)"
+
+;Faceauth profile - Windows hello uses this
+HKR,"Profiles\KSCAMERAPROFILE_FaceAuth_Mode,3000","MTF0",0,"%PINNAME_VIDEO_PREVIEW%:((RES==%RES_616x462%;FRT==30,1;SUT==NV12))"
+HKR,"Profiles\KSCAMERAPROFILE_FaceAuth_Mode,3000","MTF1",0,"%PINNAME_VIDEO_PREVIEW%:((RES==%RES_616x462%;FRT==30,1;SUT==L8))"
+HKR,"Profiles\KSCAMERAPROFILE_FaceAuth_Mode,3000","MTF2",0,"%PINNAME_IMAGE%:(!)"
+HKR,"Profiles\KSCAMERAPROFILE_FaceAuth_Mode,3000","MTF3",0,"%PINNAME_VIDEO_CAPTURE%:(!)"
+
+HKR,,CameraDeviceMftClsid,,%DMFT.CLSID%
+;---------------------------------------------------------------
+;                S t r i n g s
+;---------------------------------------------------------------
+[Strings]
+; non-localizable
+DMFT.CLSID               = "{4C2331F0-66BE-4177-9841-2FCBA8CCF5CA}"
+DMFT1.CLSID               = "{0E313280-3169-4F41-A329-9E854169634F}"
+KSCATEGORY_VIDEO_CAMERA  = "{E5323777-F976-4F5B-9B55-B94699C46E44}"
+KSCATEGORY_CAPTURE       = "{65E8773D-8F56-11D0-A3B9-00A0C9223196}"
+KSCATEGORY_VIDEO         = "{6994AD05-93EF-11D0-A3CC-00A0C9223196}"
+CAMERA_DEVICES_CLSID     = "{CA3E7AB9-B4C3-4AE6-8251-579EF933890F}"
+KSCATEGORY_SENSOR_CAMERA = "{24E552D7-6523-47F7-A647-D3465BF1F5CA}"
+
+;localizable
+QC = "Qualcomm"
+qccamavs.DeviceDesc      = "Qualcomm(R) Spectra(TM) 390 ISP"
+qccamavs.DiskName        = "Qualcomm Camera Driver"
+BackSensor.FriendlyName  = "QC Back Camera"
+FrontSensor.FriendlyName = "QC Front Camera"
+AuxSensor.FriendlyName   = "QC Auxiliary Camera"
+PINNAME_VIDEO_PREVIEW    = "Pin0"
+PINNAME_IMAGE            = "Pin1"
+PINNAME_VIDEO_CAPTURE    = "Pin2"
+
+; Define the sensor reference GUIDs. These must match those advertised in the driver's
+; KSFILTER_DESCRIPTOR.ReferenceGUID field
+BackSensor.RefGuid="{5584F823-3830-4CFD-947F-78DE17A8B14C}"
+FrontSensor.RefGuid="{4FAEAFD4-041B-4E46-85FD-400473891182}"
+AuxSensor.RefGuid="{193F2ACD-143D-4440-A3C4-0A2B8E5539E0}"
+
+; Camera Profile Strings Definitions
+; Define Custom profile GUIDs here
+; Ex: OEMCAMERAPROFILE_[ProfileName] = "{GUID HERE}"
+OEMCAMERAPROFILE_HighFrameRateFHD     = "{4473DC7D-0972-487B-8158-5B89BF62AC4A}"
+OEMCAMERAPROFILE_HighFrameRateHD      = "{1E328DE5-A75D-4A37-BEB2-F5BA0A075B4B}"
+
+; Pre-defined resolution for the MediaInfo registry string
+; These are grouped by category (EIS, padded, Square, etc), then sorted
+; by width and finally by height
+RES_21MP         = "5344, 4008"
+RES_5K           = "5120, 3840"
+RES_16MP         = "4640, 3468"
+RES_10MP_16_9    = "4192, 2356"
+RES_13MP         = "4160, 3120"
+RES_4K           = "4096, 2160"
+RES_12MP         = "4000, 3000"
+RES_1440x1080    = "1440, 1080"
+RES_UHD          = "3840, 2160"
+RES_8MP          = "3264, 2448"
+RES_3072x2304    = "3072, 2304"
+RES_4MP_16x9     = "2688, 1520"
+RES_5MP          = "2592, 1944"
+RES_5MP_16x9     = "2592, 1456"
+RES_1440p        = "2560, 1440"
+RES_QXGA         = "2048, 1536"
+RES_FHD          = "1920, 1080"
+RES_1920x1010    = "1920, 1010"
+RES_UXGA         = "1600, 1200"
+RES_4VGA         = "1280, 960"
+RES_HD           = "1280, 720"
+RES_XGA          = "1024, 768"
+RES_1280x674     = "1280, 674"
+RES_960X720      = "960,  720"
+RES_960X540      = "960,  540"
+RES_864X480      = "864,  480"
+RES_854X480      = "854,  480"
+RES_848X480      = "848,  480"
+RES_SVGA         = "800,  600"
+RES_WVGA         = "800,  480"
+RES_800x450      = "800,  450"
+RES_800x448      = "800,  448"
+RES_720X540      = "720,  540"
+RES_VGA          = "640,  480"
+RES_616x462      = "616,  462"
+RES_640x336      = "640,  336"
+RES_nHD          = "640,  360"
+RES_QVGA         = "320,  240"
+RES_320x180      = "320,  180"
+RES_EIS_FHD      = "2112, 1188"
+RES_EIS_HD       = "1408, 792"
+RES_EIS_XGA      = "1128, 846"
+RES_EIS_864X480  = "952,  528"
+RES_EIS_854X480  = "940,  528"
+RES_EIS_848X480  = "934,  528"
+RES_EIS_SVGA     = "880,  660"
+RES_EIS_WVGA     = "880,  528"
+RES_EIS_VGA      = "704,  528"
+RES_EIS_QVGA     = "352,  264"
+RES_PAD_8MP      = "3760, 2820"
+RES_PAD_5MP      = "2992, 2244"
+RES_PAD_QXGA     = "2368, 1776"
+RES_PAD_FHD      = "2208, 1242"
+RES_PAD_HD       = "1472, 828"
+RES_PAD_XGA      = "1184, 888"
+RES_PAD_SVGA     = "960,  720"
+RES_PAD_VGA      = "768,  576"
+RES_PAD_QVGA     = "384,  288"
+RES_SQR_9MP      = "3104, 3104"
+RES_SQR_2MP      = "1504, 1504"
+RES_SQR_640      = "640,  640"
+RES_SQR_480      = "480,  480"
+RES_SQR_352      = "352,  352"
+RES_SQR_416      = "416,  416"
+REG_SZ           = 0x00000000
+REG_EXPAND_SZ    = 0x00020000

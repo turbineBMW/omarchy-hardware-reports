@@ -1,0 +1,315 @@
+;
+; Copyright (c) 2012-2016, 2021 Qualcomm Technologies, Inc. All Rights Reserved.
+;
+; Qualcomm Proprietary and Confidential.
+; Export of this technology or software is regulated by the U.S. Government.
+; Diversion contrary to U.S. law prohibited.
+;
+;
+;Module Name:
+;    qccamavs8380.inf
+;
+;Abstract:
+;    Qualcomm pin centric Camera AVStream mini driver (qccamavs8380.sys) installation file.
+;
+;
+
+;---------------------------------------------------------------
+;                       D D I n s t a l l
+;---------------------------------------------------------------
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = CAMERA
+ClassGUID   = %CAMERA_DEVICES_CLSID%
+Provider    = %QC%
+Catalogfile = qccamavs8380.cat
+DriverVer = 11/17/2025,1.0.3921.7219
+PnpLockdown=1
+
+[Manufacturer]
+%QC%=Qualcomm,NTARM64.10.0...16299
+
+[Qualcomm.NTARM64.10.0...16299]
+%qccamavs.DeviceDesc%=QCCamAvs,VIDEO\QCOM_AVStream_8380
+
+[DestinationDirs]
+DefaultDestDir   = 13
+QCCamAvs.Files   = 13
+DeviceMFT.Files = 13
+DeviceMFTArm.Files = 13
+PrivacyShutterImages.Files = 13
+
+[SourceDisksNames]
+1 = %qccamavs.DiskName%
+
+[SourceDisksFiles]
+qccamavs8380.sys = 1,
+QcDeviceMFT8380.dll=1,
+eva.dll = 1,
+;titan17x_usecases.bin  = 1,
+PS_1920_1080.nv12 = 1,
+no_camera.yuv = 1
+
+
+[QCCamAvs.Files]
+qccamavs8380.sys
+
+[DeviceMFT.Files]
+QcDeviceMFT8380.dll
+eva.dll
+no_camera.yuv
+
+[PrivacyShutterImages.Files]
+PS_1920_1080.nv12
+
+;copying the same dll into ARM folder too
+;[DeviceMFTArm.Files]
+;QcDeviceMFT8380.dll,         ,,0x00004000
+
+
+[QCCamAvs.NT]
+CopyFiles = QCCamAvs.Files
+CopyFiles = DeviceMFT.Files
+CopyFiles = PrivacyShutterImages.Files
+
+[QCCamAvs.NT.HW]
+AddReg = QCCamAvs.Reg.Security,VideoStabilization_Reg,DMFTRegistration, QCCamAvs_Device_ACL
+
+[QCCamAvs.Reg.Security]
+HKR,,DeviceCharacteristics,0x10001,0x100
+HKR,,PlatformId,0x10001,0x2
+; 0 - Not supported, 1 - Supported
+HKR,,PrivacyShutterSupported,0x10001,1
+; 0 - ImageAnalysis, 1 - GPIO
+HKR,,PrivacyShutterMethod,0x10001,1
+; 0 - Independent, 1 - MasterSlave_RGB_IR
+HKR,,PrivacyShutterNotification,0x10001,0
+; Only applicable for ImageAnalysis
+HKR,,NumOfFrames,0x10001,15
+HKR,,Luma,0x10001,1
+; 0 - NO_CHANGG, 1 - BLACK, 2 - CUSTOM_GRAY, 3 - CUSTOM_IMAGE
+HKR,,PrivacyShutterImage,0x10001,3
+; Only applicable for CUSTOM_GRAY
+HKR,,CustomGrayCode,0x10001,100
+; Only applicable for CUSTOM_IMAGE
+HKR,,CustomImageWidth,0x10001,1920
+HKR,,CustomImageHeight,0x10001,1080
+
+[QCCamAvs_Device_ACL]
+HKR,,Security,,"D:P(A;;GA;;;BA)(A;;GA;;;SY)"
+
+[VideoStabilization_Reg]
+; MaxPixelsPerSecond = width * height * frame-rate
+; Current Value [4096*2160*30]
+; Required to be added to all hives
+HKLM, "SOFTWARE\Microsoft\Windows Media Foundation\Platform\VideoStabilization", "MaxPixelsPerSecond",%REG_QWORD%,0xFD20000
+HKLM, "SOFTWARE\WOWAA32Node\Microsoft\Windows Media Foundation\Platform\VideoStabilization", "MaxPixelsPerSecond",%REG_QWORD%,0xFD20000
+HKLM, "SOFTWARE\WOW6432Node\Microsoft\Windows Media Foundation\Platform\VideoStabilization", "MaxPixelsPerSecond",%REG_QWORD%,0xFD20000
+
+[DMFTRegistration]
+; system32
+; QcDeviceMFT registry settings
+HKLM, SOFTWARE\Classes\CLSID\{4C2331F0-66BE-4177-9841-2FCBA8CCF5CA},                    ,%REG_SZ%,"MFT"
+HKLM, SOFTWARE\Classes\CLSID\{4C2331F0-66BE-4177-9841-2FCBA8CCF5CA}\InprocServer32,     ,%REG_EXPAND_SZ%,"%13%\QcDeviceMFT8380.dll"
+HKLM, SOFTWARE\Classes\CLSID\{4C2331F0-66BE-4177-9841-2FCBA8CCF5CA}\InprocServer32,     ThreadingModel,,"Both"
+
+
+;---------------------------------------------------------------
+;                       I n t e r f a c e s
+;---------------------------------------------------------------
+[QCCamAvs.NT.Interfaces]
+AddInterface = %KSCATEGORY_VIDEO_CAMERA%,  "%BackSensor.RefGuid%",  BackSensor.CaptureInterface.NT,
+AddInterface = %KSCATEGORY_VIDEO_CAMERA%,  "%FrontSensor.RefGuid%", FrontSensor.CaptureInterface.NT,
+AddInterface = %KSCATEGORY_SENSOR_CAMERA%, "%AuxSensor.RefGuid%",   AuxSensor.CaptureInterface.NT,
+AddInterface = %KSCATEGORY_CAPTURE%,       "%BackSensor.RefGuid%",  BackSensor.CaptureInterface.NT,
+AddInterface = %KSCATEGORY_CAPTURE%,       "%FrontSensor.RefGuid%", FrontSensor.CaptureInterface.NT,
+AddInterface = %KSCATEGORY_VIDEO%,         "%BackSensor.RefGuid%",  BackSensor.CaptureInterface.NT,
+AddInterface = %KSCATEGORY_VIDEO%,         "%FrontSensor.RefGuid%", FrontSensor.CaptureInterface.NT,
+
+[BackSensor.CaptureInterface.NT]
+AddReg=QCCamAvs.Reg.BackSensor
+
+[FrontSensor.CaptureInterface.NT]
+AddReg=QCCamAvs.Reg.FrontSensor
+
+[AuxSensor.CaptureInterface.NT]
+AddReg=QCCamAvs.Reg.AuxSensor
+
+;---------------------------------------------------------------
+;              B a c k   S e n s o r   A d d R e g
+;---------------------------------------------------------------
+[QCCamAvs.Reg.BackSensor]
+
+HKR,,CLSID,,%Proxy.CLSID%
+HKR,,FriendlyName,,%BackSensor.FriendlyName%
+HKR,,CameraDeviceMftClsid,,%DMFT.CLSID%
+HKR,,"ReferenceGUID",0,"%BackSensor.RefGuid%"
+HKR,,"FSSensorGroupId",0,%SENSORGROUP_RF_CLSID%
+HKR,,"OEMCameraProfileVersion",0x00010001,2
+HKR,,FSRequestSelectedProfile,0x10001,0x1
+
+;--------------------------------
+; Camera Profiles:  Back Sensor
+; 10 => 16:9 ratio resolutions
+; 20 => 4:3 ratio resolutions
+;--------------------------------
+
+;---------------------------------------------------------------
+;             F r o n t   S e n s o r   A d d R e g
+;---------------------------------------------------------------
+[QCCamAvs.Reg.FrontSensor]
+
+HKR,,CLSID,,%Proxy.CLSID%
+HKR,,FriendlyName,,%FrontSensor.FriendlyName%
+HKR,,CameraDeviceMftClsid,,%DMFT.CLSID%
+HKR,,"ReferenceGUID",0,"%FrontSensor.RefGuid%"
+HKR,,"FSSensorGroupId",0,%SENSORGROUP_RF_CLSID%
+HKR,,"FSSensorGroupId",0,%SENSORGROUP_FF_CLSID%
+HKR,,FSSensorGroupName,0,"Front facing sensor group"
+HKR,,"OEMCameraProfileVersion",0x00010001,2
+HKR,,FSRequestSelectedProfile,0x10001,0x1
+
+;---------------------------------------------------------------
+;             A u x   S e n s o r   A d d R e g
+;---------------------------------------------------------------
+[QCCamAvs.Reg.AuxSensor]
+HKR,,CLSID,,%Proxy.CLSID%
+HKR,,FriendlyName,,%AuxSensor.FriendlyName%
+HKR,,CameraDeviceMftClsid,,%DMFT.CLSID%
+HKR,,"ReferenceGUID",0,"%AuxSensor.RefGuid%"
+HKR,,"FSSensorGroupId",0,%SENSORGROUP_FF_CLSID%
+HKR,,FSSensorGroupName,0,"Front facing sensor group"
+HKR,,"OEMCameraProfileVersion",0x00010001,2
+HKR,,FSRequestSelectedProfile,0x10001,0x1
+
+;----------------------------------------
+; Camera Profiles:  Auxiliary Sensor
+;----------------------------------------
+
+;---------------------------------------------------------------
+;                S e r v i c e s
+;---------------------------------------------------------------
+[QCCamAvs.NT.Services]
+AddService=QCCamAvs, 0x00000002, QCCamAvs.AddService
+
+[QCCamAvs.AddService]
+DisplayName   = %qccamavs.DeviceDesc%
+ServiceType   = %SERVICE_KERNEL_DRIVER%
+StartType     = %SERVICE_DEMAND_START%
+ErrorControl  = %SERVICE_ERROR_NORMAL%
+ServiceBinary = %13%\qccamavs8380.sys
+
+;---------------------------------------------------------------
+;                S t r i n g s
+;---------------------------------------------------------------
+[Strings]
+; non-localizable
+Proxy.CLSID              = "{17CCA71B-ECD7-11D0-B908-00A0C9223196}"
+;MFT0.CLSID               = "{ABC98449-3E92-4194-9457-73724461C5CF}"
+DMFT.CLSID               = "{4C2331F0-66BE-4177-9841-2FCBA8CCF5CA}"
+KSCATEGORY_VIDEO_CAMERA  = "{E5323777-F976-4F5B-9B55-B94699C46E44}"
+KSCATEGORY_CAPTURE       = "{65E8773D-8F56-11D0-A3B9-00A0C9223196}"
+KSCATEGORY_VIDEO         = "{6994AD05-93EF-11D0-A3CC-00A0C9223196}"
+CAMERA_DEVICES_CLSID     = "{CA3E7AB9-B4C3-4AE6-8251-579EF933890F}"
+KSCATEGORY_SENSOR_CAMERA = "{24E552D7-6523-47F7-A647-D3465BF1F5CA}"
+SENSORGROUP_FF_CLSID     = "{466E96E6-4C7A-4FAF-83F2-7E584B192DB4}"    ; Front Facing Sensor Group (FFC, AUX)
+SENSORGROUP_RF_CLSID     = "{577F17F7-5D8B-51B1-9413-8F685C213EC5}"    ; Front Facing Sensor Group (FFC, RFC)
+SERVICE_KERNEL_DRIVER    = 1
+SERVICE_DEMAND_START     = 3
+SERVICE_ERROR_NORMAL     = 1
+SYS32_FOLDER             = 12
+
+;localizable
+QC = "Qualcomm"
+qccamavs.DeviceDesc      = "Qualcomm(R) Spectra(TM) 695 ISP Camera AVStream Device"
+qccamavs.DiskName        = "Qualcomm Camera Driver"
+BackSensor.FriendlyName  = "QC Back Camera"
+FrontSensor.FriendlyName = "QC Front Camera"
+AuxSensor.FriendlyName   = "QC Auxiliary Camera"
+PINNAME_VIDEO_PREVIEW    = "Pin0"
+PINNAME_IMAGE            = "Pin1"
+PINNAME_VIDEO_CAPTURE    = "Pin2"
+
+;Register Value Types
+REG_QWORD     = 0x000B0001
+
+; Define the sensor reference GUIDs. These must match those advertised in the driver's
+; KSFILTER_DESCRIPTOR.ReferenceGUID field
+BackSensor.RefGuid="{5584F823-3830-4CFD-947F-78DE17A8B14C}"
+FrontSensor.RefGuid="{4FAEAFD4-041B-4E46-85FD-400473891182}"
+AuxSensor.RefGuid="{193F2ACD-143D-4440-A3C4-0A2B8E5539E0}"
+
+; Pre-defined resolution for the MediaInfo registry string
+; These are grouped by category (EIS, padded, Square, etc), then sorted
+; by width and finally by height
+REG_SZ           = 0x00000000
+REG_EXPAND_SZ    = 0x00020000
+
+;---------------------------------------------------------------
+;       C a m e r a   P r o f i l e s   R e f e r e n c e
+;---------------------------------------------------------------
+; Below describes the format for listing each device profile:
+;    <OEMCameraProfiles List>
+;      <Profile1.Pin1.MediaCount>
+;        <Profile1.Pin1.MediaInfo0>
+;        <Profile1.Pin1.MediaInfoN>
+;      <Profile1.Pin2.MediaCount>
+;        <Profile1.Pin2.MediaInfo0>
+;        <Profile1.Pin1.MediaInfoM>
+;      <Profile2.Pin1.MediaCount>
+;        <Profile2.Pin1.MediaInfo0>
+;        <Profile2.Pin1.MediaInfoN>
+;      <Profile2.Pin2.MediaCount>
+;        <Profile2.Pin2.MediaInfo0>
+;        <Profile2.Pin1.MediaInfoM>
+;
+; -----------------------------------------------------------------------
+; <OEMCameraProfiles List>
+;
+; This list contains a semi-colon delimited list of profile GUIDs which
+; are being overwritten or new profiles which are defined in the INF but
+; not in the driver
+;
+; Format:
+;   Subkey:   <none>
+;   Key Name: OEMCameraProfiles
+;   Flags:    0
+;   Value:    "Profile1_GUID,ProfileIndex;Profile2Guid,ProfileIndex;...;ProfileNGuid,ProfileIndex"
+; -----------------------------------------------------------------------
+; <ProfileX.PinY.MediaCount>
+;
+; This entry indicates the number of media counts for PinY of ProfileX
+;
+; Format:
+;   Subkey:   [Profile GUID],[Profile Index]\[PINNAME GUID]
+;             Example: KSCAMERAPROFILE_HighQualityPhoto,0\PINNAME_IMAGE
+;   Key Name: MediaCount
+;   Flags:    0x00010001 (REG_DWORD)
+;   Value:    Count of Media Types (ie, 9)
+; -----------------------------------------------------------------------
+; <ProfileX.PinY.MediaInfoN>
+;
+; This indicates the N-th media type that the ProfileX supports for PinY.
+;
+; Format:
+;   Subkey:   [Profile GUID],[Profile Index]\[PINNAME GUID]
+;             Example: KSCAMERAPROFILE_HighQualityPhoto,2\PINNAME_IMAGE
+;   Key Name: MediaN
+;             where N is the 0-based index of the media type, ranging from
+;             [0, MediaCount-1] inclusive
+;   Flags:    0
+;   Value:    String describing the media type in the following format:
+;             "<ResolutionX>, <ResolutionY>, <MaxFrameRateNumerator>,
+;              <MaxFrameRateDenomerator>, <Capability Flags>, <Data1>,
+;              <Data2>, <Data3>, <Data4>"
+;             Example: "4000,3000,30,1,0,0,0,0,0", which is 12MP at 30fps
+;             Note: non-zero frame rate for still pin indicates Photo
+;                   Sequence is supported with that media type
+;
+;   Capability Flags are defined in ks.h:
+;          KSCAMERAPROFILE_FLAGS_VIDEOSTABLIZATION     0x0000000000000001
+;          KSCAMERAPROFILE_FLAGS_VIDEOHDR              0x0000000000000002
+;          KSCAMERAPROFILE_FLAGS_PHOTOHDR              0x0000000000000004
+;          KSCAMERAPROFILE_FLAGS_FACEDETECTION         0x0000000000000008
+;          KSCAMERAPROFILE_FLAGS_VARIABLEPHOTOSEQUENCE 0x0000000000000010
+; -----------------------------------------------------------------------

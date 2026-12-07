@@ -1,0 +1,107 @@
+	;/*++
+;
+; Copyright(c) 2017-2021 Qualcomm Technologies, Inc.All Rights Reserved.
+; Qualcomm Proprietary and Confidential.
+; Export of this technology or software is regulated by the U.S.Government.
+; Diversion contrary to U.S.law prohibited.
+;
+;Module Name:
+;    qccamauxsensor8380.INF
+;
+;Abstract:
+;    INF file for installing the Driver Frameworks Camera Sensor Driver
+;
+;Reference:
+; https://docs.microsoft.com/en-us/windows-hardware/drivers/install/inf-copyfiles-directive
+; https://docs.microsoft.com/en-us/windows-hardware/drivers/install/using-dirids
+;--*/
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class=Camera
+ClassGuid={ca3e7ab9-b4c3-4ae6-8251-579ef933890f}
+Provider    = %QC%
+DriverVer = 11/17/2025,1.0.3921.7219
+CatalogFile = qccamauxsensor8380.cat
+PnpLockDown = 1
+
+; ================= Class section =====================
+[SourceDisksNames]
+;
+; A SourceDisksNames section identifies the distribution disks or CD-ROM discs that contain
+; the source files to be transferred to the target computer during installation.
+;
+; diskid = disk-description[,[tag-or-cab-file],[unused],[path],[flags][,tag-file]]
+;
+; If the path value is omitted from an entry, files are assumed to be in the 
+; installation root of the distribution disk.
+;
+0 = %Desc_x860%
+
+[SourceDisksFiles]
+;
+; filename=diskid[,[ subdir][,size]]
+; if no path directory was specified, in the installation root.
+;
+qccamauxsensor8380.sys          = 0
+
+[DestinationDirs]
+;
+; [DefaultDestDir=dirid[,subdir]]
+; [file-list-section=dirid[,subdir]]... 
+; DIRIDs: 11, System directory; 12, Drivers directory
+;
+DefaultDestDir   = 13
+
+;*****************************************
+; Camera Sensor  Install Section
+;*****************************************
+[Manufacturer]
+%QC%=QC, NTARM64.10.0...16299
+
+[QC.NTARM64.10.0...16299]
+%CameraAuxSensor.DeviceDesc% = CameraAuxSensor_Device, ACPI\QCOM0C99
+%CameraAuxSensor.DeviceDesc% = CameraAuxSensor_Device, ACPI\VEN_QCOM&DEV_0C99
+
+[Drivers_Dir]
+qccamauxsensor8380.sys
+
+[CameraAuxSensor_Device.NT]
+CopyFiles       = Drivers_Dir                   ; copy system file(s)
+SubClass        = StillImage
+DeviceType      = 2
+
+[CameraAuxSensor_Device.NT.HW]
+AddReg = CameraAuxSensor_Device_Security_Reg, Hardware_Registry_Base, CameraAuxSensor_Device_ACL
+ 
+[CameraAuxSensor_Device_Security_Reg]
+HKR,,IQVersionYear,0x10001,2018
+HKR,,IQVersionMonth,0x10001,6
+HKR,,IQVersionRelease,0x10001,3
+HKR,,DeviceCharacteristics,0x10001,0x100
+
+[CameraAuxSensor_Device_ACL]
+HKR,,Security,,"D:P(A;;GA;;;BA)(A;;GA;;;SY)"
+
+[Hardware_Registry_Base]
+HKR,"WDF","WdfDirectedPowerTransitionEnable",0x00010001,1
+
+;-------------- Service installation
+[CameraAuxSensor_Device.NT.Services]
+AddService = CameraAuxSensor,%SPSVCINST_ASSOCSERVICE%, CameraAuxSensor_Service_Inst
+
+; -------------- CameraAuxSensor driver install sections
+[CameraAuxSensor_Service_Inst]
+DisplayName    = %CameraAuxSensor.SVCDESC%
+ServiceType    = 1               ; SERVICE_KERNEL_DRIVER
+StartType      = 3               ; SERVICE_DEMAND_START 
+ErrorControl   = 1               ; SERVICE_ERROR_NORMAL
+ServiceBinary  = %13%\qccamauxsensor8380.sys
+
+[Strings]
+SPSVCINST_ASSOCSERVICE     = 0x00000002
+QC                         = "Qualcomm Incorporated"
+CameraAuxSensor.DeviceDesc = "Qualcomm(R) Spectra(TM) 695 ISP Camera Auxiliary Sensor Device"
+CameraAuxSensor.SVCDESC    = "Qualcomm(R) Spectra(TM) 695 ISP Camera Auxiliary Sensor Device"
+ClassName                  = "Qualcomm Camera Auxiliary Sensor Device"
+Desc_x860                  = "Qualcomm Camera Auxiliary Sensor Installation Disk"
