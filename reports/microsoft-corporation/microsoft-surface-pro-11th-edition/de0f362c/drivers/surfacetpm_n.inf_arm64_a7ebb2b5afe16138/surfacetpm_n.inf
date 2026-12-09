@@ -1,0 +1,56 @@
+;
+; SurfaceTpm_N.inf
+; 7.2.5.1
+; Copyright (C) 2019 Microsoft Corporation.  All Rights Reserved.
+;
+[Version]
+Signature="$WINDOWS NT$"
+Class=Firmware
+ClassGuid={f2e7dd72-6468-4e36-b6f1-6488f42c1b52}
+Provider=%Provider%
+DriverVer=08/05/2026,7.2.5.1
+PnpLockdown=1
+CatalogFile=SurfaceTpm_N.cat
+
+[Manufacturer]
+%MfgName% = Firmware,NTARM64.10.0...17134
+
+[Firmware.NTARM64.10.0...17134]
+%FirmwareDesc% = Firmware_Install,UEFI\RES_{FD4ABB97-4350-48C0-882E-D629746A269B}
+
+[Firmware_Install.NT]
+CopyFiles = Firmware_CopyFiles
+
+[Firmware_CopyFiles]
+OEMMN_TPM_7.2.5.1.bin
+
+[Firmware_Install.NT.Services]
+AddService=,2
+
+[Firmware_Install.NT.Hw]
+AddReg = Firmware_AddReg
+
+[Firmware_AddReg]
+HKR,,FirmwareId,,{FD4ABB97-4350-48C0-882E-D629746A269B}
+HKR,,FirmwareVersion,%REG_DWORD%,0x7020501
+HKR,,FirmwareFilename,,%13%\OEMMN_TPM_7.2.5.1.bin
+
+[SourceDisksNames]
+1 = %DiskName%
+
+[SourceDisksFiles]
+OEMMN_TPM_7.2.5.1.bin = 1
+
+[DestinationDirs]
+DefaultDestDir = 13
+
+[Strings]
+; localizable
+Provider     = "Surface"
+MfgName      = "Nuvoton Technology Corporation"
+FirmwareDesc = "Surface TPM"
+DiskName     = "Firmware Update"
+
+; non-localizable
+DIRID_WINDOWS = 10
+REG_DWORD     = 0x00010001
