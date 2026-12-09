@@ -1,0 +1,38 @@
+; Copyright (C) 2025 Synaptics Incorporated, All Rights Reserved.
+; synaUMDF_component.inf - Install the WBDI USB user-mode component driver - Synaptics WBDI 
+;
+
+[Version]
+Signature = "$Windows NT$"
+Class = SoftwareComponent
+ClassGuid = {5c4c3332-344d-483c-8739-259e934c9cc8}
+Provider = %SYNAUMDF%
+CatalogFile = synaUtilApp_cmp.cat
+PnpLockDown=1
+DriverVer = 10/15/2025,6.0.15.1148
+
+[Manufacturer]
+%SYNAUMDF%=Synaptics,NTARM64.10.0...15063
+
+[Synaptics.NTARM64.10.0...15063]
+%Synaptics.ComponentDesc% = BiometricComponent_Install, SWC\VID_06CB&PID_00F9&SID_0001
+
+[BiometricComponent_Install.NT]
+
+[BiometricComponent_Install.NT.Services]
+AddService = , 0x00000002
+
+[BiometricComponent_Install.NT.Software]
+AddSoftware = synaUtilApp_componentSoftware,, synaUtilApp_componentSoftwareInstall
+
+[synaUtilApp_componentSoftwareInstall]
+SoftwareType = 2
+SoftwareID = pfn://SynapticsIncorporated.SynapticsUtilities_807d65c4rvak2
+
+[SourceDisksNames]
+1 = %MediaDescription%
+
+[Strings]
+SYNAUMDF="Synaptics Incorporated"
+MediaDescription="Synaptics Fingerprint Sensor Driver Installation Media"
+Synaptics.ComponentDesc = "Synaptics UMDF Util App Component"

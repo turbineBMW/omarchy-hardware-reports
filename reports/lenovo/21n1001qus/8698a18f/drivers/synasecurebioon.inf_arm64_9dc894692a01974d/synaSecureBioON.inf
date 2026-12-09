@@ -1,0 +1,35 @@
+; Copyright (C) 2023 Synaptics Incorporated, All Rights Reserved.
+; synaUMDF_extension.inf - Install the WBDI USB user-mode extension driver - Synaptics WBDI 
+;
+
+[Version]
+Signature="$Windows NT$"
+Class = Extension
+ClassGuid = {e2f84ce7-8efa-411c-aa69-97454ca4cb57}
+Provider=%SYNAUMDF%
+ExtensionId = {2214D2E3-8D90-490E-8CBB-F15BFA5DB507}
+CatalogFile=synaExt_SecureBio_ON.cat
+PnpLockDown=1
+DriverVer = 06/04/2024,6.0.12.1148
+
+[Manufacturer]
+%SYNAUMDF%=Synaptics,NTARM64
+
+[Synaptics.NTARM64]
+%Synaptics.ExtensionDesc% = BiometricExtension_Install, USB\VID_06CB&PID_00F9
+%Synaptics.ExtensionDesc% = BiometricExtension_Install, USB\VID_06CB&PID_00FB
+%Synaptics.ExtensionDesc% = BiometricExtension_Install, USB\VID_06CB&PID_00FC
+
+[BiometricExtension_Install.NT]
+; Empty
+
+[BiometricExtension_Install.NT.HW]
+AddReg = BiometricExtension_AddReg
+
+[BiometricExtension_AddReg]
+HKR,WinBio\Configurations,SecureFingerprint,0x00010001,0x00000001
+
+; =================== Generic ==================================
+[Strings]
+SYNAUMDF = "Synaptics Incorporated"
+Synaptics.ExtensionDesc = "Synaptics UWP WBDI Extension" 

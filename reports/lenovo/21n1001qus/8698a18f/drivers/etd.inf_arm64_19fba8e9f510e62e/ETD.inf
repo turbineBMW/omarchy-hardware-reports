@@ -1,0 +1,3571 @@
+;============================================================================ 
+; Installation file (.inf) for Windows 10/11.
+;
+; All Rights Reserved, Copyright(C) ELAN Microelectronics Corp. 2003-2025
+;============================================================================
+
+[Version]
+Signature="$Windows NT$"
+Provider=%VenderName%
+ClassGUID={4D36E96F-E325-11CE-BFC1-08002BE10318}
+Class=Mouse
+CatalogFile=ETD.cat
+DriverVer=08/22/2025, 37.21.9.2
+PnpLockdown=1
+
+[SourceDisksNames]
+1=%DiskName%,,
+
+[SourceDisksFiles]
+ETD.sys 		= 1
+ETDCtrl.exe = 1
+ETDService.exe = 1
+LenovoAPI.dll = 1
+
+;----------------------------------------------------------------------------
+; Manufacturer Sections
+;----------------------------------------------------------------------------
+
+[Manufacturer]
+%VenderName%   = ELAN.Mfg, NTarm64.10.0...15063
+[ELAN.Mfg.NTarm64.10.0...15063]
+%ELANHIDDeviceDesc% 		= ELAN_I2C_PST_Install_DT, HID\VEN_QTEC&DEV_0001&Col03
+%ELANHIDDeviceDesc% 		= ELAN_I2C_PST_Install, HID\VEN_ELAN&DEV_06F0&Col03
+%ELANHIDDeviceDesc% 		= ELAN_I2C_PST_Install_DT, HID\VEN_ELAN&DEV_06F1&Col03
+%ELANHIDDeviceDesc% 		= SYNA_I2C_PST_Install_DT, HID\VEN_SYNA&DEV_06F2&Col03
+
+%ELANHIDDeviceDesc% 		= ELAN_I2C_PST_Install_CS26_DT, HID\VEN_ELAN&DEV_1680&Col03
+%ELANHIDDeviceDesc% 		= SYNA_I2C_PST_Install_CS26_DT, HID\VEN_SYNA&DEV_1681&Col03
+%ELANHIDDeviceDesc% 		= JYTN_I2C_PST_Install_CS26_DT, HID\VEN_JYTN&DEV_1682&Col03
+
+%ELANHIDDeviceDesc% 		= ELAN_I2C_PST_Install_CS26_DT, HID\VEN_ELAN&DEV_1681&Col03
+%ELANHIDDeviceDesc% 		= ELAN_I2C_PST_Install_CS26_DT, HID\VEN_ELAN&DEV_1682&Col03
+
+;----------------------------------------------------------------------------
+; Install Sections
+;----------------------------------------------------------------------------
+
+[DestinationDirs]
+DefaultDestDir 		= 12			; Driver directory
+ETDSys.CopyFiles 	= 12			; Driver directory
+ETDApp.CopyFiles	= 11			; System32
+ETDApi.CopyFiles	= 11			; System32
+
+[ETD_Service_Inst]
+DisplayName    = %ELANHIDDeviceDesc%
+ServiceType    = 1                  ; SERVICE_KERNEL_DRIVER
+StartType      = 3                  ; SERVICE_DEMAND_START
+ErrorControl   = 0                  ; SERVICE_ERROR_IGNORE
+ServiceBinary  = %12%\ETD.sys
+;LoadOrderGroup = Pointer Port
+
+[ETD_APP_Service_Inst]
+DisplayName    = "ELAN Service"
+ServiceType    = 0x00000010         ; SERVICE_WIN32_OWN_PROCESS
+StartType      = 0x00000002         ; SERVICE_AUTO_START
+ErrorControl   = 1                  ; SERVICE_ERROR_NORMAL
+ServiceBinary  = %11%\ETDService.exe
+
+;----------------------------------------------------------------------------
+; Common File Copy and Registry Operations
+;----------------------------------------------------------------------------
+
+[ETDSys.CopyFiles]
+ETD.sys,,,0x00000001
+
+[ETDApp.CopyFiles]
+ETDService.exe,,,0x00004000
+ETDCtrl.exe,,,0x00004000
+;ETDCtrlHelper.exe,,,0x00004000
+;ETDCmds.dll,,,0x00004000
+;ETDApix.dll,,,0x00004000
+;ETDFavorite.dll,,,0x00004000
+
+[ETDApi.CopyFiles]
+LenovoAPI.dll,,,0x00004000
+
+;----------------------------------------------------------------------------
+[ELAN_I2C_PST_Install]
+FeatureScore=F9
+Include=msmouse.inf
+Needs = HID_Mouse_Inst.NT
+CopyFiles=ETDSys.CopyFiles,ETDApp.CopyFiles
+
+AddReg=ETD_System.AddReg,\       
+       ETD_Customer_Default.AddReg,\
+       ETD_DeviceInfo.AddReg,\
+       ETD_UIFunctionOption.AddReg,\
+       ETD_DriverOption.AddReg,\
+       ETD_OtherSetting_Default.AddReg,\
+       ETD_SmartPadDisplay_Clickpad.AddReg,\
+       ETD_SmartPadUI_Default.AddReg,\
+       ETD_SmartPadUI_Clickpad.AddReg,\
+       ETD_PSTUI.AddReg,\
+       EPD_PSTAPOptimize_9999_Win10.AddReg,\
+       EPD_ELAN_STVParameter.AddReg,\
+       EPD_HIDMouseIgnore.AddReg
+
+CopyINF=ETD_component.inf,ETDHCF.inf,ETDHSA.inf
+
+Reboot
+
+[ELAN_I2C_PST_Install.Services]
+Include=msmouse.inf
+Needs = HID_Mouse_Inst.NT.Services
+AddService = ETD,0x00000000, ETD_Service_Inst
+AddService = ETDService,0x00000800, ETD_APP_Service_Inst 
+
+
+[ELAN_I2C_PST_Install.HW]
+AddReg = ETD_AddReg.HW
+
+[ELAN_I2C_PST_Install.Wdf]
+KmdfService = ETD, HIDDevice_WdfSect
+
+[ELAN_I2C_PST_Install.Components]
+AddComponent = ETD_component,,ETD_Extension_ComponentInstall_Win10
+
+
+[ELAN_I2C_PST_Install_DT]
+FeatureScore=F9
+Include=msmouse.inf
+Needs = HID_Mouse_Inst.NT
+CopyFiles=ETDSys.CopyFiles,ETDApp.CopyFiles,ETDApi.CopyFiles
+
+AddReg=ETD_System.AddReg,\       
+       ETD_Customer_Default.AddReg,\
+       ETD_DeviceInfo.AddReg,\
+       ETD_UIFunctionOption.AddReg,\
+       ETD_DriverOption.AddReg,\
+       ETD_OtherSetting_Default_DT.AddReg,\
+       ETD_SmartPadDisplay_Clickpad.AddReg,\
+       ETD_SmartPadUI_Default.AddReg,\
+       ETD_SmartPadUI_Clickpad.AddReg,\
+       ETD_PSTUI_DT.AddReg,\
+       EPD_PSTAPOptimize_9999_Win10.AddReg,\
+       EPD_ELAN_STVParameter.AddReg,\
+       EPD_HIDMouseIgnore.AddReg
+
+CopyINF=ETD_component.inf,ETDHCF.inf,ETDHSA.inf
+
+Reboot
+
+[ELAN_I2C_PST_Install_DT.Services]
+Include=msmouse.inf
+Needs = HID_Mouse_Inst.NT.Services
+AddService = ETD,0x00000000, ETD_Service_Inst
+AddService = ETDService,0x00000800, ETD_APP_Service_Inst 
+
+
+[ELAN_I2C_PST_Install_DT.HW]
+AddReg = ETD_AddReg.HW
+
+[ELAN_I2C_PST_Install_DT.Wdf]
+KmdfService = ETD, HIDDevice_WdfSect
+
+[ELAN_I2C_PST_Install_DT.Components]
+AddComponent = ETD_component,,ETD_Extension_ComponentInstall_Win10
+
+
+[SYNA_I2C_PST_Install_DT]
+FeatureScore=F9
+Include=msmouse.inf
+Needs = HID_Mouse_Inst.NT
+CopyFiles=ETDSys.CopyFiles,ETDApp.CopyFiles,ETDApi.CopyFiles
+
+AddReg=ETD_System.AddReg,\       
+       ETD_Customer_Default.AddReg,\
+       ETD_DeviceInfo.AddReg,\
+       ETD_UIFunctionOption.AddReg,\
+       ETD_DriverOption.AddReg,\
+       ETD_OtherSetting_Default_DT.AddReg,\
+       ETD_SmartPadDisplay_Clickpad.AddReg,\
+       ETD_SmartPadUI_Default.AddReg,\
+       ETD_SmartPadUI_Clickpad.AddReg,\
+       ETD_SYNA_PSTUI_DT.AddReg,\
+       EPD_PSTAPOptimize_9999_Win10.AddReg,\
+       EPD_SYNA_STVParameter.AddReg,\
+       EPD_HIDMouseIgnore.AddReg
+
+CopyINF=ETD_component.inf,ETDHCF.inf,ETDHSA.inf
+
+Reboot
+
+[SYNA_I2C_PST_Install_DT.Services]
+Include=msmouse.inf
+Needs = HID_Mouse_Inst.NT.Services
+AddService = ETD,0x00000000, ETD_Service_Inst
+AddService = ETDService,0x00000800, ETD_APP_Service_Inst 
+
+
+[SYNA_I2C_PST_Install_DT.HW]
+AddReg = ETD_AddReg.HW
+
+[SYNA_I2C_PST_Install_DT.Wdf]
+KmdfService = ETD, HIDDevice_WdfSect
+
+[SYNA_I2C_PST_Install_DT.Components]
+AddComponent = ETD_component,,ETD_Extension_ComponentInstall_Win10
+
+;CS26
+[ELAN_I2C_PST_Install_CS26_DT]
+FeatureScore=F9
+Include=msmouse.inf
+Needs = HID_Mouse_Inst.NT
+CopyFiles=ETDSys.CopyFiles,ETDApp.CopyFiles,ETDApi.CopyFiles
+
+AddReg=ETD_System.AddReg,\       
+       ETD_Customer_Default.AddReg,\
+       ETD_DeviceInfo.AddReg,\
+       ETD_UIFunctionOption.AddReg,\
+       ETD_DriverOption.AddReg,\
+       ETD_OtherSetting_Default_DT.AddReg,\
+       ETD_SmartPadDisplay_Clickpad.AddReg,\
+       ETD_SmartPadUI_Default.AddReg,\
+       ETD_SmartPadUI_Clickpad.AddReg,\
+       ETD_PSTUI_DT.AddReg,\
+       EPD_PSTAPOptimize_9999_Win10.AddReg,\
+       EPD_ELAN_STVParameter.AddReg,\
+       EPD_HIDMouseIgnore.AddReg
+
+CopyINF=ETD_component.inf,ETDHCF.inf,ETDHSA.inf
+
+Reboot
+
+[ELAN_I2C_PST_Install_CS26_DT.Services]
+Include=msmouse.inf
+Needs = HID_Mouse_Inst.NT.Services
+AddService = ETD,0x00000000, ETD_Service_Inst
+AddService = ETDService,0x00000800, ETD_APP_Service_Inst 
+
+
+[ELAN_I2C_PST_Install_CS26_DT.HW]
+AddReg = ETD_AddReg.HW
+
+[ELAN_I2C_PST_Install_CS26_DT.Wdf]
+KmdfService = ETD, HIDDevice_WdfSect
+
+[ELAN_I2C_PST_Install_CS26_DT.Components]
+AddComponent = ETD_component,,ETD_Extension_ComponentInstall_Win10
+
+
+[SYNA_I2C_PST_Install_CS26_DT]
+FeatureScore=F9
+Include=msmouse.inf
+Needs = HID_Mouse_Inst.NT
+CopyFiles=ETDSys.CopyFiles,ETDApp.CopyFiles,ETDApi.CopyFiles
+
+AddReg=ETD_System.AddReg,\       
+       ETD_Customer_Default.AddReg,\
+       ETD_DeviceInfo.AddReg,\
+       ETD_UIFunctionOption.AddReg,\
+       ETD_DriverOption.AddReg,\
+       ETD_OtherSetting_Default_DT.AddReg,\
+       ETD_SmartPadDisplay_Clickpad.AddReg,\
+       ETD_SmartPadUI_Default.AddReg,\
+       ETD_SmartPadUI_Clickpad.AddReg,\
+       ETD_SYNA_PSTUI_DT.AddReg,\
+       EPD_PSTAPOptimize_9999_Win10.AddReg,\
+       EPD_SYNA_STVParameter.AddReg,\
+       EPD_HIDMouseIgnore.AddReg
+
+CopyINF=ETD_component.inf,ETDHCF.inf,ETDHSA.inf
+
+Reboot
+
+[SYNA_I2C_PST_Install_CS26_DT.Services]
+Include=msmouse.inf
+Needs = HID_Mouse_Inst.NT.Services
+AddService = ETD,0x00000000, ETD_Service_Inst
+AddService = ETDService,0x00000800, ETD_APP_Service_Inst 
+
+
+[SYNA_I2C_PST_Install_CS26_DT.HW]
+AddReg = ETD_AddReg.HW
+
+[SYNA_I2C_PST_Install_CS26_DT.Wdf]
+KmdfService = ETD, HIDDevice_WdfSect
+
+[SYNA_I2C_PST_Install_CS26_DT.Components]
+AddComponent = ETD_component,,ETD_Extension_ComponentInstall_Win10
+
+
+[JYTN_I2C_PST_Install_CS26_DT]
+FeatureScore=F9
+Include=msmouse.inf
+Needs = HID_Mouse_Inst.NT
+CopyFiles=ETDSys.CopyFiles,ETDApp.CopyFiles,ETDApi.CopyFiles
+
+AddReg=ETD_System.AddReg,\       
+       ETD_Customer_Default.AddReg,\
+       ETD_DeviceInfo.AddReg,\
+       ETD_UIFunctionOption.AddReg,\
+       ETD_DriverOption.AddReg,\
+       ETD_OtherSetting_Default_DT.AddReg,\
+       ETD_SmartPadDisplay_Clickpad.AddReg,\
+       ETD_SmartPadUI_Default.AddReg,\
+       ETD_SmartPadUI_Clickpad.AddReg,\
+       ETD_JYTN_PSTUI_DT.AddReg,\
+       EPD_PSTAPOptimize_9999_Win10.AddReg,\
+       EPD_JYTN_STVParameter.AddReg,\
+       EPD_HIDMouseIgnore.AddReg
+
+CopyINF=ETD_component.inf,ETDHCF.inf,ETDHSA.inf
+
+Reboot
+
+[JYTN_I2C_PST_Install_CS26_DT.Services]
+Include=msmouse.inf
+Needs = HID_Mouse_Inst.NT.Services
+AddService = ETD,0x00000000, ETD_Service_Inst
+AddService = ETDService,0x00000800, ETD_APP_Service_Inst 
+
+
+[JYTN_I2C_PST_Install_CS26_DT.HW]
+AddReg = ETD_AddReg.HW
+
+[JYTN_I2C_PST_Install_CS26_DT.Wdf]
+KmdfService = ETD, HIDDevice_WdfSect
+
+[JYTN_I2C_PST_Install_CS26_DT.Components]
+AddComponent = ETD_component,,ETD_Extension_ComponentInstall_Win10
+
+;----------------------------------------------------------------------------
+
+;----------------------------------------------------------------------------
+; End of Hardware ID
+;----------------------------------------------------------------------------
+
+;----------------------------------------------------------------------------
+; ETD HW
+;----------------------------------------------------------------------------
+[ETD_AddReg.HW]
+HKR,,"UpperFilters",0x00010000,"ETD"
+
+;----------------------------------------------------------------------------
+; Wdf Section for PS/2 TouchPad driver
+;----------------------------------------------------------------------------
+
+[HIDDevice_WdfSect]
+KmdfLibraryVersion = 1.15
+
+[ETD_Extension_ComponentInstall_Win10]
+ComponentIds = VID_ETD&SID0008
+
+;----------------------------------------------------------------------------
+; System Section
+;----------------------------------------------------------------------------
+
+[ETD_System.AddReg]
+HKLM,"%HKLMRootPath%\Elantech",SupportHKRRegistry,%REG_DWORD%,1
+HKLM,"%HKLMRootPath%\Elantech",Version,%REG_SZ%,"%DriverVersion%"
+HKLM,"%HKLMRootPath%\Elantech",DriverVersion,%REG_SZ%,"ELAN %DriverVersion%_%DriverBit%_%DriverVersionExtend%"
+;HKLM,Software\Microsoft\Windows\CurrentVersion\Run,ETDCtrl,%REG_EXPAND_SZ%,"%%WINDIR%%\System32\ETDCtrl.exe"
+;HKR,,ScreenOrientation,%REG_DWORD%,0
+
+;----------------------------------------------------------------------------
+; Customer Default Section
+;----------------------------------------------------------------------------
+
+[ETD_Customer_Default.AddReg]
+HKR,"Customer",EdgeSwipeLimitByMS,%REG_DWORD%,0 
+HKR,"Customer",FastFourFingerSwipeEnable,%REG_DWORD%,0 ; default 0
+HKR,"Customer",RestingScrollEnable,%REG_DWORD%,0
+HKR,"Customer",ScanCodeTriggerByMake,%REG_DWORD%,1	
+HKR,"Customer",NotifyEC97commandWhenTPStatusChange,%REG_DWORD%,0
+HKR,"Customer",Switch_NB_Mode_Function_Enable,%REG_DWORD%,0
+HKR,"Customer",Switch_NB_Mode_Key,%REG_DWORD%,0xE063
+HKR,"Customer",Switch_Tablet_Mode_Key,%REG_DWORD%,0xE064
+
+;----------------------------------------------------------------------------
+; Device Information Section
+;----------------------------------------------------------------------------
+
+[ETD_DeviceInfo.AddReg]
+HKR,"DeviceInformation",KBCSupportMode,%REG_DWORD%,0
+HKR,"DeviceInformation",KBCMode,%REG_DWORD%,0
+HKR,"DeviceInformation",DevicePort,%REG_DWORD%,0
+HKR,"DeviceInformation",Port0_MasterDeviceType,%REG_DWORD%,0
+HKR,"DeviceInformation",Port1_MasterDeviceType,%REG_DWORD%,0
+HKR,"DeviceInformation",Port2_MasterDeviceType,%REG_DWORD%,0
+HKR,"DeviceInformation",Port3_MasterDeviceType,%REG_DWORD%,0
+HKR,"DeviceInformation",Port0_SlaveDeviceType,%REG_DWORD%,0
+HKR,"DeviceInformation",Port1_SlaveDeviceType,%REG_DWORD%,0
+HKR,"DeviceInformation",Port2_SlaveDeviceType,%REG_DWORD%,0
+HKR,"DeviceInformation",Port3_SlaveDeviceType,%REG_DWORD%,0
+HKR,"DeviceInformation",Port0_MasterIsConnected,%REG_DWORD%,0
+HKR,"DeviceInformation",Port1_MasterIsConnected,%REG_DWORD%,0
+HKR,"DeviceInformation",Port2_MasterIsConnected,%REG_DWORD%,0
+HKR,"DeviceInformation",Port3_MasterIsConnected,%REG_DWORD%,0
+HKR,"DeviceInformation",Port0_SlaveIsConnected,%REG_DWORD%,0
+HKR,"DeviceInformation",Port1_SlaveIsConnected,%REG_DWORD%,0
+HKR,"DeviceInformation",Port2_SlaveIsConnected,%REG_DWORD%,0
+HKR,"DeviceInformation",Port3_SlaveIsConnected,%REG_DWORD%,0
+HKR,"DeviceInformation",Port0_MasterEnable,%REG_DWORD%,1
+HKR,"DeviceInformation",Port1_MasterEnable,%REG_DWORD%,1
+HKR,"DeviceInformation",Port2_MasterEnable,%REG_DWORD%,1
+HKR,"DeviceInformation",Port3_MasterEnable,%REG_DWORD%,1
+HKR,"DeviceInformation",Port0_SlaveEnable,%REG_DWORD%,1
+HKR,"DeviceInformation",Port1_SlaveEnable,%REG_DWORD%,1
+HKR,"DeviceInformation",Port2_SlaveEnable,%REG_DWORD%,1
+HKR,"DeviceInformation",Port3_SlaveEnable,%REG_DWORD%,1
+HKR,"DeviceInformation",Port0_MasterDeviceMode,%REG_DWORD%,0
+HKR,"DeviceInformation",Port1_MasterDeviceMode,%REG_DWORD%,0
+HKR,"DeviceInformation",Port2_MasterDeviceMode,%REG_DWORD%,0
+HKR,"DeviceInformation",Port3_MasterDeviceMode,%REG_DWORD%,0
+HKR,"DeviceInformation",Port0_SlaveDeviceMode,%REG_DWORD%,0
+HKR,"DeviceInformation",Port1_SlaveDeviceMode,%REG_DWORD%,0
+HKR,"DeviceInformation",Port2_SlaveDeviceMode,%REG_DWORD%,0
+HKR,"DeviceInformation",Port3_SlaveDeviceMode,%REG_DWORD%,0
+
+;----------------------------------------------------------------------------
+; UI Function Option Section
+;----------------------------------------------------------------------------
+
+[ETD_UIFunctionOption.AddReg]
+HKR,"UIFunctionOption",InVisible_DisableExternUSB,%REG_DWORD%,0		; Activate DisableWhenUSBPlugIn function
+HKR,"UIFunctionOption",InVisible_DeviceListStatus,%REG_DWORD%,0
+HKR,"UIFunctionOption",InVisible_DisableEnableButton,%REG_DWORD%,0
+HKR,"UIFunctionOption",Visible_Animation,%REG_DWORD%,1
+HKR,"UIFunctionOption",DisableExclusive,%REG_DWORD%,0
+HKR,"UIFunctionOption",UI_Theme,%REG_DWORD%,12						; 0 = Mcpl UI, 1 = Animation UI, 2 = Dell UI, 3 = Dual Mode, 4 = Simple UI
+
+[EPD_HIDMouseIgnore.AddReg]
+HKR,"HIDMouseIgnore",ASUS_00,%REG_SZ%,"HID\VID_413C&PID_8162&Col01"
+HKR,"HIDMouseIgnore",ASUS_01,%REG_SZ%,"USB\VID_0A81&PID_0103&MI_00*" 
+HKR,"HIDMouseIgnore",ASUS_02,%REG_SZ%,"USB\VID_0A81&PID_0103&MI_01*" 
+HKR,"HIDMouseIgnore",ASUS_03,%REG_SZ%,"HID\Vid_046d&Pid_c50e&Rev_2500" 
+HKR,"HIDMouseIgnore",ASUS_04,%REG_SZ%,"HID\Vid_046d&Pid_c50e&Rev_2510" 
+HKR,"HIDMouseIgnore",ASUS_05,%REG_SZ%,"HID\Vid_0A81&Pid_0103&MI_01&Col02" 
+HKR,"HIDMouseIgnore",ASUS_06,%REG_SZ%,"HID\Vid_0A81&Pid_0103&MI_01&Col03" 
+HKR,"HIDMouseIgnore",ASUS_07,%REG_SZ%,"HID\Vid_04B8&Pid_030E&Rev_0100&MI_*"
+HKR,"HIDMouseIgnore",ASUS_08,%REG_SZ%,"HID\Vid_05E3&Pid_FFE2&Rev_0001&MI_*" 
+HKR,"HIDMouseIgnore",ASUS_09,%REG_SZ%,"HID\Vid_0A81&Pid_0103&Rev_0110&MI_*"
+HKR,"HIDMouseIgnore",ASUS_10,%REG_SZ%,"HID\VID_046D&PID_C705&MI_00"
+
+HKR,"HIDMouseIgnore",BTC_01,%REG_SZ%,"USB\VID_0637&PID_0001*"
+HKR,"HIDMouseIgnore",BTC_02,%REG_SZ%,"HID\Vid_046e&Pid_6782&MI_00"
+HKR,"HIDMouseIgnore",BTC_03,%REG_SZ%,"HID\Vid_046e&Pid_6782&MI_01&Col01"
+HKR,"HIDMouseIgnore",BTC_04,%REG_SZ%,"HID\Vid_046e&Pid_6782&MI_01&Col02"
+HKR,"HIDMouseIgnore",BTC_05,%REG_SZ%,"HID\Vid_046e&Pid_6782&Rev_2110&MI_00"
+HKR,"HIDMouseIgnore",BTC_06,%REG_SZ%,"HID\Vid_046e&Pid_6782&Rev_2110&MI_01&Col01"
+HKR,"HIDMouseIgnore",BTC_07,%REG_SZ%,"HID\Vid_046e&Pid_6782&Rev_2110&MI_01&Col02"
+
+HKR,"HIDMouseIgnore",Dell_355,%REG_SZ%,"HID\VID_0A5C&PID_4503&REV_0100&Col01"
+HKR,"HIDMouseIgnore",Dell_BT350,%REG_SZ%,"HID\VID_0A5C&PID_8103"
+HKR,"HIDMouseIgnore",Dell_E355,%REG_SZ%,"HID\VID_0A5C&PID_8126"
+HKR,"HIDMouseIgnore",Dell_F355,%REG_SZ%,"HID\VID_0A5C&PID_8127"
+HKR,"HIDMouseIgnore",Dell_RS360,%REG_SZ%,"HID\VID_0A5C&PID_8140"
+HKR,"HIDMouseIgnore",Dell_R1400,%REG_SZ%,"HID\VID_0A5C&PID_8145"
+HKR,"HIDMouseIgnore",Dell_R2400,%REG_SZ%,"HID\VID_0A5C&PID_8146"
+HKR,"HIDMouseIgnore",Dell_HD410,%REG_SZ%,"HID\VID_0A5C&PID_8151"
+HKR,"HIDMouseIgnore",Dell_BT1,%REG_SZ%,"HID\VID_0A5C&PID_8152"
+HKR,"HIDMouseIgnore",Dell_UMOUSE1,%REG_SZ%,"HID\VID_0A5C&PID_8154"
+HKR,"HIDMouseIgnore",Dell_LD370,%REG_SZ%,"HID\VID_0A5C&PID_8155"
+HKR,"HIDMouseIgnore",Dell_BT2,%REG_SZ%,"HID\VID_0A5C&PID_8156"
+HKR,"HIDMouseIgnore",Dell_UMOUSE2,%REG_SZ%,"HID\VID_0A5C&PID_8158"
+HKR,"HIDMouseIgnore",Dell_LD365,%REG_SZ%,"HID\VID_0A5C&PID_8159"
+HKR,"HIDMouseIgnore",Dell_BT3,%REG_SZ%,"HID\VID_0A5C&PID_8160"
+HKR,"HIDMouseIgnore",Dell_UMOUSE3,%REG_SZ%,"HID\VID_0A5C&PID_8162"
+HKR,"HIDMouseIgnore",Dell_LS365,%REG_SZ%,"HID\VID_0A5C&PID_8167"
+HKR,"HIDMouseIgnore",Dell_LS370,%REG_SZ%,"HID\VID_0A5C&PID_8168"
+HKR,"HIDMouseIgnore",Dell_HS410,%REG_SZ%,"HID\VID_0A5C&PID_8169"
+HKR,"HIDMouseIgnore",Dell_BRCM410,%REG_SZ%,"HID\VID_413C&PID_8152"
+HKR,"HIDMouseIgnore",Dell_UNKNOWN01,%REG_SZ%,"HID\VID_413C&PID_8154"
+HKR,"HIDMouseIgnore",Dell_BRCM370,%REG_SZ%,"HID\VID_413C&PID_8156"
+HKR,"HIDMouseIgnore",Dell_UNKNOWN02,%REG_SZ%,"HID\VID_413C&PID_8157&REV_0100"
+HKR,"HIDMouseIgnore",Dell_UNKNOWN03,%REG_SZ%,"HID\VID_413C&PID_8158&REV_0100&Col01"
+
+HKR,"HIDMouseIgnore",Fujitsu_01,%REG_SZ%,"SERENUM\FJC5000"
+HKR,"HIDMouseIgnore",Fujitsu_02,%REG_SZ%,"HID\Vid_0430&Pid_0002&Rev_0100&MI_00"
+HKR,"HIDMouseIgnore",Fujitsu_03,%REG_SZ%,"HID\Vid_0430&Pid_0002&Rev_0100&MI_01"
+HKR,"HIDMouseIgnore",Fujitsu_04,%REG_SZ%,"HID\Vid_0430&Pid_0002&MI_00"
+HKR,"HIDMouseIgnore",Fujitsu_05,%REG_SZ%,"HID\Vid_0430&Pid_0002&MI_01"
+HKR,"HIDMouseIgnore",Fujitsu_06,%REG_SZ%,"HID\FUJ02E5&Col02"
+HKR,"HIDMouseIgnore",Fujitsu_07,%REG_SZ%,"HID\FUJ02E6&Col02"
+HKR,"HIDMouseIgnore",Fujitsu_08,%REG_SZ%,"HID\WACOMVIRTUALHID&Col03"
+HKR,"HIDMouseIgnore",Fujitsu_09,%REG_SZ%,"HID\Vid_0430&Pid_0501&Rev_5001"
+HKR,"HIDMouseIgnore",Fujitsu_10,%REG_SZ%,"HID\Vid_0430&Pid_0501"
+HKR,"HIDMouseIgnore",Fujitsu_11,%REG_SZ%,"HID\Vid_0430&Pid_0530&Rev_5001"
+HKR,"HIDMouseIgnore",Fujitsu_12,%REG_SZ%,"HID\Vid_0430&Pid_0530"
+
+HKR,"HIDMouseIgnore",IBM_01,%REG_SZ%,"IBM0057"
+HKR,"HIDMouseIgnore",IBM_02,%REG_SZ%,"*IBM0057"
+HKR,"HIDMouseIgnore",IBM_03,%REG_SZ%,"ACPI\IBM0057"
+
+HKR,"HIDMouseIgnore",Microsoft_01,%REG_SZ%,"HID\IrDevice&Col08"
+HKR,"HIDMouseIgnore",Microsoft_02,%REG_SZ%,"HID\ITEirDevice&Col05"
+;HKR,"HIDMouseIgnore",Microsoft_03,%REG_SZ%,"HID\VID_046D&PID_C019"
+HKR,"HIDMouseIgnore",Microsoft_04,%REG_SZ%,"HID\Vid_0609&Pid_031d"
+HKR,"HIDMouseIgnore",Microsoft_05,%REG_SZ%,"HID\Vid_0609&Pid_032d"
+HKR,"HIDMouseIgnore",Microsoft_06,%REG_SZ%,"HID\VID_1CB6&PID_6680&REV_0100&MI_00&Col02"
+HKR,"HIDMouseIgnore",Microsoft_07,%REG_SZ%,"HID\VID_1CB6&PID_6680&MI_00&Col02"
+HKR,"HIDMouseIgnore",Microsoft_08,%REG_SZ%,"HID\VID_1CB6&PID_6680&REV_0100&MI_01"
+HKR,"HIDMouseIgnore",Microsoft_09,%REG_SZ%,"HID\VID_1CB6&PID_6680&MI_01"
+HKR,"HIDMouseIgnore",Microsoft_10,%REG_SZ%,"HID\Vid_413c&Pid_8162&Rev_0100&Col01"
+HKR,"HIDMouseIgnore",Microsoft_11,%REG_SZ%,"HID\IrDeviceV2&Col08"
+HKR,"HIDMouseIgnore",Microsoft_12,%REG_SZ%,"HID\VID_056A&PID_5047&Col01"
+
+HKR,"HIDMouseIgnore",NEC_01,%REG_SZ%,"NCT1001"
+HKR,"HIDMouseIgnore",NEC_02,%REG_SZ%,"*NCT1001"
+HKR,"HIDMouseIgnore",NEC_03,%REG_SZ%,"ACPI\NCT1001"
+HKR,"HIDMouseIgnore",NEC_04,%REG_SZ%,"AUI0204"
+HKR,"HIDMouseIgnore",NEC_05,%REG_SZ%,"*AUI0204"
+HKR,"HIDMouseIgnore",NEC_06,%REG_SZ%,"ACPI\AUI0204"
+       
+HKR,"HIDMouseIgnore",Sharp_01,%REG_SZ%,"HID\VID_044F&PID_E000"
+HKR,"HIDMouseIgnore",Sharp_02,%REG_SZ%,"HID\VID_04F2&PID_0001&MI_01"
+HKR,"HIDMouseIgnore",Sharp_03,%REG_SZ%,"HID\VID_044F&PID_B304&REV_0100&COL02"
+HKR,"HIDMouseIgnore",Sharp_04,%REG_SZ%,"HID\Vid_04f2&Pid_0001&Rev_0100&MI_00"
+HKR,"HIDMouseIgnore",Sharp_05,%REG_SZ%,"HID\Vid_04f2&Pid_0001&Rev_0100&MI_01"
+HKR,"HIDMouseIgnore",Sharp_06,%REG_SZ%,"HID\VID_1CB6&PID_6680&REV_0100&MI_00&Col02"
+HKR,"HIDMouseIgnore",Sharp_07,%REG_SZ%,"HID\VID_1CB6&PID_6680&REV_0100&MI_01"
+
+HKR,"HIDMouseIgnore",Toshiba_01,%REG_SZ%,"HID\TOS_BT_MOU_0004&0005"
+
+HKR,"HIDMouseIgnore",Miniport_01,%REG_SZ%,"HID\VID_04F3&PID_0000"
+HKR,"HIDMouseIgnore",Miniport_02,%REG_SZ%,"HID\VID_056A&PID_5043"
+HKR,"HIDMouseIgnore",Miniport_03,%REG_SZ%,"HID\VID_056A&PID_50A0"
+HKR,"HIDMouseIgnore",Miniport_04,%REG_SZ%,"HID\VID_056A&PID_50A1"
+HKR,"HIDMouseIgnore",Miniport_05,%REG_SZ%,"HID\VID_056A&PID_509C"
+HKR,"HIDMouseIgnore",Miniport_06,%REG_SZ%,"HID\VID_056A&PID_509D"
+HKR,"HIDMouseIgnore",Miniport_07,%REG_SZ%,"HID\VID_056A&PID_509E"
+HKR,"HIDMouseIgnore",Miniport_08,%REG_SZ%,"HID\VID_056A&PID_509F"
+HKR,"HIDMouseIgnore",Miniport_09,%REG_SZ%,"HID\VID_056A&PID_5045"
+
+HKR,"HIDMouseIgnore",Miniport_10,%REG_SZ%,"HID\VID_056A&PID_5150"
+HKR,"HIDMouseIgnore",Miniport_11,%REG_SZ%,"HID\VID_056A&PID_5151"
+HKR,"HIDMouseIgnore",Miniport_12,%REG_SZ%,"HID\VID_056A&PID_5152"
+HKR,"HIDMouseIgnore",Miniport_13,%REG_SZ%,"HID\VID_056A&PID_5153"
+HKR,"HIDMouseIgnore",Miniport_14,%REG_SZ%,"HID\VID_056A&PID_5154"
+HKR,"HIDMouseIgnore",Miniport_15,%REG_SZ%,"HID\VID_056A&PID_5155"
+HKR,"HIDMouseIgnore",Miniport_16,%REG_SZ%,"HID\VID_056A&PID_5158"
+HKR,"HIDMouseIgnore",Miniport_17,%REG_SZ%,"HID\VID_056A&PID_5159"
+HKR,"HIDMouseIgnore",Miniport_18,%REG_SZ%,"HID\VID_056A&PID_5157"
+HKR,"HIDMouseIgnore",Miniport_19,%REG_SZ%,"HID\VID_056A&PID_515A"
+HKR,"HIDMouseIgnore",Miniport_20,%REG_SZ%,"HID\WCOM511C&Col06"
+HKR,"HIDMouseIgnore",Miniport_21,%REG_SZ%,"HID\WCOM515C"
+HKR,"HIDMouseIgnore",Miniport_22,%REG_SZ%,"HID\WCOM515D"
+HKR,"HIDMouseIgnore",Miniport_23,%REG_SZ%,"HID\WCOM515E"
+HKR,"HIDMouseIgnore",Miniport_24,%REG_SZ%,"HID\WCOM515F"
+HKR,"HIDMouseIgnore",Miniport_25,%REG_SZ%,"HID\WCOM515A"
+HKR,"HIDMouseIgnore",Miniport_26,%REG_SZ%,"HID\VID_056A&PID_5191"
+
+HKR,"HIDMouseIgnore",TrackPoint_01,%REG_SZ%,"HID\SYNA8005"
+HKR,"HIDMouseIgnore",TrackPoint_02,%REG_SZ%,"HID\SYNA8004"
+HKR,"HIDMouseIgnore",TrackPoint_03,%REG_SZ%,"HID\VID_056A&PID_51B6"
+HKR,"HIDMouseIgnore",TrackPoint_04,%REG_SZ%,"HID\VID_056A&PID_51B7"
+HKR,"HIDMouseIgnore",TrackPoint_05,%REG_SZ%,"HID\VID_056A&PID_51B8"
+HKR,"HIDMouseIgnore",TrackPoint_06,%REG_SZ%,"HID\VID_056A&PID_51B9"
+HKR,"HIDMouseIgnore",TrackPoint_07,%REG_SZ%,"HID\VID_056A&PID_51BA"
+HKR,"HIDMouseIgnore",TrackPoint_08,%REG_SZ%,"HID\VID_056A&PID_51BB"
+HKR,"HIDMouseIgnore",TrackPoint_09,%REG_SZ%,"HID\VID_056A&PID_51BC"
+HKR,"HIDMouseIgnore",TrackPoint_10,%REG_SZ%,"HID\VID_056A&PID_51BD"
+
+HKR,"HIDMouseIgnore",TrackPoint_11,%REG_SZ%,"HID\VID_056A&PID_51BE"
+HKR,"HIDMouseIgnore",TrackPoint_12,%REG_SZ%,"HID\VID_056A&PID_51BF"
+HKR,"HIDMouseIgnore",TrackPoint_13,%REG_SZ%,"HID\VID_2386&PID_4328"
+HKR,"HIDMouseIgnore",TrackPoint_14,%REG_SZ%,"HID\SYNA8006"
+HKR,"HIDMouseIgnore",TrackPoint_15,%REG_SZ%,"HID\SYNA8007"
+HKR,"HIDMouseIgnore",TrackPoint_16,%REG_SZ%,"HID\ELAN0670"
+HKR,"HIDMouseIgnore",TrackPoint_17,%REG_SZ%,"HID\ELAN0671"
+HKR,"HIDMouseIgnore",TrackPoint_18,%REG_SZ%,"HID\VID_056A&PID_5228"
+HKR,"HIDMouseIgnore",TrackPoint_19,%REG_SZ%,"HID\VID_056A&PID_5229"
+HKR,"HIDMouseIgnore",TrackPoint_20,%REG_SZ%,"HID\VID_056A&PID_522A"
+
+HKR,"HIDMouseIgnore",TrackPoint_21,%REG_SZ%,"HID\VID_056A&PID_522B"
+HKR,"HIDMouseIgnore",TrackPoint_22,%REG_SZ%,"HID\ELAN901C"
+HKR,"HIDMouseIgnore",TrackPoint_23,%REG_SZ%,"HID\VID_04F3&PID_2BB5"
+HKR,"HIDMouseIgnore",TrackPoint_24,%REG_SZ%,"HID\ELAN0672"
+HKR,"HIDMouseIgnore",TrackPoint_25,%REG_SZ%,"HID\ELAN0673"
+HKR,"HIDMouseIgnore",TrackPoint_26,%REG_SZ%,"HID\ELAN0674"
+HKR,"HIDMouseIgnore",TrackPoint_27,%REG_SZ%,"HID\ELAN0675"
+HKR,"HIDMouseIgnore",TrackPoint_28,%REG_SZ%,"HID\ELAN0676"
+HKR,"HIDMouseIgnore",TrackPoint_29,%REG_SZ%,"HID\ELAN0677"
+HKR,"HIDMouseIgnore",TrackPoint_30,%REG_SZ%,"HID\ELAN0F10"
+
+HKR,"HIDMouseIgnore",TrackPoint_31,%REG_SZ%,"HID\SYNA800C"
+HKR,"HIDMouseIgnore",TrackPoint_32,%REG_SZ%,"HID\SYNA800E"
+HKR,"HIDMouseIgnore",TrackPoint_33,%REG_SZ%,"HID\SYNA8012"
+HKR,"HIDMouseIgnore",TrackPoint_34,%REG_SZ%,"HID\SYNA800F"
+HKR,"HIDMouseIgnore",TrackPoint_35,%REG_SZ%,"HID\SYNA8014"
+HKR,"HIDMouseIgnore",TrackPoint_36,%REG_SZ%,"HID\ELAN0678"
+HKR,"HIDMouseIgnore",TrackPoint_37,%REG_SZ%,"HID\ELAN0679"
+HKR,"HIDMouseIgnore",TrackPoint_38,%REG_SZ%,"HID\SYNA800A"
+HKR,"HIDMouseIgnore",TrackPoint_39,%REG_SZ%,"HID\SYNA800B"
+HKR,"HIDMouseIgnore",TrackPoint_40,%REG_SZ%,"HID\SYNA8008"
+
+HKR,"HIDMouseIgnore",TrackPoint_41,%REG_SZ%,"HID\SYNA8009"
+HKR,"HIDMouseIgnore",TrackPoint_42,%REG_SZ%,"HID\SNSL0001"
+HKR,"HIDMouseIgnore",TrackPoint_43,%REG_SZ%,"HID\VID_056A&PID_51CF"
+HKR,"HIDMouseIgnore",TrackPoint_44,%REG_SZ%,"HID\WACF2200"
+HKR,"HIDMouseIgnore",TrackPoint_45,%REG_SZ%,"HID\WCOM5276"
+HKR,"HIDMouseIgnore",TrackPoint_46,%REG_SZ%,"HID\WCOM5277"
+HKR,"HIDMouseIgnore",TrackPoint_47,%REG_SZ%,"HID\WCOM5278"
+HKR,"HIDMouseIgnore",TrackPoint_48,%REG_SZ%,"HID\WCOM5279"
+HKR,"HIDMouseIgnore",TrackPoint_49,%REG_SZ%,"HID\WCOM527A"
+HKR,"HIDMouseIgnore",TrackPoint_50,%REG_SZ%,"HID\WCOM527B"
+
+HKR,"HIDMouseIgnore",TrackPoint_51,%REG_SZ%,"HID\WCOM527C"
+HKR,"HIDMouseIgnore",TrackPoint_52,%REG_SZ%,"HID\VID_056A&PID_51D0"
+
+HKR,"HIDMouseIgnore",TrackPoint_53,%REG_SZ%,"HID\ELAN067A"
+HKR,"HIDMouseIgnore",TrackPoint_54,%REG_SZ%,"HID\SYNA8013"
+HKR,"HIDMouseIgnore",TrackPoint_55,%REG_SZ%,"HID\VID_056A&PID_52A3"
+
+HKR,"HIDMouseIgnore",TrackPoint_56,%REG_SZ%,"HID\SYNA8017"
+HKR,"HIDMouseIgnore",TrackPoint_57,%REG_SZ%,"HID\SYNA8016"
+HKR,"HIDMouseIgnore",TrackPoint_58,%REG_SZ%,"HID\ELAN067B"
+HKR,"HIDMouseIgnore",TrackPoint_59,%REG_SZ%,"HID\ELAN067C"
+
+HKR,"HIDMouseIgnore",TrackPoint_60,%REG_SZ%,"HID\SYNA8018"
+HKR,"HIDMouseIgnore",TrackPoint_61,%REG_SZ%,"HID\SYNA8019"
+HKR,"HIDMouseIgnore",TrackPoint_62,%REG_SZ%,"HID\SYNA801A"
+HKR,"HIDMouseIgnore",TrackPoint_63,%REG_SZ%,"HID\SYNA801B"
+HKR,"HIDMouseIgnore",TrackPoint_64,%REG_SZ%,"HID\SYNA801D"
+HKR,"HIDMouseIgnore",TrackPoint_65,%REG_SZ%,"HID\SYNA801E"
+
+HKR,"HIDMouseIgnore",TrackPoint_66,%REG_SZ%,"HID\ELAN067D"
+HKR,"HIDMouseIgnore",TrackPoint_67,%REG_SZ%,"HID\ELAN067E"
+HKR,"HIDMouseIgnore",TrackPoint_68,%REG_SZ%,"HID\ELAN067F"
+HKR,"HIDMouseIgnore",TrackPoint_69,%REG_SZ%,"HID\ELAN0680"
+HKR,"HIDMouseIgnore",TrackPoint_70,%REG_SZ%,"HID\ELAN0681"
+HKR,"HIDMouseIgnore",TrackPoint_71,%REG_SZ%,"HID\ELAN0682"
+HKR,"HIDMouseIgnore",TrackPoint_72,%REG_SZ%,"HID\ELAN0683"
+HKR,"HIDMouseIgnore",TrackPoint_73,%REG_SZ%,"HID\ELAN0684"
+HKR,"HIDMouseIgnore",TrackPoint_74,%REG_SZ%,"HID\ELAN0685"
+HKR,"HIDMouseIgnore",TrackPoint_75,%REG_SZ%,"HID\ELAN0686"
+HKR,"HIDMouseIgnore",TrackPoint_76,%REG_SZ%,"HID\ELAN0687"
+
+HKR,"HIDMouseIgnore",TrackPoint_77,%REG_SZ%,"HID\GXTP5100"
+HKR,"HIDMouseIgnore",TrackPoint_78,%REG_SZ%,"HID\GXTP5110"
+HKR,"HIDMouseIgnore",TrackPoint_79,%REG_SZ%,"HID\GXTP5140"
+
+HKR,"HIDMouseIgnore",TrackPoint_80,%REG_SZ%,"HID\SYNA0001"
+HKR,"HIDMouseIgnore",TrackPoint_81,%REG_SZ%,"HID\SYNA0002"
+HKR,"HIDMouseIgnore",TrackPoint_82,%REG_SZ%,"HID\GXTP5150"
+
+HKR,"HIDMouseIgnore",TrackPoint_83,%REG_SZ%,"HID\ELAN068A"
+HKR,"HIDMouseIgnore",TrackPoint_84,%REG_SZ%,"HID\ELAN0676"
+HKR,"HIDMouseIgnore",TrackPoint_85,%REG_SZ%,"HID\ELAN0677"
+HKR,"HIDMouseIgnore",TrackPoint_86,%REG_SZ%,"HID\ELAN0674"
+HKR,"HIDMouseIgnore",TrackPoint_87,%REG_SZ%,"HID\ELAN0675"
+HKR,"HIDMouseIgnore",TrackPoint_88,%REG_SZ%,"HID\ELAN06A0"
+HKR,"HIDMouseIgnore",TrackPoint_89,%REG_SZ%,"HID\ELAN06A1"
+HKR,"HIDMouseIgnore",TrackPoint_90,%REG_SZ%,"ACPI\WACF2200"
+HKR,"HIDMouseIgnore",TrackPoint_91,%REG_SZ%,"USB\VID_056A&PID_52A3"
+
+HKR,"HIDMouseIgnore",TrackPoint_92,%REG_SZ%,"HID\ELAN0688"
+HKR,"HIDMouseIgnore",TrackPoint_93,%REG_SZ%,"HID\ELAN0689"
+
+HKR,"HIDMouseIgnore",TrackPoint_94,%REG_SZ%,"HID\ELAN06C0"
+HKR,"HIDMouseIgnore",TrackPoint_95,%REG_SZ%,"HID\ELAN06C1"
+HKR,"HIDMouseIgnore",TrackPoint_96,%REG_SZ%,"HID\ELAN06C2"
+HKR,"HIDMouseIgnore",TrackPoint_97,%REG_SZ%,"HID\ELAN06C3"
+HKR,"HIDMouseIgnore",TrackPoint_98,%REG_SZ%,"HID\ELAN06C4"
+HKR,"HIDMouseIgnore",TrackPoint_99,%REG_SZ%,"HID\ELAN06C5"
+HKR,"HIDMouseIgnore",TrackPoint_100,%REG_SZ%,"HID\ELAN06C6"
+HKR,"HIDMouseIgnore",TrackPoint_101,%REG_SZ%,"HID\ELAN06C7"
+HKR,"HIDMouseIgnore",TrackPoint_102,%REG_SZ%,"HID\ELAN06C8"
+HKR,"HIDMouseIgnore",TrackPoint_103,%REG_SZ%,"HID\ELAN06C9"
+HKR,"HIDMouseIgnore",TrackPoint_104,%REG_SZ%,"HID\ELAN06D0"
+HKR,"HIDMouseIgnore",TrackPoint_105,%REG_SZ%,"HID\ELAN06D1"
+HKR,"HIDMouseIgnore",TrackPoint_106,%REG_SZ%,"HID\ELAN06D2"
+HKR,"HIDMouseIgnore",TrackPoint_107,%REG_SZ%,"HID\ELAN06D3"
+HKR,"HIDMouseIgnore",TrackPoint_108,%REG_SZ%,"HID\ELAN06D4"
+HKR,"HIDMouseIgnore",TrackPoint_109,%REG_SZ%,"HID\ELAN06D5"
+HKR,"HIDMouseIgnore",TrackPoint_110,%REG_SZ%,"HID\ELAN06D6"
+HKR,"HIDMouseIgnore",TrackPoint_111,%REG_SZ%,"HID\ELAN06D7"
+HKR,"HIDMouseIgnore",TrackPoint_112,%REG_SZ%,"HID\VID_056A&PID_5303"
+HKR,"HIDMouseIgnore",TrackPoint_113,%REG_SZ%,"HID\SYNA8022"
+HKR,"HIDMouseIgnore",TrackPoint_114,%REG_SZ%,"HID\SYNA8024"
+HKR,"HIDMouseIgnore",TrackPoint_115,%REG_SZ%,"HID\SYNA8802"
+HKR,"HIDMouseIgnore",TrackPoint_116,%REG_SZ%,"HID\SNSL0028"
+HKR,"HIDMouseIgnore",TrackPoint_117,%REG_SZ%,"HID\SYNA8020"
+HKR,"HIDMouseIgnore",TrackPoint_118,%REG_SZ%,"HID\SNSL0027"
+
+HKR,"HIDMouseIgnore",TrackPoint_119,%REG_SZ%,"HID\SYNA802E"
+HKR,"HIDMouseIgnore",TrackPoint_120,%REG_SZ%,"HID\SYNA802F"
+HKR,"HIDMouseIgnore",TrackPoint_121,%REG_SZ%,"HID\SNSL002C"
+
+HKR,"HIDMouseIgnore",TrackPoint_122,%REG_SZ%,"HID\ELAN06D8"
+HKR,"HIDMouseIgnore",TrackPoint_123,%REG_SZ%,"HID\ELAN06D9"
+HKR,"HIDMouseIgnore",TrackPoint_124,%REG_SZ%,"HID\ELAN06DA"
+HKR,"HIDMouseIgnore",TrackPoint_125,%REG_SZ%,"HID\ELAN06DB"
+
+HKR,"HIDMouseIgnore",TrackPoint_126,%REG_SZ%,"HID\ELAN06DC"
+HKR,"HIDMouseIgnore",TrackPoint_127,%REG_SZ%,"HID\ELAN06DD"
+HKR,"HIDMouseIgnore",TrackPoint_128,%REG_SZ%,"HID\ELAN06DE"
+HKR,"HIDMouseIgnore",TrackPoint_129,%REG_SZ%,"HID\ELAN06DF"
+HKR,"HIDMouseIgnore",TrackPoint_130,%REG_SZ%,"HID\ELAN06E0"
+HKR,"HIDMouseIgnore",TrackPoint_131,%REG_SZ%,"HID\ELAN06E1"
+
+HKR,"HIDMouseIgnore",TrackPoint_132,%REG_SZ%,"HID\SNSL002D"
+HKR,"HIDMouseIgnore",TrackPoint_133,%REG_SZ%,"HID\SYNA8030"
+
+HKR,"HIDMouseIgnore",TrackPoint_134,%REG_SZ%,"HID\ELAN06E4"
+HKR,"HIDMouseIgnore",TrackPoint_135,%REG_SZ%,"HID\ELAN06E5"
+HKR,"HIDMouseIgnore",TrackPoint_136,%REG_SZ%,"HID\ELAN06E6"
+HKR,"HIDMouseIgnore",TrackPoint_137,%REG_SZ%,"HID\ELAN06E7"
+HKR,"HIDMouseIgnore",TrackPoint_138,%REG_SZ%,"HID\ELAN06E8"
+HKR,"HIDMouseIgnore",TrackPoint_139,%REG_SZ%,"HID\ELAN06E9"
+HKR,"HIDMouseIgnore",TrackPoint_140,%REG_SZ%,"HID\ELAN06EA"
+HKR,"HIDMouseIgnore",TrackPoint_141,%REG_SZ%,"HID\ELAN06EB"
+HKR,"HIDMouseIgnore",TrackPoint_142,%REG_SZ%,"HID\ELAN06EC"
+HKR,"HIDMouseIgnore",TrackPoint_143,%REG_SZ%,"HID\ELAN06ED"
+HKR,"HIDMouseIgnore",TrackPoint_144,%REG_SZ%,"HID\ELAN06EE"
+HKR,"HIDMouseIgnore",TrackPoint_145,%REG_SZ%,"HID\ELAN06EF"
+
+HKR,"HIDMouseIgnore",TrackPoint_146,%REG_SZ%,"HID\ELAN06E2"
+HKR,"HIDMouseIgnore",TrackPoint_147,%REG_SZ%,"HID\VEN_ILIT&DEV_2911"
+
+HKR,"HIDMouseIgnore",TrackPoint_148,%REG_SZ%,"HID\SYNA8031"
+HKR,"HIDMouseIgnore",TrackPoint_149,%REG_SZ%,"HID\SYNA8032"
+HKR,"HIDMouseIgnore",TrackPoint_150,%REG_SZ%,"HID\GXTP5400"
+
+HKR,"HIDMouseIgnore",TrackPoint_151,%REG_SZ%,"HID\VEN_8086&DEV_A848"
+
+HKR,"HIDMouseIgnore",TrackPoint_152,%REG_SZ%,"HID\GXTP5440"
+
+HKR,"HIDMouseIgnore",TrackPoint_153,%REG_SZ%,"HID\ELAN06B0"
+HKR,"HIDMouseIgnore",TrackPoint_154,%REG_SZ%,"HID\ELAN06B1"
+HKR,"HIDMouseIgnore",TrackPoint_155,%REG_SZ%,"HID\ELAN06B2"
+HKR,"HIDMouseIgnore",TrackPoint_156,%REG_SZ%,"HID\ELAN06B3"
+HKR,"HIDMouseIgnore",TrackPoint_157,%REG_SZ%,"HID\ELAN06B4"
+HKR,"HIDMouseIgnore",TrackPoint_158,%REG_SZ%,"HID\ELAN06B5"
+HKR,"HIDMouseIgnore",TrackPoint_159,%REG_SZ%,"HID\ELAN06B6"
+HKR,"HIDMouseIgnore",TrackPoint_160,%REG_SZ%,"HID\ELAN06B7"
+HKR,"HIDMouseIgnore",TrackPoint_161,%REG_SZ%,"HID\ELAN06B8"
+HKR,"HIDMouseIgnore",TrackPoint_162,%REG_SZ%,"HID\ELAN06B9"
+HKR,"HIDMouseIgnore",TrackPoint_163,%REG_SZ%,"HID\ELAN06BA"
+HKR,"HIDMouseIgnore",TrackPoint_164,%REG_SZ%,"HID\ELAN06BB"
+HKR,"HIDMouseIgnore",TrackPoint_165,%REG_SZ%,"HID\ELAN06BC"
+HKR,"HIDMouseIgnore",TrackPoint_166,%REG_SZ%,"HID\ELAN06BD"
+HKR,"HIDMouseIgnore",TrackPoint_167,%REG_SZ%,"HID\ELAN06BE"
+HKR,"HIDMouseIgnore",TrackPoint_168,%REG_SZ%,"HID\ELAN06A8"
+HKR,"HIDMouseIgnore",TrackPoint_169,%REG_SZ%,"HID\ELAN06A9"
+HKR,"HIDMouseIgnore",TrackPoint_170,%REG_SZ%,"HID\ELAN06AC"
+HKR,"HIDMouseIgnore",TrackPoint_171,%REG_SZ%,"HID\ELAN06AD"
+HKR,"HIDMouseIgnore",TrackPoint_172,%REG_SZ%,"HID\ELAN06AE"
+HKR,"HIDMouseIgnore",TrackPoint_173,%REG_SZ%,"HID\ELAN06AF"
+HKR,"HIDMouseIgnore",TrackPoint_174,%REG_SZ%,"HID\ELAN068B"
+HKR,"HIDMouseIgnore",TrackPoint_175,%REG_SZ%,"HID\ELAN068C"
+HKR,"HIDMouseIgnore",TrackPoint_176,%REG_SZ%,"HID\ELAN06A2"
+HKR,"HIDMouseIgnore",TrackPoint_177,%REG_SZ%,"HID\ELAN06A3"
+HKR,"HIDMouseIgnore",TrackPoint_178,%REG_SZ%,"HID\ELAN06A4"
+HKR,"HIDMouseIgnore",TrackPoint_179,%REG_SZ%,"HID\ELAN06A5"
+HKR,"HIDMouseIgnore",TrackPoint_180,%REG_SZ%,"HID\GXTP5420"
+HKR,"HIDMouseIgnore",TrackPoint_181,%REG_SZ%,"HID\SNSL0035"
+HKR,"HIDMouseIgnore",TrackPoint_182,%REG_SZ%,"HID\SYNA8033"
+
+;----------------------------------------------------------------------------
+; Driver Option Section
+;----------------------------------------------------------------------------
+
+[ETD_DriverOption.AddReg]
+HKR,"DriverOption",TwoFingerGestureMode,%REG_DWORD%,1			; 1 = Standard
+HKR,"DriverOption",ButtonMode,%REG_DWORD%,1					; 1 = Button Combine, 2 = Button Indenpendent
+HKR,"DriverOption",ClickPadActiveAreaClickMode,%REG_DWORD%,2	; 1 = No Function, 2 = Left Button , 3 = Right Button, 4 = Middle Button
+HKR,"DriverOption",ClickPadRestingAreaClickMode,%REG_DWORD%,3	; 1 = No Function, 2 = Left Button , 3 = Right Button, 4 = Middle Button
+HKR,"DriverOption",ClickPadGestureAreaTimerMode,%REG_DWORD%,1	; 1 = Timer Check MultiFinger Gesture, 2 = Always MultiFinger Gesture
+HKR,"DriverOption",DualModePSTModuleType,%REG_DWORD%,1			; 1 = NXP, 2 = STek
+HKR,"DriverOption",DualModePSTSupportZaxis,%REG_DWORD%,0		; 0 = Not support, 1 = Support
+HKR,"DriverOption",AlwaysTrigerScrollFromUserMode,%REG_DWORD%,0	; 0 = Auto, 1 = Always User Mode
+HKR,"DriverOption",PSTWorkAndDisableTouchPadEnable,%REG_DWORD%,0	; 0 = Disable, 1 = Enable
+HKR,"DriverOption",PSTWorkAndDisableTouchPadTime,%REG_DWORD%,200	; Unit (ms)
+HKR,"DriverOption",CustomizePalm,%REG_DWORD%,0						; 0 = default, 1 = Samsung
+HKR,"DriverOption",EnableClickPadRestingAreaClickMode2F,%REG_DWORD%,1		; 0 = Disable, 1 = Enable
+HKR,"DriverOption",ClickPadRestingAreaClickLeftMode2F,%REG_DWORD%,2		; 1 = No Function, 2 = Left Button , 3 = Right Button, 4 = Middle Button
+HKR,"DriverOption",ClickPadRestingAreaClickRightMode2F,%REG_DWORD%,3		; 1 = No Function, 2 = Left Button , 3 = Right Button, 4 = Middle Button
+HKR,"DriverOption",ClickPadRestingAreaClickLeftRightMode2F,%REG_DWORD%,3	; 1 = No Function, 2 = Left Button , 3 = Right Button, 4 = Middle Button
+HKR,"DriverOption",HIDSupportEnable,%REG_DWORD%,0							; 0 = Disable HID, 1 = Enable HID
+HKR,"DriverOption",EnableTouchInjection,%REG_DWORD%,0
+
+
+;----------------------------------------------------------------------------
+; Other Setting Section
+;----------------------------------------------------------------------------
+
+[ETD_OtherSetting_Default.AddReg]
+HKR,"OtherSetting",HardwareID,%REG_DWORD%,0x06F0
+HKR,"OtherSetting",IconType,%REG_DWORD%,2							; 0 = Dynamic Trayicon, 1 = Static Trayicon, 2 = Do Not Display Trayicon
+HKR,"OtherSetting",DisableWhenDetectUSBMouse,%REG_DWORD%,0
+HKR,"OtherSetting",DisableWhenDetectUSBMouse_PST,%REG_DWORD%,0
+HKR,"OtherSetting",DontSwapUIButtionSetting,%REG_DWORD%,0
+HKR,"OtherSetting",MustOpenMouseProperties,%REG_DWORD%,0
+HKR,"OtherSetting",DisableShowGestureCursorIcon,%REG_DWORD%,1
+HKR,"OtherSetting",EnableASUSACPIFunction,%REG_DWORD%,0
+HKR,"OtherSetting",EnableASUSNotifyFunction,%REG_DWORD%,0
+HKR,"OtherSetting",ShowTopIconWhenDeviceOnOff,%REG_DWORD%,0
+HKR,"OtherSetting",DisableAutoScreenOrientation,%REG_DWORD%,0		; 0 = Auto Detect Screen Orientation, 1 = Disable Detect Screen Orientation
+HKR,"OtherSetting",ScreenOrientationValueToKernel,%REG_DWORD%,0
+HKR,"OtherSetting",AlwaysShowOneFingerTrayicon,%REG_DWORD%,0
+HKR,"OtherSetting",ForceEnableStatusWhenResume,%REG_DWORD%,0		; Force enable after resume
+HKR,"OtherSetting",ForceEnableStatusWhenSuspend,%REG_DWORD%,0		; Force enable when suspend
+HKR,"OtherSetting",ForceEnableStatusWhenFUS,%REG_DWORD%,0			; Force enable when FUS
+HKR,"OtherSetting",ForceEnableStatusWhenLogOff,%REG_DWORD%,0		; Force enable when logoff
+HKR,"OtherSetting",ForceEnableStatusWhenShutdown,%REG_DWORD%,0		; Force enable when shutdown
+HKR,"OtherSetting",TemporaryEnableStatusAtLoginScreen,%REG_DWORD%,1	; Temporary enable at login screen
+HKR,"OtherSetting",LaunchUserModeHook,%REG_DWORD%,0				; Use UserMode Hook
+HKR,"OtherSetting",DisablePollingAPToSwitchHook,%REG_DWORD%,1		; 0 = Polling AP to Switch Hook, 1 = Disable Polling AP to Switch Hook
+HKR,"OtherSetting",ToggleFunction_Enable,%REG_DWORD%,1				; Toggle Function Key Enable
+HKR,"OtherSetting",ToggleScanCode,%REG_DWORD%,0xE00A				; Toggle Scan Code
+HKR,"OtherSetting",DisableECNotifyAtOnce,%REG_DWORD%,0				; 0: Disable , 1: Enables
+HKR,"OtherSetting",DisableECNotifyByScanCode,%REG_DWORD%,0			; 0: Disable , 1: Enables
+HKR,"OtherSetting",ScrollSupportAutoFocus,%REG_DWORD%,0			; 0 = Not Support, 1 = Support
+HKR,"OtherSetting",EnableQueryMultiplexing,%REG_DWORD%,0			; Keep EC work at Legacy mode
+HKR,"OtherSetting",HiddenShapeFunction_Enable,%REG_DWORD%,0		; Special Shape Function (Cursor not move)
+HKR,"OtherSetting",EnableCheckAndUpdateKernelPortStatus,%REG_DWORD%,1	; 0 = Disable, 1 = Enable
+HKR,"OtherSetting",CustomerDefinition,%REG_DWORD%,21				; 21 = Lenovo TBG, 0 = NONE, 1 = SONY, 2 = DELL, 3 = CLEVO, 4 = SAMSUNG, 5 = ASUS, 6 = ACER
+HKR,"OtherSetting",DetectTouchPadSMBusProtocol,%REG_DWORD%,0		; 0 = Not Detect, 1 = Detect
+HKR,"OtherSetting",DetectTouchPadI2CProtocol,%REG_DWORD%,1		; 0 = Not Detect, 1 = Detect
+HKR,"OtherSetting",EnableTPWhenLidOpen,%REG_DWORD%,0               ; 0: Disable Function , 1: Enable Function
+HKR,"OtherSetting",EnableHValueRejectTap,%REG_DWORD%,0				; 0: Disable Function , 1: Enable Function
+HKR,"OtherSetting",EnableSHMReportVirtualPoint,%REG_DWORD%,0		; 0: Disable Function , 1: Enable Function
+HKR,"OtherSetting",IsSupportAcerFunction,%REG_DWORD%,0				; 0: Disable Function , 1: Enable Function
+HKR,"OtherSetting",ButtonAreaSlowMovingReject,%REG_DWORD%,0		; 0: Disable Function , 1: Enable Function
+HKR,"OtherSetting",ClickWithNonconductor_Enable,%REG_DWORD%,0		; 0: Disable Function , 1: Enable Function
+HKR,"OtherSetting",DisableRestingGestureCheck,%REG_DWORD%,0		; 0: Disable Function , 1: Enable Function
+HKR,"OtherSetting",ForceDisableTPWhenLidClose,%REG_DWORD%,0		; 0: Disable , 1: Enable
+HKR,"OtherSetting",MouseSpeedChangeEnable,%REG_DWORD%,0            ; 0: Disable , 1: Enable
+HKR,"OtherSetting",MouseSpeedChangeValue,%REG_DWORD%,10            ; (0,2,4,6,8,10,12,14,16,18,20)
+HKR,"OtherSetting",IgnoreScreenOrientationWhenLogin,%REG_DWORD%,0	; 0: Normal , 1: Ignore
+HKR,"OtherSetting",DyRRGainDividendBase,%REG_DWORD%,10
+HKR,"OtherSetting",DyRRGainExt1,%REG_DWORD%,10
+HKR,"OtherSetting",DyRRGainExt2,%REG_DWORD%,10
+HKR,"OtherSetting",DyRRGainExt3,%REG_DWORD%,10
+HKR,"OtherSetting",DyRRGainExt4,%REG_DWORD%,10
+HKR,"OtherSetting",DyRRGainExt5,%REG_DWORD%,10
+HKR,"OtherSetting",DyRRGainExt6,%REG_DWORD%,10
+HKR,"OtherSetting",DyRRGainExt7,%REG_DWORD%,10
+HKR,"OtherSetting",DyRRGainExt8,%REG_DWORD%,10
+HKR,"OtherSetting",DyRRGainExt8,%REG_DWORD%,10
+HKR,"OtherSetting",ScrollIgnoreHVEnJudgeHV,%REG_DWORD%,1
+HKR,"OtherSetting",Quanta_2000_NewUID,%REG_DWORD%,0xFD	; Toshiba Quanta future project for IC 2000 , 0xFD means no new UID currently.
+HKR,"OtherSetting",Quanta_2000K_NewUID,%REG_DWORD%,0xFD	; Toshiba Quanta future project for IC 2000K, 0xFD means no new UID currently.
+HKR,"OtherSetting",Quanta_3000K_NewUID,%REG_DWORD%,0xFD	; Toshiba Quanta future project for IC 3000K, 0xFD means no new UID currently.
+HKR,"OtherSetting",BIOSNotifyQEvent,%REG_DWORD%,0                  ; 0: Disable , 1: Enables
+HKR,"OtherSetting",BIOSNotifySupportLid,%REG_DWORD%,0 
+HKR,"OtherSetting",BIOSNotifySupportOnOffTP,%REG_DWORD%,0 
+HKR,"OtherSetting",BIOSNotify_lid_Close_Key,%REG_DWORD%,0x00 
+HKR,"OtherSetting",BIOSNotify_lid_Open_Key,%REG_DWORD%,0x00 
+HKR,"OtherSetting",BIOSNotify_TP_On_Key,%REG_DWORD%,0x00 
+HKR,"OtherSetting",BIOSNotify_TP_Off_Key,%REG_DWORD%,0x00 
+HKR,"OtherSetting",Send97CommandEnable,%REG_DWORD%,1 
+HKR,"OtherSetting",LenovoYogaMode,%REG_DWORD%,0				; 0: Default, 1: Yoga mode
+HKR,"OtherSetting",DynamicPalm_Enable,%REG_DWORD%,0	; 0: Disable Function , 1: Enable Function
+HKR,"OtherSetting",DynamicPalm_UpperThreshold,%REG_DWORD%,0	; 0: inital value
+HKR,"OtherSetting",DynamicPalm_LowerThreshold,%REG_DWORD%,0	; 0: inital value
+HKR,"OtherSetting",DynamicPalm_BaseHValue,%REG_DWORD%,0	; 0: inital value
+HKR,"OtherSetting",bLenovoYogaMode,%REG_DWORD%,0
+HKR,"OtherSetting",DontSendF5F4WhenS3,%REG_DWORD%,0
+HKR,"OtherSetting",DontSwtichToStandardWhenShutdown,%REG_DWORD%,1
+HKR,"OtherSetting",SupportExitCtrlSwitchToStandard,%REG_DWORD%,0
+HKR,"OtherSetting",SmartPalm_Enable,%REG_DWORD%,0		; 0: Disable Function , 1: Enable Function
+HKR,"OtherSetting",SmartUX_AllZoneResting_Enable,%REG_DWORD%,0
+HKR,"OtherSetting",SmartUX_AllZoneResting_Mode,%REG_DWORD%,0	; 1: AZR 1.0 , 2: AZR 2.0
+HKR,"OtherSetting",SmartUX_HoverPalm_Enable,%REG_DWORD%,0
+HKR,"OtherSetting",SmartUX_HoverPalm_Mode,%REG_DWORD%,0		; 0: 3D Cell , 1: SRD1 New Hover
+HKR,"OtherSetting",SmartUX_AllowEdgeTapping_Enable,%REG_DWORD%,1
+HKR,"OtherSetting",SwitchFunction_Enable,%REG_DWORD%,0				; Switch Function Key Enable
+HKR,"OtherSetting",Switch_On_Key,%REG_DWORD%,0xE057				; Switch On Key
+HKR,"OtherSetting",Switch_Off_Key,%REG_DWORD%,0xE058				; Switch Off Key
+HKR,"OtherSetting",BiosNotifyLidCloseByScanCode_Enable,%REG_DWORD%,0	; 0: Disable , 1: Enable
+HKR,"OtherSetting",BiosLidOpenScanCode,%REG_DWORD%,0xE063
+HKR,"OtherSetting",BiosLidCloseScanCode,%REG_DWORD%,0xE005
+HKR,"OtherSetting",LidStatusControlFunction_Enable,%REG_DWORD%,0	; 0: Close Function , 1: Open Function
+HKR,"OtherSetting",LidStatusNotifyFW_Enable,%REG_DWORD%,0	; 0: Disable Function , 1: Enable Function
+HKR,"OtherSetting",EC_Notify_Enable,%REG_DWORD%,0
+HKR,"OtherSetting",EC_Notify_Inhibit_WhenForceEnable,%REG_DWORD%,0	; Send cmd after force enable
+HKR,"OtherSetting",EC_Notify_On_Port,%REG_DWORD%,0x97				; To 64h
+HKR,"OtherSetting",EC_Notify_On_Data,%REG_DWORD%,0x02				; To 60h
+HKR,"OtherSetting",EC_Notify_Off_Port,%REG_DWORD%,0x97				; To 64h
+HKR,"OtherSetting",EC_Notify_Off_Data,%REG_DWORD%,0x01				; To 60h
+HKR,"OtherSetting",DyRRGainCursorMove_Enable,%REG_DWORD%,0
+HKR,"OtherSetting",DyRRCloseAcceleration,%REG_DWORD%,0
+HKR,"OtherSetting",SwitchKeyboardBacklight_Enable,%REG_DWORD%,0
+HKR,"OtherSetting",UpdatePTPonoffStateWhenResume_Enable,%REG_DWORD%,0
+HKR,"OtherSetting",SupportETDHSA,%REG_DWORD%,1
+
+[ETD_OtherSetting_Default_DT.AddReg]
+HKR,"OtherSetting",HardwareID,%REG_DWORD%,0x06F1
+HKR,"OtherSetting",IconType,%REG_DWORD%,2							; 0 = Dynamic Trayicon, 1 = Static Trayicon, 2 = Do Not Display Trayicon
+HKR,"OtherSetting",DisableWhenDetectUSBMouse,%REG_DWORD%,0
+HKR,"OtherSetting",DisableWhenDetectUSBMouse_PST,%REG_DWORD%,0
+HKR,"OtherSetting",DontSwapUIButtionSetting,%REG_DWORD%,0
+HKR,"OtherSetting",MustOpenMouseProperties,%REG_DWORD%,0
+HKR,"OtherSetting",DisableShowGestureCursorIcon,%REG_DWORD%,1
+HKR,"OtherSetting",EnableASUSACPIFunction,%REG_DWORD%,0
+HKR,"OtherSetting",EnableASUSNotifyFunction,%REG_DWORD%,0
+HKR,"OtherSetting",ShowTopIconWhenDeviceOnOff,%REG_DWORD%,0
+HKR,"OtherSetting",DisableAutoScreenOrientation,%REG_DWORD%,0		; 0 = Auto Detect Screen Orientation, 1 = Disable Detect Screen Orientation
+HKR,"OtherSetting",ScreenOrientationValueToKernel,%REG_DWORD%,0
+HKR,"OtherSetting",AlwaysShowOneFingerTrayicon,%REG_DWORD%,0
+HKR,"OtherSetting",ForceEnableStatusWhenResume,%REG_DWORD%,0		; Force enable after resume
+HKR,"OtherSetting",ForceEnableStatusWhenSuspend,%REG_DWORD%,0		; Force enable when suspend
+HKR,"OtherSetting",ForceEnableStatusWhenFUS,%REG_DWORD%,0			; Force enable when FUS
+HKR,"OtherSetting",ForceEnableStatusWhenLogOff,%REG_DWORD%,0		; Force enable when logoff
+HKR,"OtherSetting",ForceEnableStatusWhenShutdown,%REG_DWORD%,0		; Force enable when shutdown
+HKR,"OtherSetting",TemporaryEnableStatusAtLoginScreen,%REG_DWORD%,1	; Temporary enable at login screen
+HKR,"OtherSetting",LaunchUserModeHook,%REG_DWORD%,0				; Use UserMode Hook
+HKR,"OtherSetting",DisablePollingAPToSwitchHook,%REG_DWORD%,1		; 0 = Polling AP to Switch Hook, 1 = Disable Polling AP to Switch Hook
+HKR,"OtherSetting",ToggleFunction_Enable,%REG_DWORD%,1				; Toggle Function Key Enable
+HKR,"OtherSetting",ToggleScanCode,%REG_DWORD%,0xE00A				; Toggle Scan Code
+HKR,"OtherSetting",DisableECNotifyAtOnce,%REG_DWORD%,0				; 0: Disable , 1: Enables
+HKR,"OtherSetting",DisableECNotifyByScanCode,%REG_DWORD%,0			; 0: Disable , 1: Enables
+HKR,"OtherSetting",ScrollSupportAutoFocus,%REG_DWORD%,0			; 0 = Not Support, 1 = Support
+HKR,"OtherSetting",EnableQueryMultiplexing,%REG_DWORD%,0			; Keep EC work at Legacy mode
+HKR,"OtherSetting",HiddenShapeFunction_Enable,%REG_DWORD%,0		; Special Shape Function (Cursor not move)
+HKR,"OtherSetting",EnableCheckAndUpdateKernelPortStatus,%REG_DWORD%,1	; 0 = Disable, 1 = Enable
+HKR,"OtherSetting",CustomerDefinition,%REG_DWORD%,0				; 21 = Lenovo TBG, 0 = NONE, 1 = SONY, 2 = DELL, 3 = CLEVO, 4 = SAMSUNG, 5 = ASUS, 6 = ACER
+HKR,"OtherSetting",DetectTouchPadSMBusProtocol,%REG_DWORD%,0		; 0 = Not Detect, 1 = Detect
+HKR,"OtherSetting",DetectTouchPadI2CProtocol,%REG_DWORD%,1		; 0 = Not Detect, 1 = Detect
+HKR,"OtherSetting",EnableTPWhenLidOpen,%REG_DWORD%,0               ; 0: Disable Function , 1: Enable Function
+HKR,"OtherSetting",EnableHValueRejectTap,%REG_DWORD%,0				; 0: Disable Function , 1: Enable Function
+HKR,"OtherSetting",EnableSHMReportVirtualPoint,%REG_DWORD%,0		; 0: Disable Function , 1: Enable Function
+HKR,"OtherSetting",IsSupportAcerFunction,%REG_DWORD%,0				; 0: Disable Function , 1: Enable Function
+HKR,"OtherSetting",ButtonAreaSlowMovingReject,%REG_DWORD%,0		; 0: Disable Function , 1: Enable Function
+HKR,"OtherSetting",ClickWithNonconductor_Enable,%REG_DWORD%,0		; 0: Disable Function , 1: Enable Function
+HKR,"OtherSetting",DisableRestingGestureCheck,%REG_DWORD%,0		; 0: Disable Function , 1: Enable Function
+HKR,"OtherSetting",ForceDisableTPWhenLidClose,%REG_DWORD%,0		; 0: Disable , 1: Enable
+HKR,"OtherSetting",MouseSpeedChangeEnable,%REG_DWORD%,0            ; 0: Disable , 1: Enable
+HKR,"OtherSetting",MouseSpeedChangeValue,%REG_DWORD%,10            ; (0,2,4,6,8,10,12,14,16,18,20)
+HKR,"OtherSetting",IgnoreScreenOrientationWhenLogin,%REG_DWORD%,0	; 0: Normal , 1: Ignore
+HKR,"OtherSetting",DyRRGainDividendBase,%REG_DWORD%,10
+HKR,"OtherSetting",DyRRGainExt1,%REG_DWORD%,10
+HKR,"OtherSetting",DyRRGainExt2,%REG_DWORD%,10
+HKR,"OtherSetting",DyRRGainExt3,%REG_DWORD%,10
+HKR,"OtherSetting",DyRRGainExt4,%REG_DWORD%,10
+HKR,"OtherSetting",DyRRGainExt5,%REG_DWORD%,10
+HKR,"OtherSetting",DyRRGainExt6,%REG_DWORD%,10
+HKR,"OtherSetting",DyRRGainExt7,%REG_DWORD%,10
+HKR,"OtherSetting",DyRRGainExt8,%REG_DWORD%,10
+HKR,"OtherSetting",DyRRGainExt8,%REG_DWORD%,10
+HKR,"OtherSetting",ScrollIgnoreHVEnJudgeHV,%REG_DWORD%,1
+HKR,"OtherSetting",Quanta_2000_NewUID,%REG_DWORD%,0xFD	; Toshiba Quanta future project for IC 2000 , 0xFD means no new UID currently.
+HKR,"OtherSetting",Quanta_2000K_NewUID,%REG_DWORD%,0xFD	; Toshiba Quanta future project for IC 2000K, 0xFD means no new UID currently.
+HKR,"OtherSetting",Quanta_3000K_NewUID,%REG_DWORD%,0xFD	; Toshiba Quanta future project for IC 3000K, 0xFD means no new UID currently.
+HKR,"OtherSetting",BIOSNotifyQEvent,%REG_DWORD%,0                  ; 0: Disable , 1: Enables
+HKR,"OtherSetting",BIOSNotifySupportLid,%REG_DWORD%,0 
+HKR,"OtherSetting",BIOSNotifySupportOnOffTP,%REG_DWORD%,0 
+HKR,"OtherSetting",BIOSNotify_lid_Close_Key,%REG_DWORD%,0x00 
+HKR,"OtherSetting",BIOSNotify_lid_Open_Key,%REG_DWORD%,0x00 
+HKR,"OtherSetting",BIOSNotify_TP_On_Key,%REG_DWORD%,0x00 
+HKR,"OtherSetting",BIOSNotify_TP_Off_Key,%REG_DWORD%,0x00 
+HKR,"OtherSetting",Send97CommandEnable,%REG_DWORD%,1 
+HKR,"OtherSetting",LenovoYogaMode,%REG_DWORD%,0				; 0: Default, 1: Yoga mode
+HKR,"OtherSetting",DynamicPalm_Enable,%REG_DWORD%,0	; 0: Disable Function , 1: Enable Function
+HKR,"OtherSetting",DynamicPalm_UpperThreshold,%REG_DWORD%,0	; 0: inital value
+HKR,"OtherSetting",DynamicPalm_LowerThreshold,%REG_DWORD%,0	; 0: inital value
+HKR,"OtherSetting",DynamicPalm_BaseHValue,%REG_DWORD%,0	; 0: inital value
+HKR,"OtherSetting",bLenovoYogaMode,%REG_DWORD%,0
+HKR,"OtherSetting",DontSendF5F4WhenS3,%REG_DWORD%,0
+HKR,"OtherSetting",DontSwtichToStandardWhenShutdown,%REG_DWORD%,1
+HKR,"OtherSetting",SupportExitCtrlSwitchToStandard,%REG_DWORD%,0
+HKR,"OtherSetting",SmartPalm_Enable,%REG_DWORD%,0		; 0: Disable Function , 1: Enable Function
+HKR,"OtherSetting",SmartUX_AllZoneResting_Enable,%REG_DWORD%,0
+HKR,"OtherSetting",SmartUX_AllZoneResting_Mode,%REG_DWORD%,0	; 1: AZR 1.0 , 2: AZR 2.0
+HKR,"OtherSetting",SmartUX_HoverPalm_Enable,%REG_DWORD%,0
+HKR,"OtherSetting",SmartUX_HoverPalm_Mode,%REG_DWORD%,0		; 0: 3D Cell , 1: SRD1 New Hover
+HKR,"OtherSetting",SmartUX_AllowEdgeTapping_Enable,%REG_DWORD%,1
+HKR,"OtherSetting",SwitchFunction_Enable,%REG_DWORD%,0				; Switch Function Key Enable
+HKR,"OtherSetting",Switch_On_Key,%REG_DWORD%,0xE057				; Switch On Key
+HKR,"OtherSetting",Switch_Off_Key,%REG_DWORD%,0xE058				; Switch Off Key
+HKR,"OtherSetting",BiosNotifyLidCloseByScanCode_Enable,%REG_DWORD%,0	; 0: Disable , 1: Enable
+HKR,"OtherSetting",BiosLidOpenScanCode,%REG_DWORD%,0xE063
+HKR,"OtherSetting",BiosLidCloseScanCode,%REG_DWORD%,0xE005
+HKR,"OtherSetting",LidStatusControlFunction_Enable,%REG_DWORD%,0	; 0: Close Function , 1: Open Function
+HKR,"OtherSetting",LidStatusNotifyFW_Enable,%REG_DWORD%,0	; 0: Disable Function , 1: Enable Function
+HKR,"OtherSetting",EC_Notify_Enable,%REG_DWORD%,0
+HKR,"OtherSetting",EC_Notify_Inhibit_WhenForceEnable,%REG_DWORD%,0	; Send cmd after force enable
+HKR,"OtherSetting",EC_Notify_On_Port,%REG_DWORD%,0x97				; To 64h
+HKR,"OtherSetting",EC_Notify_On_Data,%REG_DWORD%,0x02				; To 60h
+HKR,"OtherSetting",EC_Notify_Off_Port,%REG_DWORD%,0x97				; To 64h
+HKR,"OtherSetting",EC_Notify_Off_Data,%REG_DWORD%,0x01				; To 60h
+HKR,"OtherSetting",DyRRGainCursorMove_Enable,%REG_DWORD%,0
+HKR,"OtherSetting",DyRRCloseAcceleration,%REG_DWORD%,0
+HKR,"OtherSetting",SwitchKeyboardBacklight_Enable,%REG_DWORD%,0
+HKR,"OtherSetting",UpdatePTPonoffStateWhenResume_Enable,%REG_DWORD%,0
+HKR,"OtherSetting",SupportETDHSA,%REG_DWORD%,1
+
+;----------------------------------------------------------------------------
+; SmartPad UI Display Section - Win10 RS3
+;----------------------------------------------------------------------------
+
+[ETD_SmartPadDisplay_Clickpad.AddReg]
+HKR,"SmartPadDisplay",Button_Display,%REG_DWORD%,0
+HKR,"SmartPadDisplay",Click_Display,%REG_DWORD%,1
+HKR,"SmartPadDisplay",Click2F_Display,%REG_DWORD%,1
+HKR,"SmartPadDisplay",Tap_Display,%REG_DWORD%,1
+HKR,"SmartPadDisplay",TwoFingerScroll_Display,%REG_DWORD%,1
+HKR,"SmartPadDisplay",Zoom_Display,%REG_DWORD%,1
+HKR,"SmartPadDisplay",Rotate_Display,%REG_DWORD%,1
+HKR,"SmartPadDisplay",Drag_Display,%REG_DWORD%,1
+HKR,"SmartPadDisplay",MAG_Display,%REG_DWORD%,0
+HKR,"SmartPadDisplay",Swipe_Display,%REG_DWORD%,0
+HKR,"SmartPadDisplay",FastKey_Display,%REG_DWORD%,0
+HKR,"SmartPadDisplay",ThreeFinger_Display,%REG_DWORD%,0
+HKR,"SmartPadDisplay",Palm_Display,%REG_DWORD%,1
+HKR,"SmartPadDisplay",STV_Display,%REG_DWORD%,1
+HKR,"SmartPadDisplay",SmartMotion_Display,%REG_DWORD%,1
+HKR,"SmartPadDisplay",SlowMotion_Display,%REG_DWORD%,1
+HKR,"SmartPadDisplay",EdgeScroll_Display,%REG_DWORD%,1
+HKR,"SmartPadDisplay",DeviceControl_Display,%REG_DWORD%,0
+HKR,"SmartPadDisplay",Momentum_Display,%REG_DWORD%,0
+HKR,"SmartPadDisplay",SmartArea_Display,%REG_DWORD%,1
+HKR,"SmartPadDisplay",FourFinger_Display,%REG_DWORD%,0
+HKR,"SmartPadDisplay",EdgeZoom_Display,%REG_DWORD%,0
+HKR,"SmartPadDisplay",Cover_Display,%REG_DWORD%,0
+HKR,"SmartPadDisplay",EdgeSwipe_Display,%REG_DWORD%,0
+HKR,"SmartPadDisplay",CornerTap_Display,%REG_DWORD%,0
+HKR,"SmartPadDisplay",ThreeFingerPress_Display,%REG_DWORD%,0
+HKR,"SmartPadDisplay",TouchPadRejection_Display,%REG_DWORD%,1
+HKR,"SmartPadDisplay",Grab_Display,%REG_DWORD%,0
+HKR,"SmartPadDisplay",TabUI_1F_Display,%REG_DWORD%,1
+HKR,"SmartPadDisplay",TabUI_MultiFinger_Display,%REG_DWORD%,1
+HKR,"SmartPadDisplay",TabUI_Additional_Display,%REG_DWORD%,1
+HKR,"SmartPadDisplay",EdgeSwipeWin8_Display,%REG_DWORD%,0
+HKR,"SmartPadDisplay",SmartDetect_Display,%REG_DWORD%,0
+HKR,"SmartPadDisplay",GestureEffect_Display,%REG_DWORD%,0
+HKR,"SmartPadDisplay",FreeTyping_Display,%REG_DWORD%,0
+HKR,"SmartPadDisplay",MultiFingerGesture_Display,%REG_DWORD%,0
+HKR,"SmartPadDisplay",Win10_3F_Tap_Display,%REG_DWORD%,1
+HKR,"SmartPadDisplay",Win10_4F_Tap_Display,%REG_DWORD%,1
+HKR,"SmartPadDisplay",Win10_3F_Swipe_Display,%REG_DWORD%,1
+
+
+;----------------------------------------------------------------------------
+; SmartPad UI Default Section - Win10 RS3
+;----------------------------------------------------------------------------
+
+[ETD_SmartPadUI_Clickpad.AddReg]
+; Button
+HKR,"SmartPad",Button_Enable,%REG_DWORD%,1
+HKR,"SmartPad",Button_Left,%REG_DWORD%,%CLICK_SELECT%
+HKR,"SmartPad",Button_Left_Ex,%REG_SZ%,
+HKR,"SmartPad",Button_Left_Path,%REG_SZ%,
+HKR,"SmartPad",Button_Middle,%REG_DWORD%,%MIDDLEBUTTON%
+HKR,"SmartPad",Button_Middle_Ex,%REG_SZ%,
+HKR,"SmartPad",Button_Middle_Path,%REG_SZ%,
+HKR,"SmartPad",Button_Right,%REG_DWORD%,%CONTEXT_MENU%
+HKR,"SmartPad",Button_Right_Ex,%REG_SZ%,
+HKR,"SmartPad",Button_Right_Path,%REG_SZ%,
+HKR,"SmartPad",ButtonLeftFunStaticText,%REG_DWORD%,1
+HKR,"SmartPad",ButtonRightFunStaticText,%REG_DWORD%,1
+HKR,"SmartPad",SwapButton_ShowItem,%REG_DWORD%,1
+; Click
+HKR,"SmartPad",ClickPad_LeftCorner_Range_Adjust_Enable,%REG_DWORD%,1
+HKR,"SmartPad",ClickPad_LeftCorner_Click_ShowItem,%REG_DWORD%,1
+HKR,"SmartPad",ClickPad_LeftCorner_Click_Enable,%REG_DWORD%,1
+HKR,"SmartPad",ClickPad_LeftCorner_Click_Func,%REG_DWORD%,%CLICK_SELECT%
+HKR,"SmartPad",ClickPad_LeftCorner_Click_Path,%REG_SZ%,
+HKR,"SmartPad",ClickPad_LeftCorner_Range,%REG_DWORD%,5000			; 2000 means 20.00%
+HKR,"SmartPad",ClickPad_RightCorner_Click_ShowItem,%REG_DWORD%,1
+HKR,"SmartPad",ClickPad_RightCorner_Click_Enable,%REG_DWORD%,1
+HKR,"SmartPad",ClickPad_RightCorner_Click_Func,%REG_DWORD%,%CONTEXT_MENU%
+HKR,"SmartPad",ClickPad_RightCorner_Click_Path,%REG_SZ%,
+HKR,"SmartPad",ClickPad_Two_Finger_Click_ShowItem,%REG_DWORD%,1
+HKR,"SmartPad",ClickPad_Two_Finger_Click_Enable,%REG_DWORD%,1
+HKR,"SmartPad",ClickPad_Two_Finger_Click_Func,%REG_DWORD%,%CONTEXT_MENU%
+HKR,"SmartPad",ClickPad_Two_Finger_Click_Path,%REG_SZ%,
+HKR,"SmartPad",ClickPad_Three_Finger_Click_ShowItem,%REG_DWORD%,1
+HKR,"SmartPad",ClickPad_Three_Finger_Click_Enable,%REG_DWORD%,0
+HKR,"SmartPad",ClickPad_Three_Finger_Click_Func,%REG_DWORD%,%NONE%
+HKR,"SmartPad",ClickPad_Three_Finger_Click_Path,%REG_SZ%,
+HKR,"SmartPad",ClickPad_Four_Finger_Click_ShowItem,%REG_DWORD%,0
+HKR,"SmartPad",ClickPad_Four_Finger_Click_Enable,%REG_DWORD%,0
+HKR,"SmartPad",ClickPad_Four_Finger_Click_Func,%REG_DWORD%,%NONE%
+HKR,"SmartPad",ClickPad_Four_Finger_Click_Path,%REG_SZ%,
+; Rotate
+HKR,"SmartPad",Rotation_Enable,%REG_DWORD%,1
+HKR,"SmartPad",Rotation_Circular_ShowItem,%REG_DWORD%,0
+HKR,"SmartPad",Rotation_Circular_Enable,%REG_DWORD%,0
+; SmartArea
+HKR,"SmartPad",SmartArea_Enable,%REG_DWORD%,1
+HKR,"SmartPad",SmartArea_Up_Range,%REG_DWORD%,1500
+HKR,"SmartPad",SmartArea_Down_Range,%REG_DWORD%,1500
+HKR,"SmartPad",SmartArea_Left_Range,%REG_DWORD%,1000
+HKR,"SmartPad",SmartArea_Right_Range,%REG_DWORD%,1500
+HKR,"SmartPad",SmartArea_Radio_Button_ShowItem,%REG_DWORD%,0
+HKR,"SmartPad",SmartArea_Radio_Button,%REG_DWORD%,4
+HKR,"SmartPad",SmartArea_Restrict_ShowItem,%REG_DWORD%,1
+HKR,"SmartPad",SmartArea_Restrict_Move,%REG_DWORD%,1
+HKR,"SmartPad",SmartArea_Restrict_Tap,%REG_DWORD%,1
+HKR,"SmartPad",SmartArea_IdleTime_ShowItem,%REG_DWORD%,1
+HKR,"SmartPad",SmartArea_IdleTime_Enable,%REG_DWORD%,1
+HKR,"SmartPad",SmartArea_IdleTime,%REG_DWORD%,1
+HKR,"SmartPad",SmartArea_IdleTime_Unit,%REG_DWORD%,1000
+HKR,"SmartPad",SmartArea_Unit,%REG_DWORD%,1               ; 0 = dot, 1 = percent
+HKR,"SmartPad",SmartArea_BreakTime,%REG_DWORD%,0
+
+; HP Double Tap to On/Off TP
+HKR,"SmartPad",DoubleTapToOnOffDevice_HP_ShowItem,%REG_DWORD%,0
+HKR,"SmartPad",DoubleTapToOnOffDevice_Mode,%REG_DWORD%,1
+
+
+;--------------------------------------------------------
+; The following settings are NOT in Default: Button, Click, SmartArea, HP DoubleTapToOnOff, Rotate
+;--------------------------------------------------------
+[ETD_SmartPadUI_Default.AddReg]
+; Zoom
+HKR,"SmartPad",Zoom_Enable,%REG_DWORD%,1
+HKR,"SmartPad",Zoom_STV_ShowItem,%REG_DWORD%,1
+HKR,"SmartPad",Zoom_STV,%REG_DWORD%,4
+; Drag
+HKR,"SmartPad",Drag_Enable,%REG_DWORD%,1
+HKR,"SmartPad",Drag_Radio,%REG_DWORD%,%RELEASE_AFTER_FINGER_LIFT%
+HKR,"SmartPad",Drag_Radio2_Slider,%REG_DWORD%,4
+HKR,"SmartPad",Drag_Delay_Time_Adjust_Enable,%REG_DWORD%,0
+HKR,"SmartPad",Drag_Delay_Time_Adjust_Value,%REG_DWORD%,500
+; Scroll
+HKR,"SmartPad",SC_Enable_ShowItem,%REG_DWORD%,0
+HKR,"SmartPad",SC_Enable,%REG_DWORD%,1
+HKR,"SmartPad",SC_V_ShowItem,%REG_DWORD%,1
+HKR,"SmartPad",SC_V_Enable,%REG_DWORD%,1
+HKR,"SmartPad",SC_H_ShowItem,%REG_DWORD%,1
+HKR,"SmartPad",SC_H_Enable,%REG_DWORD%,1
+HKR,"SmartPad",SC_AutoScroll_ShowItem,%REG_DWORD%,1
+HKR,"SmartPad",SC_AutoScroll_Enable,%REG_DWORD%,0
+HKR,"SmartPad",SC_InertialScroll_ShowItem,%REG_DWORD%,1
+HKR,"SmartPad",SC_InertialScroll_Enable,%REG_DWORD%,1
+HKR,"SmartPad",SC_ContinueScroll_ShowItem,%REG_DWORD%,1
+HKR,"SmartPad",SC_ContinueScroll_Enable,%REG_DWORD%,0
+HKR,"SmartPad",SC_Reverse_ShowItem,%REG_DWORD%,1
+HKR,"SmartPad",SC_Reverse_Enable,%REG_DWORD%,1
+HKR,"SmartPad",SC_Speed,%REG_DWORD%,2
+HKR,"SmartPad",SC_Free_Enable,%REG_DWORD%,0
+HKR,"SmartPad",SC_Speed_Has_8_Level,%REG_DWORD%,0
+; Tap
+HKR,"SmartPad",Tap_Enable,%REG_DWORD%,1
+HKR,"SmartPad",Tap_T1_Time,%REG_DWORD%,200
+HKR,"SmartPad",Tap_Activate_Enable,%REG_DWORD%,1
+HKR,"SmartPad",Tap_One_Finger_Enable,%REG_DWORD%,1
+HKR,"SmartPad",Tap_Two_Finger_ShowItem,%REG_DWORD%,1
+HKR,"SmartPad",Tap_Two_Finger_Enable,%REG_DWORD%,1
+HKR,"SmartPad",Tap_Two_Finger,%REG_DWORD%,%CONTEXT_MENU%
+HKR,"SmartPad",Tap_Two_Finger_Ex,%REG_SZ%,
+HKR,"SmartPad",Tap_Two_Finger_Path,%REG_SZ%,
+HKR,"SmartPad",Tap2FunStaticText,%REG_DWORD%,1
+HKR,"SmartPad",Tap_Up_Time,%REG_DWORD%,200
+HKR,"SmartPad",Tap_Three_Finger_ShowItem,%REG_DWORD%,0
+HKR,"SmartPad",Tap_Three_Finger_Enable,%REG_DWORD%,1
+HKR,"SmartPad",Tap_Three_Finger,%REG_DWORD%,%WIN10_CORTANA%
+HKR,"SmartPad",Tap_Three_Finger_Ex,%REG_SZ%,
+HKR,"SmartPad",Tap_Three_Finger_Path,%REG_SZ%,
+HKR,"SmartPad",Tap_Four_Finger_ShowItem,%REG_DWORD%,0
+HKR,"SmartPad",Tap_Four_Finger_Enable,%REG_DWORD%,1
+HKR,"SmartPad",Tap_Four_Finger,%REG_DWORD%,%WIN10_NOTIFICATION_CENTER%
+HKR,"SmartPad",Tap_Four_Finger_Ex,%REG_SZ%,
+HKR,"SmartPad",Tap_Four_Finger_Path,%REG_SZ%,
+; STV
+HKR,"SmartPad",STV_Enable,%REG_DWORD%,1
+HKR,"SmartPad",STV_Slider,%REG_DWORD%,5
+; Palm
+HKR,"SmartPad",Palm_Enable,%REG_DWORD%,1
+HKR,"SmartPad",Palm_Slider,%REG_DWORD%,3
+HKR,"SmartPad",Palm_Always_Enable,%REG_DWORD%,1
+; PageUpDown
+HKR,"SmartPad",PageUpDown_Enable,%REG_DWORD%,0
+HKR,"SmartPad",PageUpDown_Kind,%REG_DWORD%,0	;This is important for Win10 style 3F swipe 
+; Three Finger Move Function
+HKR,"SmartPad",ThreeFingerMove_Enable,%REG_DWORD%,1
+HKR,"SmartPad",ThreeFingerMove_Win10style_Enable,%REG_DWORD%,1
+HKR,"SmartPad",ThreeFingerMove_LR_ShowItem,%REG_DWORD%,1
+HKR,"SmartPad",ThreeFingerMove_UD_ShowItem,%REG_DWORD%,1
+HKR,"SmartPad",ThreeFingerMoveUp_Enable,%REG_DWORD%,1
+HKR,"SmartPad",ThreeFingerMoveUp_Func,%REG_DWORD%,%WIN10_TASK_WINDOW%
+HKR,"SmartPad",ThreeFingerMoveUp_Mode,%REG_DWORD%,0
+HKR,"SmartPad",ThreeFingerMoveDown_Enable,%REG_DWORD%,1
+HKR,"SmartPad",ThreeFingerMoveDown_Func,%REG_DWORD%,%WIN10_TASK_WINDOW_RELEASE%
+HKR,"SmartPad",ThreeFingerMoveDown_Mode,%REG_DWORD%,0
+HKR,"SmartPad",ThreeFingerMoveLeft_Enable,%REG_DWORD%,1
+HKR,"SmartPad",ThreeFingerMoveLeft_Mode,%REG_DWORD%,0
+HKR,"SmartPad",ThreeFingerMoveLeft_Func,%REG_DWORD%,%WIN10_NORMAL_SWITCH_WINDOW_LEFT%
+HKR,"SmartPad",ThreeFingerMoveRight_Enable,%REG_DWORD%,1
+HKR,"SmartPad",ThreeFingerMoveRight_Mode,%REG_DWORD%,0
+HKR,"SmartPad",ThreeFingerMoveRight_Func,%REG_DWORD%,%WIN10_NORMAL_SWITCH_WINDOW_RIGHT%
+; EdgeMotion
+HKR,"SmartPad",SM_Enable,%REG_DWORD%,0
+HKR,"SmartPad",SM_Radio,%REG_DWORD%,1
+HKR,"SmartPad",SM_Radio2_Slider,%REG_DWORD%,4
+HKR,"SmartPad",SM_Up_Range,%REG_DWORD%,224
+HKR,"SmartPad",SM_Down_Range,%REG_DWORD%,176
+HKR,"SmartPad",SM_Left_Range,%REG_DWORD%,160
+HKR,"SmartPad",SM_Right_Range,%REG_DWORD%,160
+HKR,"SmartPad",SM_Triger_Counter,%REG_DWORD%,100
+HKR,"SmartPad",SL_Enable,%REG_DWORD%,0
+HKR,"SmartPad",SL_Key,%REG_DWORD%,0
+; EdgeScroll
+HKR,"SmartPad",EGS_Enable,%REG_DWORD%,1
+HKR,"SmartPad",EGS_V_ShowItem,%REG_DWORD%,1
+HKR,"SmartPad",EGS_V_Enable,%REG_DWORD%,0
+HKR,"SmartPad",EGS_H_ShowItem,%REG_DWORD%,1
+HKR,"SmartPad",EGS_H_Enable,%REG_DWORD%,0
+HKR,"SmartPad",EGS_AutoScroll_ShowItem,%REG_DWORD%,1
+HKR,"SmartPad",EGS_AutoScroll_Enable,%REG_DWORD%,0
+HKR,"SmartPad",EGS_InertialScroll_ShowItem,%REG_DWORD%,0
+HKR,"SmartPad",EGS_InertialScroll_Enable,%REG_DWORD%,0
+HKR,"SmartPad",EGS_ContinueScroll_ShowItem,%REG_DWORD%,1
+HKR,"SmartPad",EGS_ContinueScroll_Enable,%REG_DWORD%,0
+HKR,"SmartPad",EGS_Reverse_ShowItem,%REG_DWORD%,1
+HKR,"SmartPad",EGS_Reverse_Enable,%REG_DWORD%,0
+HKR,"SmartPad",EGS_V_Area,%REG_DWORD%,2
+HKR,"SmartPad",EGS_H_Area,%REG_DWORD%,2
+HKR,"SmartPad",EGS_Speed,%REG_DWORD%,2
+HKR,"SmartPad",EGS_CornerArea_Reject_ShowItem,%REG_DWORD%,0
+HKR,"SmartPad",EGS_CornerArea_Reject_Enable,%REG_DWORD%,0
+HKR,"SmartPad",EGS_Speed_Has_8_Level,%REG_DWORD%,0
+; Circular Scroll
+HKR,"SmartPad",CircularScroll_ShowItem,%REG_DWORD%,0
+HKR,"SmartPad",CircularScroll_Enable,%REG_DWORD%,0
+; Device Control
+HKR,"SmartPad",DoubleTapToOnOffDevice_ShowItem,%REG_DWORD%,0
+HKR,"SmartPad",DoubleTapToOnOffDevice_Enable,%REG_DWORD%,0
+; Mag
+HKR,"SmartPad",Mag_Enable,%REG_DWORD%,0
+HKR,"SmartPad",Mag_Kind,%REG_DWORD%,%MAG_THREE_FINGER%
+HKR,"SmartPad",Mag_P,%REG_DWORD%,0
+HKR,"SmartPad",Mag_X,%REG_DWORD%,0
+HKR,"SmartPad",Mag_Y,%REG_DWORD%,0
+; Momentum
+HKR,"SmartPad",Momentum_Enable,%REG_DWORD%,0
+HKR,"SmartPad",Momentum_Slider,%REG_DWORD%,5
+HKR,"SmartPad",Momentum_Bounce_Enable,%REG_DWORD%,0
+; SmartDetect
+HKR,"SmartPad",SmartDetect_Enable,%REG_DWORD%,0
+HKR,"SmartPad",SmartDetect_Up_Range,%REG_DWORD%,67
+HKR,"SmartPad",SmartDetect_Down_Range,%REG_DWORD%,67
+HKR,"SmartPad",SmartDetect_Left_Range,%REG_DWORD%,128
+HKR,"SmartPad",SmartDetect_Right_Range,%REG_DWORD%,128
+HKR,"SmartPad",SmartDetect_Radio_Button_ShowItem,%REG_DWORD%,0
+HKR,"SmartPad",SmartDetect_Radio_Button,%REG_DWORD%,0
+HKR,"SmartPad",SmartDetect_DpiX,%REG_DWORD%,840
+HKR,"SmartPad",SmartDetect_DpiY,%REG_DWORD%,820
+; Four Finger Move Function
+HKR,"SmartPad",FourFingerMove_Enable_Mode,%REG_DWORD%,0 	;0: 4 checkbox(normal), 1: 2checkbox(UpDown, LeftRight)
+HKR,"SmartPad",FourFingerMove_Enable,%REG_DWORD%,0
+HKR,"SmartPad",FourFingerMove_UD_ShowItem,%REG_DWORD%,0
+HKR,"SmartPad",FourFingerMove_LR_ShowItem,%REG_DWORD%,0
+HKR,"SmartPad",FourFingerMoveUp_Enable,%REG_DWORD%,0
+HKR,"SmartPad",FourFingerMoveUp_Func,%REG_DWORD%,%RETURN_TO_DESKTOP%
+HKR,"SmartPad",FourFingerMoveDown_Enable,%REG_DWORD%,0
+HKR,"SmartPad",FourFingerMoveDown_Func,%REG_DWORD%,%RETURN_TO_DESKTOP%
+HKR,"SmartPad",FourFingerMoveLeft_Enable,%REG_DWORD%,0
+HKR,"SmartPad",FourFingerMoveLeft_Func,%REG_DWORD%,%NONE%
+HKR,"SmartPad",FourFingerMoveRight_Enable,%REG_DWORD%,0
+HKR,"SmartPad",FourFingerMoveRight_Func,%REG_DWORD%,%NONE%
+; Edge Zoom
+HKR,"SmartPad",EdgeZoom_Enable,%REG_DWORD%,0
+; Edge Swipe
+HKR,"SmartPad",Edge_1F_SwipePage_Enable,%REG_DWORD%,0
+HKR,"SmartPad",Edge_2F_SwipePage_Enable,%REG_DWORD%,0
+; Three Finger Press
+HKR,"SmartPad",Tap3_Press_Enable,%REG_DWORD%,0
+HKR,"SmartPad",Tap3_Press_Path,%REG_SZ%,"%%ProgramFiles%%\Internet Explorer\iexplore.exe"
+; Cover
+HKR,"SmartPad",Cover_Enable,%REG_DWORD%,0
+HKR,"SmartPad",Cover_Func,%REG_DWORD%,%RETURN_TO_DESKTOP%
+; Dell System UI 
+HKR,"SmartPad",DoubleTapSpeed_Slider,%REG_DWORD%,550
+HKR,"SmartPad",SwapButton_Enable,%REG_DWORD%,0
+HKR,"SmartPad",CursorSpeed_Slider,%REG_DWORD%,10
+; Corner Tap
+HKR,"SmartPad",Corner_Tap_Enable,%REG_DWORD%,0
+HKR,"SmartPad",Corner_Tap_BL_Func,%REG_DWORD%,%START_MENU%
+HKR,"SmartPad",Corner_Tap_BL_Path,%REG_SZ%,
+HKR,"SmartPad",Corner_Tap_BL_Width,%REG_DWORD%,350
+HKR,"SmartPad",Corner_Tap_BL_Height,%REG_DWORD%,350
+HKR,"SmartPad",Corner_Tap_BR_Func,%REG_DWORD%,%MINIMIZE%
+HKR,"SmartPad",Corner_Tap_BR_Path,%REG_SZ%,
+HKR,"SmartPad",Corner_Tap_BR_Width,%REG_DWORD%,350
+HKR,"SmartPad",Corner_Tap_BR_Height,%REG_DWORD%,350
+HKR,"SmartPad",Corner_Tap_TL_Func,%REG_DWORD%,%RETURN_TO_DESKTOP%
+HKR,"SmartPad",Corner_Tap_TL_Path,%REG_SZ%,
+HKR,"SmartPad",Corner_Tap_TL_Width,%REG_DWORD%,350
+HKR,"SmartPad",Corner_Tap_TL_Height,%REG_DWORD%,350
+HKR,"SmartPad",Corner_Tap_TR_Func,%REG_DWORD%,%MAXIMIZE%
+HKR,"SmartPad",Corner_Tap_TR_Path,%REG_SZ%,
+HKR,"SmartPad",Corner_Tap_TR_Width,%REG_DWORD%,350
+HKR,"SmartPad",Corner_Tap_TR_Height,%REG_DWORD%,350
+; Two Finger Double Tap
+HKR,"SmartPad",TwoFinger_Double_Tap_ShowItem,%REG_DWORD%,0
+HKR,"SmartPad",TwoFinger_Double_Tap_Enable,%REG_DWORD%,0
+HKR,"SmartPad",TwoFinger_Double_Tap_Path,%REG_SZ%,
+; Dual Mode
+HKR,"SmartPad",DualMode_TP_Mode,%REG_DWORD%,1						; 1 = Pointing + Advanced 2 = Slow Pointing 3 = Scrolling + Tap
+; TouchPad Rejection
+HKR,"SmartPad",DisableWhenType_Enable,%REG_DWORD%,1				; 0 = Disable Function, 1 = Enable Function
+HKR,"SmartPad",DisableWhenType_AllArea,%REG_DWORD%,1				; 0 = Edge Area, 1 = All Area
+HKR,"SmartPad",DisableWhenType_DelayTime_Tap,%REG_DWORD%,750		; Unit (ms)
+HKR,"SmartPad",DisableWhenType_DelayTime_Move,%REG_DWORD%,600		; Unit (ms)
+HKR,"SmartPad",DisableWhenType_DelayTime_Gesture,%REG_DWORD%,600	; Unit (ms)
+HKR,"SmartPad",DisableWhenType_Unit,%REG_DWORD%,1					; 0 = dot, 1 = percent 
+HKR,"SmartPad",DisableWhenType_Left_Range,%REG_DWORD%,1000			; 2000 means 20.00%
+HKR,"SmartPad",DisableWhenType_Right_Range,%REG_DWORD%,1500			 
+HKR,"SmartPad",DisableWhenType_Top_Range,%REG_DWORD%,1500			; 1250 means 12.50%
+HKR,"SmartPad",DisableWhenType_Bottom_Range,%REG_DWORD%,0		 
+HKR,"SmartPad",DisableWhenType_AZone_TouchThenFree,%REG_DWORD%,1
+HKR,"SmartPad",DisableWhenTypeByApTime_Enable,%REG_DWORD%,0		; 0 = Disable Function, 1 = Enable Function
+; Dynamic Palm Tap
+HKR,"SmartPad",DynamicPalmTap_Enable,%REG_DWORD%,0
+HKR,"SmartPad",DynamicPalmTap_RatioX,%REG_DWORD%,8 					; Work on Palm  Tap Left and Right
+HKR,"SmartPad",DynamicPalmTap_RatioY,%REG_DWORD%,8 					; Only work on Palm Tap Up
+; Win8 Edge Swipe
+HKR,"SmartPad",Win8EdgeSwipeLeft_Enable,%REG_DWORD%,0
+HKR,"SmartPad",Win8EdgeSwipeRight_Enable,%REG_DWORD%,0
+HKR,"SmartPad",Win8EdgeSwipeTop_Enable,%REG_DWORD%,0
+HKR,"SmartPad",Win8EdgeSwipeBottom_Enable,%REG_DWORD%,0
+HKR,"SmartPad",Win8EdgeSwipe_Edge_Range,%REG_DWORD%,100
+HKR,"SmartPad",Win8EdgeSwipe_Triger_Radius,%REG_DWORD%,250
+HKR,"SmartPad",Win8EdgeSwipe_Triger_Angle,%REG_DWORD%,25
+HKR,"SmartPad",Win8EdgeSwipe_Mode,%REG_DWORD%,0
+HKR,"SmartPad",Win8EdgeSwipe_CharmBar_CursorJump_Enable,%REG_DWORD%,0
+HKR,"SmartPad",Win8EdgeSwipe_CharmSelect_Enable,%REG_DWORD%,0
+HKR,"SmartPad",Win8EdgeSwipe_AppList_CursorJump_Enable,%REG_DWORD%,0
+HKR,"SmartPad",Win8EdgeSwipe_RevertCollapse_Enable,%REG_DWORD%,0
+HKR,"SmartPad",Win8EdgeAdvance_Enable,%REG_DWORD%,0
+HKR,"SmartPad",Win8EdgeAdvance_Left_Return_Middle_Enable,%REG_DWORD%,0
+HKR,"SmartPad",Win8EdgeAdvance_Left_Return_End_Enable,%REG_DWORD%,0
+HKR,"SmartPad",Win8EdgeAdvance_Left_To_Down_Enable,%REG_DWORD%,0
+HKR,"SmartPad",Win8EdgeAdvance_Up_To_Down_Enable,%REG_DWORD%,0
+HKR,"SmartPad",Win8EdgeAdvance_Left_Enable,%REG_DWORD%,0
+HKR,"SmartPad",Win8EdgeAdvance_Right_Enable,%REG_DWORD%,0
+HKR,"SmartPad",Win8EdgeAdvance_Top_Enable,%REG_DWORD%,0
+HKR,"SmartPad",Win8EdgeAdvance_Bottom_Enable,%REG_DWORD%,0
+; Pen
+HKR,"SmartPad",Pen_Function_Enable,%REG_DWORD%,0
+; Grab
+HKR,"SmartPad",Grab_Enable,%REG_DWORD%,0
+; TP Enable/Disable Status
+HKR,"SmartPad",TPStatus_Mode,%REG_DWORD%,0
+; System DoubleClickTime
+HKR,"SmartPad",SystemDoubleClickTime,%REG_DWORD%,550
+; System Pointer Speed
+HKR,"SmartPad",SystemPointerSpeed,%REG_DWORD%,10
+; HID/Mouse switch
+HKR,"SmartPad",GestureEffect_Mode,%REG_DWORD%,0						; 0 = Mouse, 1 = HID
+; Free Typing
+HKR,"SmartPad",FreeTyping_Enable,%REG_DWORD%,0
+HKR,"SmartPad",FreeTyping_Mode,%REG_DWORD%,600
+; Five Bbutton Dual Mode
+HKR,"SmartPad",PST_StartZone_Left,%REG_DWORD%,15
+HKR,"SmartPad",PST_StartZone_Right,%REG_DWORD%,15
+HKR,"SmartPad",PST_StartZone_Top,%REG_DWORD%,25
+HKR,"SmartPad",PST_StartZone_Bottom,%REG_DWORD%,5
+
+HKR,"SmartPad",PST_LeftButton_Width,%REG_DWORD%,0
+HKR,"SmartPad",PST_LeftButton_Height,%REG_DWORD%,0
+HKR,"SmartPad",PST_RightButton_Width,%REG_DWORD%,0
+HKR,"SmartPad",PST_RightButton_Height,%REG_DWORD%,0
+HKR,"SmartPad",PST_MiddleButton_Width,%REG_DWORD%,0
+HKR,"SmartPad",PST_MiddleButton_Height,%REG_DWORD%,0
+
+HKR,"SmartPad",PST_T_Use,%REG_DWORD%,25
+HKR,"SmartPad",PST_T_Idle,%REG_DWORD%,25
+HKR,"SmartPad",KBC_T_Idle,%REG_DWORD%,25
+
+HKR,"SmartPad",TP_LeftButton_Width,%REG_DWORD%,0
+HKR,"SmartPad",TP_LeftButton_Height,%REG_DWORD%,0
+HKR,"SmartPad",TP_RightButton_Width,%REG_DWORD%,0
+HKR,"SmartPad",TP_RightButton_Height,%REG_DWORD%,0
+; Mouse Property Change
+HKR,"SmartPad",ForceAdjustMouseSpeedEnableAtOnce,%REG_DWORD%,0			; 0: Disable , 1: Enable
+HKR,"SmartPad",MouseSpeedLevel,%REG_DWORD%,5							; level 0 ~ level 10
+HKR,"SmartPad",ForceAdjustDoubleClickTimeEnableAtOnce,%REG_DWORD%,0 	; 0: Disable , 1: Enable
+HKR,"SmartPad",DoubleClickTimeLevel,%REG_DWORD%,5						; level 0 ~ level 10
+; Multi-Finger Gesture
+HKR,"SmartPad",MultiFingerGesture_Enable,%REG_DWORD%,1
+
+;3Add2
+HKR,"SmartPad",b3A2Project_Enable,%REG_DWORD%,1
+HKR,"SmartPad",b3A2TP_Enable,%REG_DWORD%,1
+HKR,"SmartPad",b3A2PST_Enable,%REG_DWORD%,1
+HKR,"SmartPad",b3A2PST_Middle_Enable,%REG_DWORD%,1
+HKR,"SmartPad",n3A2PST_Middle_Mode,%REG_DWORD%,0
+
+[ETD_PSTUI.AddReg]
+; Button
+HKR,"PointStick",Button_Left,%REG_DWORD%,%CLICK_SELECT%
+HKR,"PointStick",Button_Left_Ex,%REG_SZ%,
+HKR,"PointStick",Button_Left_Path,%REG_SZ%,
+HKR,"PointStick",Button_Middle,%REG_DWORD%,%PST_MB_SCROLL%
+HKR,"PointStick",Button_Middle_Ex,%REG_SZ%,
+HKR,"PointStick",Button_Middle_Path,%REG_SZ%,
+HKR,"PointStick",Button_Right,%REG_DWORD%,%CONTEXT_MENU%
+HKR,"PointStick",Button_Right_Ex,%REG_SZ%,
+HKR,"PointStick",Button_Right_Path,%REG_SZ%,
+; Z
+HKR,"PointStick",Z_Enable,%REG_DWORD%,0
+HKR,"PointStick",Z_Drag_Enable,%REG_DWORD%,0
+HKR,"PointStick",Z_ReleasetoSelect,%REG_DWORD%,0
+HKR,"PointStick",Z_Func,%REG_DWORD%,%CLICK_SELECT%
+HKR,"PointStick",Z_Select_Speed,%REG_DWORD%,4
+; Scroll
+HKR,"PointStick",SC_V_Enable,%REG_DWORD%,1
+HKR,"PointStick",SC_H_Enable,%REG_DWORD%,1
+HKR,"PointStick",SC_Speed,%REG_DWORD%,2
+HKR,"PointStick",SC_Free_Enable,%REG_DWORD%,1
+HKR,"PointStick",SC_Func,%REG_DWORD%,%PST_SCROLL_STANDARD%
+; STV
+HKR,"PointStick",STV_Slider,%REG_DWORD%,5
+;Dual Mode
+HKR,"PointStick",DualMode_PST_Mode,%REG_DWORD%,0		; 1 = Pointing + Advanced 2 = Advanced
+
+
+[ETD_PSTUI_DT.AddReg]
+; Button
+HKR,"PointStick",Button_Left,%REG_DWORD%,%CLICK_SELECT%
+HKR,"PointStick",Button_Left_Ex,%REG_SZ%,
+HKR,"PointStick",Button_Left_Path,%REG_SZ%,
+HKR,"PointStick",Button_Middle,%REG_DWORD%,%PST_MB_SCROLL%
+HKR,"PointStick",Button_Middle_Ex,%REG_SZ%,
+HKR,"PointStick",Button_Middle_Path,%REG_SZ%,
+HKR,"PointStick",Button_Right,%REG_DWORD%,%CONTEXT_MENU%
+HKR,"PointStick",Button_Right_Ex,%REG_SZ%,
+HKR,"PointStick",Button_Right_Path,%REG_SZ%,
+; Z
+HKR,"PointStick",Z_Enable,%REG_DWORD%,0
+HKR,"PointStick",Z_Drag_Enable,%REG_DWORD%,0
+HKR,"PointStick",Z_ReleasetoSelect,%REG_DWORD%,0
+HKR,"PointStick",Z_Func,%REG_DWORD%,%CLICK_SELECT%
+HKR,"PointStick",Z_Select_Speed,%REG_DWORD%,4
+; Scroll
+HKR,"PointStick",SC_V_Enable,%REG_DWORD%,1
+HKR,"PointStick",SC_H_Enable,%REG_DWORD%,1
+HKR,"PointStick",SC_Speed,%REG_DWORD%,2
+HKR,"PointStick",SC_Free_Enable,%REG_DWORD%,1
+HKR,"PointStick",SC_Func,%REG_DWORD%,%PST_SCROLL_STANDARD%
+; STV
+HKR,"PointStick",STV_Slider,%REG_DWORD%,5
+;Dual Mode
+HKR,"PointStick",DualMode_PST_Mode,%REG_DWORD%,0		; 1 = Pointing + Advanced 2 = Advanced
+
+;New PST report format
+; Copy from EPD_PSTUI_Win10_Storm.AddReg
+HKR,"PointStick",PST_5F_Format_Enable,%REG_DWORD%,1
+
+; Enable
+HKR,"PointStick",Enable,%REG_DWORD%,1
+; Double Tap/Force/Speed
+HKR,"PointStick",DoubleTap_Support,%REG_DWORD%,1
+HKR,"PointStick",DoubleTapEnable,%REG_DWORD%,1
+
+; 0x0A: 100ms, 0x32: 500ms, 0x64: 1000ms
+HKR,"PointStick",TapSpeed,%REG_DWORD%,2							; 2(500ms): Default
+HKR,"PointStick",DoubleTapSpeed,%REG_DWORD%,2 					; 2(500ms): Default
+
+; for merge
+; 0x09(20g), 0x0E(30g), 0x13(40g), 0x18(50g),0x1C(60g), 0x21(70g), 0x26(80g), 0x2B(90g), 0x30(100g), 0x34(110g), 0x39(120g), 0x3E(130g), 0x43(140g),0x48(150g)
+HKR,"PointStick",TapForce_Low,%REG_DWORD%,0x18 							; 50g: Default
+HKR,"PointStick",TapForceSecond_Low,%REG_DWORD%,0x18					; 50g: Default
+HKR,"PointStick",TapForce_Medium,%REG_DWORD%,0x1C 						; 60g: Default
+HKR,"PointStick",TapForceSecond_Medium,%REG_DWORD%,0x2B					; 90g: Default
+HKR,"PointStick",TapForce_High,%REG_DWORD%,0x3E 						; 130g: Default
+HKR,"PointStick",TapForceSecond_High,%REG_DWORD%,0x3E					; 130g: Default
+
+;for slide bar
+HKR,"PointStick",TapForce,%REG_DWORD%,6 						; 6: Default
+HKR,"PointStick",DoubleTapSpeed,%REG_DWORD%,2 					; 2: Default
+
+HKR,"PointStick",QuickMenuLaunch,%REG_DWORD%,1					; 0: SingleTap, 1:DoubleTap
+HKR,"PointStick",TapForceMode,%REG_DWORD%,1                     ; 0: Low force, 1: Medium force, 2: High force
+HKR,"PointStick",Tap_UI_Type,%REG_DWORD%,1                      ; 0: Separate UI (有slider bar那種), 1: 合併下拉式
+HKR,"PointStick",CS23Project,%REG_DWORD%,1; 0: False, 1:True
+
+[ETD_SYNA_PSTUI_DT.AddReg]
+; Button
+HKR,"PointStick",Button_Left,%REG_DWORD%,%CLICK_SELECT%
+HKR,"PointStick",Button_Left_Ex,%REG_SZ%,
+HKR,"PointStick",Button_Left_Path,%REG_SZ%,
+HKR,"PointStick",Button_Middle,%REG_DWORD%,%PST_MB_SCROLL%
+HKR,"PointStick",Button_Middle_Ex,%REG_SZ%,
+HKR,"PointStick",Button_Middle_Path,%REG_SZ%,
+HKR,"PointStick",Button_Right,%REG_DWORD%,%CONTEXT_MENU%
+HKR,"PointStick",Button_Right_Ex,%REG_SZ%,
+HKR,"PointStick",Button_Right_Path,%REG_SZ%,
+; Z
+HKR,"PointStick",Z_Enable,%REG_DWORD%,0
+HKR,"PointStick",Z_Drag_Enable,%REG_DWORD%,0
+HKR,"PointStick",Z_ReleasetoSelect,%REG_DWORD%,0
+HKR,"PointStick",Z_Func,%REG_DWORD%,%CLICK_SELECT%
+HKR,"PointStick",Z_Select_Speed,%REG_DWORD%,4
+; Scroll
+HKR,"PointStick",SC_V_Enable,%REG_DWORD%,1
+HKR,"PointStick",SC_H_Enable,%REG_DWORD%,1
+HKR,"PointStick",SC_Speed,%REG_DWORD%,2
+HKR,"PointStick",SC_Free_Enable,%REG_DWORD%,1
+HKR,"PointStick",SC_Func,%REG_DWORD%,%PST_SCROLL_STANDARD%
+; STV
+HKR,"PointStick",STV_Slider,%REG_DWORD%,5
+;Dual Mode
+HKR,"PointStick",DualMode_PST_Mode,%REG_DWORD%,0		; 1 = Pointing + Advanced 2 = Advanced
+
+;New PST report format
+; Copy from EPD_PSTUI_Win10_Storm.AddReg
+HKR,"PointStick",PST_5F_Format_Enable,%REG_DWORD%,1
+
+; Enable
+HKR,"PointStick",Enable,%REG_DWORD%,1
+; Double Tap/Force/Speed
+HKR,"PointStick",DoubleTap_Support,%REG_DWORD%,1
+HKR,"PointStick",DoubleTapEnable,%REG_DWORD%,1
+
+; 0x0A: 100ms, 0x32: 500ms, 0x64: 1000ms
+HKR,"PointStick",TapSpeed,%REG_DWORD%,2							; 2(500ms): Default
+HKR,"PointStick",DoubleTapSpeed,%REG_DWORD%,2 					; 2(500ms): Default
+
+; for merge [SYN commad]
+; 0x0E(30g), 0x13(40g), 0x18(50g), 0x1C(60g), 0x21(70g), 0x26(80g), 0x2B(90g), 0x30(100g), 0x34(110g), 0x39(120g), 0x3E(130g), 0x43(140g), 0x48(150g)
+HKR,"PointStick",TapForce_Low,%REG_DWORD%,0x18 							; 50g: Default
+HKR,"PointStick",TapForceSecond_Low,%REG_DWORD%,0x18					; 50g: Default
+HKR,"PointStick",TapForce_Medium,%REG_DWORD%,0x1C						; 60g: Default
+HKR,"PointStick",TapForceSecond_Medium,%REG_DWORD%,0x30					; 100g: Default
+HKR,"PointStick",TapForce_High,%REG_DWORD%,0x3E 						; 130g: Default
+HKR,"PointStick",TapForceSecond_High,%REG_DWORD%,0x3E					; 130g: Default
+
+;for slide bar
+HKR,"PointStick",TapForce,%REG_DWORD%,6 						; 6: Default
+HKR,"PointStick",DoubleTapSpeed,%REG_DWORD%,2 					; 2: Default
+
+HKR,"PointStick",QuickMenuLaunch,%REG_DWORD%,1					; 0: SingleTap, 1:DoubleTap
+HKR,"PointStick",TapForceMode,%REG_DWORD%,1                     ; 0: Low force, 1: Medium force, 2: High force
+HKR,"PointStick",Tap_UI_Type,%REG_DWORD%,1                      ; 0: Separate UI (有slider bar那種), 1: 合併下拉式
+HKR,"PointStick",CS23Project,%REG_DWORD%,1; 0: False, 1:True
+
+[ETD_JYTN_PSTUI_DT.AddReg]
+; Button
+HKR,"PointStick",Button_Left,%REG_DWORD%,%CLICK_SELECT%
+HKR,"PointStick",Button_Left_Ex,%REG_SZ%,
+HKR,"PointStick",Button_Left_Path,%REG_SZ%,
+HKR,"PointStick",Button_Middle,%REG_DWORD%,%PST_MB_SCROLL%
+HKR,"PointStick",Button_Middle_Ex,%REG_SZ%,
+HKR,"PointStick",Button_Middle_Path,%REG_SZ%,
+HKR,"PointStick",Button_Right,%REG_DWORD%,%CONTEXT_MENU%
+HKR,"PointStick",Button_Right_Ex,%REG_SZ%,
+HKR,"PointStick",Button_Right_Path,%REG_SZ%,
+; Z
+HKR,"PointStick",Z_Enable,%REG_DWORD%,0
+HKR,"PointStick",Z_Drag_Enable,%REG_DWORD%,0
+HKR,"PointStick",Z_ReleasetoSelect,%REG_DWORD%,0
+HKR,"PointStick",Z_Func,%REG_DWORD%,%CLICK_SELECT%
+HKR,"PointStick",Z_Select_Speed,%REG_DWORD%,4
+; Scroll
+HKR,"PointStick",SC_V_Enable,%REG_DWORD%,1
+HKR,"PointStick",SC_H_Enable,%REG_DWORD%,1
+HKR,"PointStick",SC_Speed,%REG_DWORD%,2
+HKR,"PointStick",SC_Free_Enable,%REG_DWORD%,1
+HKR,"PointStick",SC_Func,%REG_DWORD%,%PST_SCROLL_STANDARD%
+; STV
+HKR,"PointStick",STV_Slider,%REG_DWORD%,5
+;Dual Mode
+HKR,"PointStick",DualMode_PST_Mode,%REG_DWORD%,0		; 1 = Pointing + Advanced 2 = Advanced
+
+;New PST report format
+; Copy from EPD_PSTUI_Win10_Storm.AddReg
+HKR,"PointStick",PST_5F_Format_Enable,%REG_DWORD%,1
+
+; Enable
+HKR,"PointStick",Enable,%REG_DWORD%,1
+; Double Tap/Force/Speed
+HKR,"PointStick",DoubleTap_Support,%REG_DWORD%,1
+HKR,"PointStick",DoubleTapEnable,%REG_DWORD%,1
+
+; 0x0A: 100ms, 0x32: 500ms, 0x64: 1000ms
+HKR,"PointStick",TapSpeed,%REG_DWORD%,2							; 2(500ms): Default
+HKR,"PointStick",DoubleTapSpeed,%REG_DWORD%,2 					; 2(500ms): Default
+
+; for merge
+; 0x09(40g), 0x0E(50g), 0x13(60g), 0x18(70g),0x1C(80g), 0x21(90g), 0x26(100g), 0x2B(120g), 0x3E(130g)
+HKR,"PointStick",TapForce_Low,%REG_DWORD%,0x0E 							; 50g: Default
+HKR,"PointStick",TapForceSecond_Low,%REG_DWORD%,0x0E					; 50g: Default
+HKR,"PointStick",TapForce_Medium,%REG_DWORD%,0x26						; 100g: Default
+HKR,"PointStick",TapForceSecond_Medium,%REG_DWORD%,0x26					; 100g: Default
+HKR,"PointStick",TapForce_High,%REG_DWORD%,0x3E 						; 130g: Default
+HKR,"PointStick",TapForceSecond_High,%REG_DWORD%,0x3E					; 130g: Default
+
+;for slide bar
+HKR,"PointStick",TapForce,%REG_DWORD%,6 						; 6: Default
+HKR,"PointStick",DoubleTapSpeed,%REG_DWORD%,2 					; 2: Default
+
+HKR,"PointStick",QuickMenuLaunch,%REG_DWORD%,1					; 0: SingleTap, 1:DoubleTap
+HKR,"PointStick",TapForceMode,%REG_DWORD%,1                     ; 0: Low force, 1: Medium force, 2: High force
+HKR,"PointStick",Tap_UI_Type,%REG_DWORD%,1                      ; 0: Separate UI (有slider bar那種), 1: 合併下拉式
+HKR,"PointStick",CS23Project,%REG_DWORD%,1; 0: False, 1:True
+
+[EPD_PSTAPOptimize_9999_Win10.AddReg]
+;Microsoft 365/2021/2019/2016 Excel
+HKR,"PSTAPOptimize\Microsoft365 Excel",Text,%REG_SZ%,"Excel"
+HKR,"PSTAPOptimize\Microsoft365 Excel",Class,%REG_SZ%,"XLMAIN"
+HKR,"PSTAPOptimize\Microsoft365 Excel",FocusText,%REG_SZ%,"csv"
+HKR,"PSTAPOptimize\Microsoft365 Excel",FocusClass,%REG_SZ%,"EXCEL7"
+HKR,"PSTAPOptimize\Microsoft365 Excel",FileName,%REG_SZ%,"EXCEL.EXE"
+HKR,"PSTAPOptimize\Microsoft365 Excel",FileVersion,%REG_SZ%,"16.X.X.X"
+HKR,"PSTAPOptimize\Microsoft365 Excel",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,01,\
+    00,00,00,00,00,00,00,00,\
+    00,00,00,00
+HKR,"PSTAPOptimize\Microsoft365 Excel",Scroll,%REG_BINARY%,\
+    03,02,01,20,76,6E,63,5B,\
+    56,4D,4B,4B,E9,DE,D9,D1,\
+    BD,B3,A8,9F,02,0A,1E,3C,\
+    5A,78,A0,C8,05,5D,00,05,\
+    5F,00
+HKR,"PSTAPOptimize\Microsoft365 Excel",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+;Microsoft 365/2021/2019/2016 Outlook Mail
+HKR,"PSTAPOptimize\Microsoft365 Outlook Mail",Text,%REG_SZ%,"Outlook Data File"
+HKR,"PSTAPOptimize\Microsoft365 Outlook Mail",Class,%REG_SZ%,"rctrl_renwnd32"
+HKR,"PSTAPOptimize\Microsoft365 Outlook Mail",FocusText,%REG_SZ%,"Message"
+HKR,"PSTAPOptimize\Microsoft365 Outlook Mail",FocusClass,%REG_SZ%,"_WwG"
+HKR,"PSTAPOptimize\Microsoft365 Outlook Mail",FileName,%REG_SZ%,"OUTLOOK.EXE"
+HKR,"PSTAPOptimize\Microsoft365 Outlook Mail",FileVersion,%REG_SZ%,"16.X.X.X"
+HKR,"PSTAPOptimize\Microsoft365 Outlook Mail",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,01,\
+    00,00,01,00,00,00,00,00,\
+    00,00,00,00
+HKR,"PSTAPOptimize\Microsoft365 Outlook Mail",Scroll,%REG_BINARY%,\
+    05,03,0E,10,0F,0C,0A,08,\
+    07,06,05,04,3C,2D,23,19,\
+    0F,0A,08,06,02,05,0A,0C,\
+    0F,11,23,4B,05,58,00,05,\
+    5F,01
+HKR,"PSTAPOptimize\Microsoft365 Outlook Mail",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+;Microsoft 365/2021/2019/2016 Outlook Main
+HKR,"PSTAPOptimize\Microsoft365 Outlook Main",Text,%REG_SZ%,"Outlook Data File"
+HKR,"PSTAPOptimize\Microsoft365 Outlook Main",Class,%REG_SZ%,"rctrl_renwnd32"
+HKR,"PSTAPOptimize\Microsoft365 Outlook Main",FocusText,%REG_SZ%,"Table View"
+HKR,"PSTAPOptimize\Microsoft365 Outlook Main",FocusClass,%REG_SZ%,"OutlookGrid"
+HKR,"PSTAPOptimize\Microsoft365 Outlook Main",FileName,%REG_SZ%,"OUTLOOK.EXE"
+HKR,"PSTAPOptimize\Microsoft365 Outlook Main",FileVersion,%REG_SZ%,"16.X.X.X"
+HKR,"PSTAPOptimize\Microsoft365 Outlook Main",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,01,\
+    00,00,01,00,00,00,00,00,\
+    00,00,00,00
+HKR,"PSTAPOptimize\Microsoft365 Outlook Main",Scroll,%REG_BINARY%,\
+    04,03,01,20,0F,0C,0A,08,\
+    07,06,05,04,3C,2D,23,19,\
+    0F,0A,08,06,02,05,0A,0C,\
+    0F,11,23,4B,05,58,00,05,\
+    5F,01
+HKR,"PSTAPOptimize\Microsoft365 Outlook Main",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+;Microsoft 365/2021/2019/2016 PPT
+HKR,"PSTAPOptimize\Microsoft365 PPT",Text,%REG_SZ%,"PowerPoint"
+HKR,"PSTAPOptimize\Microsoft365 PPT",Class,%REG_SZ%,"PPTFrameClass"
+HKR,"PSTAPOptimize\Microsoft365 PPT",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Microsoft365 PPT",FocusClass,%REG_SZ%,"mdiClass"
+HKR,"PSTAPOptimize\Microsoft365 PPT",FileName,%REG_SZ%,"POWERPNT.EXE"
+HKR,"PSTAPOptimize\Microsoft365 PPT",FileVersion,%REG_SZ%,"16.X.X.X"
+HKR,"PSTAPOptimize\Microsoft365 PPT",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,01,\
+    00,00,01,00,00,00,00,00,\
+    00,00,00,00
+HKR,"PSTAPOptimize\Microsoft365 PPT",Scroll,%REG_BINARY%,\
+    04,03,03,01,28,1E,14,0F,\
+    0C,0A,0A,0A,CC,BB,B1,A6,\
+    9B,97,94,93,02,05,0A,0C,\
+    0F,11,23,4B,05,5A,01,05,\
+    5C,01
+HKR,"PSTAPOptimize\Microsoft365 PPT",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+;Microsoft 365/2021/2019/2016 Word
+HKR,"PSTAPOptimize\Microsoft365 Word",Text,%REG_SZ%,"Word"
+HKR,"PSTAPOptimize\Microsoft365 Word",Class,%REG_SZ%,"OpusApp"
+HKR,"PSTAPOptimize\Microsoft365 Word",FocusText,%REG_SZ%,"Microsoft Word Document"
+HKR,"PSTAPOptimize\Microsoft365 Word",FocusClass,%REG_SZ%,"_WwG"
+HKR,"PSTAPOptimize\Microsoft365 Word",FileName,%REG_SZ%,"WINWORD.EXE"
+HKR,"PSTAPOptimize\Microsoft365 Word",FileVersion,%REG_SZ%,"16.X.X.X"
+HKR,"PSTAPOptimize\Microsoft365 Word",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,01,\
+    00,01,01,00,00,00,00,00,\
+    00,4B,4B,4B,00
+HKR,"PSTAPOptimize\Microsoft365 Word",Scroll,%REG_BINARY%,\
+    04,03,01,03,69,5B,50,48,\
+    3D,38,32,2F,5B,53,48,38,\
+    2F,27,17,06,02,05,0A,0C,\
+    0F,11,23,4B,05,5A,01,05,\
+    5A,01
+HKR,"PSTAPOptimize\Microsoft365 Word",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Adobe Reader
+HKR,"PSTAPOptimize\Adobe Reader",Text,%REG_SZ%,"Adobe Reader"
+HKR,"PSTAPOptimize\Adobe Reader",Class,%REG_SZ%,"AcrobatSDIWindow"
+HKR,"PSTAPOptimize\Adobe Reader",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Adobe Reader",FocusClass,%REG_SZ%,""
+HKR,"PSTAPOptimize\Adobe Reader",FileName,%REG_SZ%,"AcroRd32.exe"
+HKR,"PSTAPOptimize\Adobe Reader",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,00,\
+    00,00,01,00,00,00,00,00,\
+    00,00,00,00
+HKR,"PSTAPOptimize\Adobe Reader",Scroll,%REG_BINARY%,\
+    02,01,01,64,14,0F,0C,0A,\
+    09,07,05,03,58,28,18,10,\
+    0C,08,02,02,02,05,0A,0C,\
+    0F,11,23,4B,05,5A,00,05,\
+    5A,00
+HKR,"PSTAPOptimize\Adobe Reader",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Device Manger
+HKR,"PSTAPOptimize\Device Manger",Text,%REG_SZ%,"Device Manager"
+HKR,"PSTAPOptimize\Device Manger",Class,%REG_SZ%,"MMCMainFrame"
+HKR,"PSTAPOptimize\Device Manger",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Device Manger",FocusClass,%REG_SZ%,""
+HKR,"PSTAPOptimize\Device Manger",FileName,%REG_SZ%,"mmc.exe"
+HKR,"PSTAPOptimize\Device Manger",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,01,\
+    00,00,01,00,00,00,00,00,\
+    00,00,00,00
+HKR,"PSTAPOptimize\Device Manger",Scroll,%REG_BINARY%,\
+    01,01,01,01,58,28,18,10,\
+    0C,08,02,02,58,28,18,10,\
+    0C,08,02,02,01,02,05,07,\
+    0A,11,4B,4B,0A,50,00,05,\
+    5A,00
+HKR,"PSTAPOptimize\Device Manger",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; ETDUI
+HKR,"PSTAPOptimize\ETDUI",Text,%REG_SZ%,"Elan Smart-Pad"
+HKR,"PSTAPOptimize\ETDUI",Class,%REG_SZ%,"#32770"
+HKR,"PSTAPOptimize\ETDUI",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\ETDUI",FocusClass,%REG_SZ%,"AfxWnd100su"
+HKR,"PSTAPOptimize\ETDUI",FileName,%REG_SZ%,"ETDAniConf.exe"
+HKR,"PSTAPOptimize\ETDUI",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,01,\
+    00,00,01,00,00,00,00,00,\
+    00,00,00,00
+HKR,"PSTAPOptimize\ETDUI",Scroll,%REG_BINARY%,\
+    01,02,01,04,58,28,18,10,\
+    0C,08,02,02,58,28,18,10,\
+    0C,08,02,02,01,02,05,07,\
+    0A,11,4B,4B,0A,50,00,05,\
+    5A,00
+HKR,"PSTAPOptimize\ETDUI",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; FireFox Browser (MozillaWindowClass)
+HKR,"PSTAPOptimize\FireFox Browser (MozillaWindowClass)",Text,%REG_SZ%,""
+HKR,"PSTAPOptimize\FireFox Browser (MozillaWindowClass)",Class,%REG_SZ%,"MozillaWindowClass"
+HKR,"PSTAPOptimize\FireFox Browser (MozillaWindowClass)",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\FireFox Browser (MozillaWindowClass)",FocusClass,%REG_SZ%,""
+HKR,"PSTAPOptimize\FireFox Browser (MozillaWindowClass)",FileName,%REG_SZ%,"firefox.exe"
+HKR,"PSTAPOptimize\FireFox Browser (MozillaWindowClass)",Option,%REG_BINARY%,\
+    00,00,00,00,01,00,00,01,\
+    00,00,01,00,00,00,00,00,\
+    00,00,00,00
+HKR,"PSTAPOptimize\FireFox Browser (MozillaWindowClass)",Scroll,%REG_BINARY%,\
+    02,01,02,01,3C,2D,23,19,\
+    0F,0A,07,06,A0,84,6C,58,\
+    48,3C,34,30,02,0A,1E,32,\
+    4B,64,78,96,01,5A,00,02,\
+    5B,02
+HKR,"PSTAPOptimize\FireFox Browser (MozillaWindowClass)",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Google Chrome Browser
+HKR,"PSTAPOptimize\Google Chrome Browser",Text,%REG_SZ%,"Google"
+HKR,"PSTAPOptimize\Google Chrome Browser",Class,%REG_SZ%,"Chrome_WidgetWin_1"
+HKR,"PSTAPOptimize\Google Chrome Browser",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Google Chrome Browser",FocusClass,%REG_SZ%,""
+HKR,"PSTAPOptimize\Google Chrome Browser",FileName,%REG_SZ%,"chrome.exe"
+HKR,"PSTAPOptimize\Google Chrome Browser",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,01,\
+    00,00,01,00,00,00,00,00,\
+    00,00,00,00
+HKR,"PSTAPOptimize\Google Chrome Browser",Scroll,%REG_BINARY%,\
+    02,01,02,01,3C,2D,23,19,\
+    0F,0A,07,06,3C,2D,23,19,\
+    0F,0A,07,06,02,0A,1E,32,\
+    4B,64,78,96,01,50,00,01,\
+    55,00
+HKR,"PSTAPOptimize\Google Chrome Browser",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Google Earth
+HKR,"PSTAPOptimize\Google Earth",Text,%REG_SZ%,"Google Earth"
+HKR,"PSTAPOptimize\Google Earth",Class,%REG_SZ%,"QWidget"
+HKR,"PSTAPOptimize\Google Earth",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Google Earth",FocusClass,%REG_SZ%,""
+HKR,"PSTAPOptimize\Google Earth",FileName,%REG_SZ%,"googleearth.exe"
+HKR,"PSTAPOptimize\Google Earth",Option,%REG_BINARY%,\
+    00,00,00,00,00,01,00,00,\
+    00,00,01,00,00,00,00,00,\
+    00,00,00,00
+HKR,"PSTAPOptimize\Google Earth",Scroll,%REG_BINARY%,\
+    78,78,78,78,58,28,18,10,\
+    0C,08,02,02,58,28,18,10,\
+    0C,08,02,02,01,02,05,07,\
+    0A,11,4B,4B,0A,50,00,05,\
+    5A,00
+HKR,"PSTAPOptimize\Google Earth",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Google Picasa 3
+HKR,"PSTAPOptimize\Google Picasa 3",Text,%REG_SZ%,"Picasa 3"
+HKR,"PSTAPOptimize\Google Picasa 3",Class,%REG_SZ%,"ytWindow"
+HKR,"PSTAPOptimize\Google Picasa 3",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Google Picasa 3",FocusClass,%REG_SZ%,""
+HKR,"PSTAPOptimize\Google Picasa 3",FileName,%REG_SZ%,"Picasa3.exe"
+HKR,"PSTAPOptimize\Google Picasa 3",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,00,\
+    00,00,01,00,00,00,00,00,\
+    00,00,00,00
+HKR,"PSTAPOptimize\Google Picasa 3",Scroll,%REG_BINARY%,\
+    78,78,78,78,58,28,18,10,\
+    0C,08,02,02,58,28,18,10,\
+    0C,08,02,02,01,02,05,07,\
+    0A,11,4B,4B,0A,50,00,05,\
+    5A,00
+HKR,"PSTAPOptimize\Google Picasa 3",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Google Picasa Photo Viewer
+HKR,"PSTAPOptimize\Google Picasa Photo Viewer",Text,%REG_SZ%,"Picasa 3 Photo Viewer"
+HKR,"PSTAPOptimize\Google Picasa Photo Viewer",Class,%REG_SZ%,"ytWindow"
+HKR,"PSTAPOptimize\Google Picasa Photo Viewer",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Google Picasa Photo Viewer",FocusClass,%REG_SZ%,""
+HKR,"PSTAPOptimize\Google Picasa Photo Viewer",FileName,%REG_SZ%,"PicasaPhotoViewer.exe"
+HKR,"PSTAPOptimize\Google Picasa Photo Viewer",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,00,\
+    00,00,01,00,00,00,00,00,\
+    00,00,00,00
+HKR,"PSTAPOptimize\Google Picasa Photo Viewer",Scroll,%REG_BINARY%,\
+    78,78,78,78,58,28,18,10,\
+    0C,08,02,02,58,28,18,10,\
+    0C,08,02,02,01,02,05,07,\
+    0A,11,4B,4B,0A,50,00,05,\
+    5A,00
+HKR,"PSTAPOptimize\Google Picasa Photo Viewer",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Lenovo Companion
+HKR,"PSTAPOptimize\Lenovo Companion",Text,%REG_SZ%,"Lenovo Companion"
+HKR,"PSTAPOptimize\Lenovo Companion",Class,%REG_SZ%,"ApplicationFrameWindow"
+HKR,"PSTAPOptimize\Lenovo Companion",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Lenovo Companion",FocusClass,%REG_SZ%,""
+HKR,"PSTAPOptimize\Lenovo Companion",FileName,%REG_SZ%,"Lenovo.Discovery.exe"
+HKR,"PSTAPOptimize\Lenovo Companion",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,01,\
+    00,00,01,00,00,00,00,00,\
+    00,00,00,00,00
+HKR,"PSTAPOptimize\Lenovo Companion",Scroll,%REG_BINARY%,\
+    01,02,01,02,58,28,18,10,\
+    0C,08,02,02,58,28,18,10,\
+    0C,08,02,02,01,02,05,07,\
+    0A,11,4B,4B,0A,50,00,05,\
+    5A,00
+HKR,"PSTAPOptimize\Lenovo Companion",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Lenovo settings
+HKR,"PSTAPOptimize\Lenovo settings",Text,%REG_SZ%,"Lenovo Settings"
+HKR,"PSTAPOptimize\Lenovo settings",Class,%REG_SZ%,"ApplicationFrameWindow"
+HKR,"PSTAPOptimize\Lenovo settings",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Lenovo settings",FocusClass,%REG_SZ%,""
+HKR,"PSTAPOptimize\Lenovo settings",FileName,%REG_SZ%,"Settings.exe"
+HKR,"PSTAPOptimize\Lenovo settings",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,01,\
+    00,00,01,00,00,00,00,00,\
+    00,00,00,00,00
+HKR,"PSTAPOptimize\Lenovo settings",Scroll,%REG_BINARY%,\
+    01,02,01,02,58,28,18,10,\
+    0C,08,02,02,58,28,18,10,\
+    0C,08,02,02,01,02,05,07,\
+    0A,11,4B,4B,0A,50,00,05,\
+    5A,00
+HKR,"PSTAPOptimize\Lenovo settings",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Lenovo Support
+HKR,"PSTAPOptimize\Lenovo Support",Text,%REG_SZ%,"Lenovo Support"
+HKR,"PSTAPOptimize\Lenovo Support",Class,%REG_SZ%,"Windows.UI.Core.CoreWindow"
+HKR,"PSTAPOptimize\Lenovo Support",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Lenovo Support",FocusClass,%REG_SZ%,""
+HKR,"PSTAPOptimize\Lenovo Support",FileName,%REG_SZ%,"Support.exe"
+HKR,"PSTAPOptimize\Lenovo Support",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,01,\
+    00,00,01,00,00,00,00,00,\
+    00,00,00,00,00
+HKR,"PSTAPOptimize\Lenovo Support",Scroll,%REG_BINARY%,\
+    03,01,03,01,58,28,18,10,\
+    0C,08,02,02,58,28,18,10,\
+    0C,08,02,02,01,02,05,07,\
+    0A,11,4B,4B,0A,50,00,05,\
+    5A,00
+HKR,"PSTAPOptimize\Lenovo Support",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Lenovo Vantage
+HKR,"PSTAPOptimize\Lenovo Vantage",Text,%REG_SZ%,"Lenovo Vantage"
+HKR,"PSTAPOptimize\Lenovo Vantage",Class,%REG_SZ%,"ApplicationFrameWindow"
+HKR,"PSTAPOptimize\Lenovo Vantage",FocusText,%REG_SZ%,"Lenovo Vantage"
+HKR,"PSTAPOptimize\Lenovo Vantage",FocusClass,%REG_SZ%,"Windows.UI.Core.CoreWindow"
+HKR,"PSTAPOptimize\Lenovo Vantage",FileName,%REG_SZ%,"WWAHost.exe"
+HKR,"PSTAPOptimize\Lenovo Vantage",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,01,\
+    00,01,01,00,00,00,00,00,\
+    00,00,00,00
+HKR,"PSTAPOptimize\Lenovo Vantage",Scroll,%REG_BINARY%,\
+    02,01,01,01,28,19,14,0F,\
+    0A,07,05,04,28,19,14,0F,\
+    0A,07,05,04,02,05,0A,14,\
+    32,4B,78,96,00,5A,01,00,\
+    5A,01
+HKR,"PSTAPOptimize\Lenovo Vantage",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Metro App1
+HKR,"PSTAPOptimize\Metro App1",Text,%REG_SZ%,""
+HKR,"PSTAPOptimize\Metro App1",Class,%REG_SZ%,"Windows.UI.Core.CoreWindow"
+HKR,"PSTAPOptimize\Metro App1",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Metro App1",FocusClass,%REG_SZ%,""
+HKR,"PSTAPOptimize\Metro App1",FileName,%REG_SZ%,"WWAHost.exe"
+HKR,"PSTAPOptimize\Metro App1",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,01,\
+    00,01,01,00,00,00,00,00,\
+    00,00,00,00
+HKR,"PSTAPOptimize\Metro App1",Scroll,%REG_BINARY%,\
+    01,0C,01,0C,28,19,14,0F,\
+    0A,07,05,04,28,19,14,0F,\
+    0A,07,05,04,02,05,0A,14,\
+    32,4B,78,96,00,5A,01,00,\
+    5A,01
+HKR,"PSTAPOptimize\Metro App1",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Metro App2
+HKR,"PSTAPOptimize\Metro App2",Text,%REG_SZ%,""
+HKR,"PSTAPOptimize\Metro App2",Class,%REG_SZ%,"Shell_Dialog"
+HKR,"PSTAPOptimize\Metro App2",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Metro App2",FocusClass,%REG_SZ%,""
+HKR,"PSTAPOptimize\Metro App2",FileName,%REG_SZ%,"WWAHost.exe"
+HKR,"PSTAPOptimize\Metro App2",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,01,\
+    00,00,01,00,00,00,00,00,\
+    00,00,00,00
+HKR,"PSTAPOptimize\Metro App2",Scroll,%REG_BINARY%,\
+    01,0C,01,0C,28,19,14,0F,\
+    0A,07,05,04,28,19,14,0F,\
+    0A,07,05,04,02,05,0A,1E,\
+    32,4B,78,96,00,5A,01,00,\
+    5A,01
+HKR,"PSTAPOptimize\Metro App2",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Metro App3
+HKR,"PSTAPOptimize\Metro App3",Text,%REG_SZ%,""
+HKR,"PSTAPOptimize\Metro App3",Class,%REG_SZ%,"ApplicationManagrShellWindows"
+HKR,"PSTAPOptimize\Metro App3",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Metro App3",FocusClass,%REG_SZ%,""
+HKR,"PSTAPOptimize\Metro App3",FileName,%REG_SZ%,"WWAHost.exe"
+HKR,"PSTAPOptimize\Metro App3",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,01,\
+    00,01,01,00,00,00,00,00,\
+    00,00,00,00
+HKR,"PSTAPOptimize\Metro App3",Scroll,%REG_BINARY%,\
+    01,0C,01,0C,28,19,14,0F,\
+    0A,07,05,04,28,19,14,0F,\
+    0A,07,05,04,02,05,14,1E,\
+    32,4B,78,96,00,5A,01,00,\
+    5A,01
+HKR,"PSTAPOptimize\Metro App3",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Metro Camera
+HKR,"PSTAPOptimize\Metro Camera",Text,%REG_SZ%,"Camera"
+HKR,"PSTAPOptimize\Metro Camera",Class,%REG_SZ%,"Windows.UI.Core.CoreWindow"
+HKR,"PSTAPOptimize\Metro Camera",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Metro Camera",FocusClass,%REG_SZ%,""
+HKR,"PSTAPOptimize\Metro Camera",FileName,%REG_SZ%,"webcam.exe"
+HKR,"PSTAPOptimize\Metro Camera",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,01,\
+    00,01,01,00,00,00,00,00,\
+    01,00,00,00
+HKR,"PSTAPOptimize\Metro Camera",Scroll,%REG_BINARY%,\
+    01,10,01,10,28,19,14,0F,\
+    0A,07,05,04,28,19,14,0F,\
+    0A,07,05,04,02,05,0A,14,\
+    32,4B,78,96,00,5A,01,00,\
+    5A,01
+HKR,"PSTAPOptimize\Metro Camera",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Metro IE
+HKR,"PSTAPOptimize\Metro IE",Text,%REG_SZ%,""
+HKR,"PSTAPOptimize\Metro IE",Class,%REG_SZ%,"Windows.UI.Core.CoreWindow"
+HKR,"PSTAPOptimize\Metro IE",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Metro IE",FocusClass,%REG_SZ%,""
+HKR,"PSTAPOptimize\Metro IE",FileName,%REG_SZ%,"iexplore.exe"
+HKR,"PSTAPOptimize\Metro IE",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,01,\
+    00,01,01,00,00,00,00,00,\
+    00,00,00,00
+HKR,"PSTAPOptimize\Metro IE",Scroll,%REG_BINARY%,\
+    01,04,01,04,14,0F,0C,0A,\
+    09,08,07,06,14,0F,0C,0A,\
+    09,08,07,06,02,0A,1E,3C,\
+    5A,78,A0,C8,02,5D,02,02,\
+    5D,02
+HKR,"PSTAPOptimize\Metro IE",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Metro Maps
+HKR,"PSTAPOptimize\Metro Maps",Text,%REG_SZ%,"Metro Maps"
+HKR,"PSTAPOptimize\Metro Maps",Class,%REG_SZ%,"Windows.UI.Core.CoreWindow"
+HKR,"PSTAPOptimize\Metro Maps",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Metro Maps",FocusClass,%REG_SZ%,""
+HKR,"PSTAPOptimize\Metro Maps",FileName,%REG_SZ%,"Map.exe"
+HKR,"PSTAPOptimize\Metro Maps",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,01,\
+    00,01,01,00,00,00,00,01,\
+    00,00,00,00
+HKR,"PSTAPOptimize\Metro Maps",Scroll,%REG_BINARY%,\
+    01,04,01,04,58,28,18,10,\
+    0C,08,02,02,58,28,18,10,\
+    0C,08,02,02,01,02,05,07,\
+    0A,11,4B,4B,0A,50,00,05,\
+    5A,00
+HKR,"PSTAPOptimize\Metro Maps",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Metro Photo
+HKR,"PSTAPOptimize\Metro Photo",Text,%REG_SZ%,"Photos"
+HKR,"PSTAPOptimize\Metro Photo",Class,%REG_SZ%,"Windows.UI.Core.CoreWindow"
+HKR,"PSTAPOptimize\Metro Photo",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Metro Photo",FocusClass,%REG_SZ%,""
+HKR,"PSTAPOptimize\Metro Photo",FileName,%REG_SZ%,"WWAHost.exe"
+HKR,"PSTAPOptimize\Metro Photo",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,01,\
+    00,01,01,00,00,00,00,00,\
+    01,00,00,00
+HKR,"PSTAPOptimize\Metro Photo",Scroll,%REG_BINARY%,\
+    01,08,01,08,28,19,14,0F,\
+    0A,07,05,04,28,19,14,0F,\
+    0A,07,05,04,02,05,0A,14,\
+    32,4B,78,96,00,5A,01,00,\
+    5A,01
+HKR,"PSTAPOptimize\Metro Photo",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Metro Reader
+HKR,"PSTAPOptimize\Metro Reader",Text,%REG_SZ%,""
+HKR,"PSTAPOptimize\Metro Reader",Class,%REG_SZ%,"Windows.UI.Core.CoreWindow"
+HKR,"PSTAPOptimize\Metro Reader",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Metro Reader",FocusClass,%REG_SZ%,""
+HKR,"PSTAPOptimize\Metro Reader",FileName,%REG_SZ%,"glcnd.exe"
+HKR,"PSTAPOptimize\Metro Reader",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,00,\
+    00,01,01,00,00,00,00,00,\
+    00,00,00,00
+HKR,"PSTAPOptimize\Metro Reader",Scroll,%REG_BINARY%,\
+    01,04,01,18,28,19,14,0F,\
+    0A,07,05,04,28,19,14,0F,\
+    0A,07,05,04,02,05,0A,14,\
+    32,4B,78,96,00,5A,01,00,\
+    5A,01
+HKR,"PSTAPOptimize\Metro Reader",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Metro UI
+HKR,"PSTAPOptimize\Metro UI",Text,%REG_SZ%,"Start menu"
+HKR,"PSTAPOptimize\Metro UI",Class,%REG_SZ%,"ImmersiveLauncher"
+HKR,"PSTAPOptimize\Metro UI",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Metro UI",FocusClass,%REG_SZ%,""
+HKR,"PSTAPOptimize\Metro UI",FileName,%REG_SZ%,"explorer.exe"
+HKR,"PSTAPOptimize\Metro UI",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,00,\
+    00,01,01,00,00,00,00,00,\
+    00,00,00,00
+HKR,"PSTAPOptimize\Metro UI",Scroll,%REG_BINARY%,\
+    01,04,01,04,28,19,14,0F,\
+    0C,0A,08,06,28,19,14,0F,\
+    0C,0A,08,06,02,05,14,1E,\
+    32,4B,78,96,02,5A,01,02,\
+    5A,01
+HKR,"PSTAPOptimize\Metro UI",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Microsoft Edge
+HKR,"PSTAPOptimize\Microsoft Edge",Text,%REG_SZ%,"Microsoft Edge"
+HKR,"PSTAPOptimize\Microsoft Edge",Class,%REG_SZ%,"ApplicationFrameWindow"
+HKR,"PSTAPOptimize\Microsoft Edge",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Microsoft Edge",FocusClass,%REG_SZ%,""
+HKR,"PSTAPOptimize\Microsoft Edge",FileName,%REG_SZ%,"MicrosoftEdge.exe"
+HKR,"PSTAPOptimize\Microsoft Edge",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,01,\
+    00,00,01,00,00,00,00,00,\
+    00,1E,1E,1E,00,00,00,01
+HKR,"PSTAPOptimize\Microsoft Edge",Scroll,%REG_BINARY%,\
+    08,01,01,01,14,0F,0C,0A,\
+    09,08,07,06,84,6E,5E,50,\
+    40,35,2F,2D,02,0A,1E,3C,\
+    5A,78,A0,C8,02,5D,02,02,\
+    5D,02
+HKR,"PSTAPOptimize\Microsoft Edge",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Microsoft Paint
+HKR,"PSTAPOptimize\Microsoft Paint",Text,%REG_SZ%,""
+HKR,"PSTAPOptimize\Microsoft Paint",Class,%REG_SZ%,"MSPaintApp"
+HKR,"PSTAPOptimize\Microsoft Paint",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Microsoft Paint",FocusClass,%REG_SZ%,""
+HKR,"PSTAPOptimize\Microsoft Paint",FileName,%REG_SZ%,"mspaint.exe"
+HKR,"PSTAPOptimize\Microsoft Paint",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,01,\
+    00,00,01,00,00,00,00,00,\
+    00,1E,1E,1E,00,00,00,01
+HKR,"PSTAPOptimize\Microsoft Paint",Scroll,%REG_BINARY%,\
+    04,01,01,01,14,0F,0C,0A,\
+    09,08,07,06,84,6E,5E,50,\
+    40,35,2F,2D,02,0A,1E,3C,\
+    5A,78,A0,C8,02,5D,02,02,\
+    5D,02
+HKR,"PSTAPOptimize\Microsoft Paint",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B		
+
+; Microsoft Office 2007 Outlook
+HKR,"PSTAPOptimize\Microsoft Office 2007 Outlook",Text,%REG_SZ%,""
+HKR,"PSTAPOptimize\Microsoft Office 2007 Outlook",Class,%REG_SZ%,"rctrl_renwnd32"
+HKR,"PSTAPOptimize\Microsoft Office 2007 Outlook",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Microsoft Office 2007 Outlook",FocusClass,%REG_SZ%,""
+HKR,"PSTAPOptimize\Microsoft Office 2007 Outlook",FileName,%REG_SZ%,"OUTLOOK.EXE"
+HKR,"PSTAPOptimize\Microsoft Office 2007 Outlook",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,01,\
+    00,00,01,00,00,00,00,00,\
+    00,00,00,00
+HKR,"PSTAPOptimize\Microsoft Office 2007 Outlook",Scroll,%REG_BINARY%,\
+    01,06,01,20,0F,0C,0A,08,\
+    07,06,05,04,3C,2D,23,19,\
+    0F,0A,08,06,02,05,0A,0C,\
+    0F,11,23,4B,05,58,00,05,\
+    5F,01
+HKR,"PSTAPOptimize\Microsoft Office 2007 Outlook",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Microsoft Office 2007 PowerPoint
+HKR,"PSTAPOptimize\Microsoft Office 2007 PowerPoint",Text,%REG_SZ%,""
+HKR,"PSTAPOptimize\Microsoft Office 2007 PowerPoint",Class,%REG_SZ%,"PP12FrameClass"
+HKR,"PSTAPOptimize\Microsoft Office 2007 PowerPoint",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Microsoft Office 2007 PowerPoint",FocusClass,%REG_SZ%,""
+HKR,"PSTAPOptimize\Microsoft Office 2007 PowerPoint",FileName,%REG_SZ%,"POWERPNT.EXE"
+HKR,"PSTAPOptimize\Microsoft Office 2007 PowerPoint",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,01,\
+    00,00,01,00,00,00,00,00,\
+    00,00,00,00
+HKR,"PSTAPOptimize\Microsoft Office 2007 PowerPoint",Scroll,%REG_BINARY%,\
+    01,06,01,64,FF,9F,80,60,\
+    4D,40,33,26,FF,9F,80,60,\
+    4D,40,33,26,02,05,0A,0C,\
+    0F,11,23,4B,05,62,00,05,\
+    62,00
+HKR,"PSTAPOptimize\Microsoft Office 2007 PowerPoint",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Microsoft Office 2007 Word
+HKR,"PSTAPOptimize\Microsoft Office 2007 Word",Text,%REG_SZ%,"Microsoft Word"
+HKR,"PSTAPOptimize\Microsoft Office 2007 Word",Class,%REG_SZ%,"OpusApp"
+HKR,"PSTAPOptimize\Microsoft Office 2007 Word",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Microsoft Office 2007 Word",FocusClass,%REG_SZ%,""
+HKR,"PSTAPOptimize\Microsoft Office 2007 Word",FileName,%REG_SZ%,"WINWORD.EXE"
+HKR,"PSTAPOptimize\Microsoft Office 2007 Word",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,01,\
+    00,01,01,00,00,00,00,00,\
+    00,4B,4B,4B,00
+HKR,"PSTAPOptimize\Microsoft Office 2007 Word",Scroll,%REG_BINARY%,\
+    04,01,01,10,69,5B,50,48,\
+    3D,38,32,2F,5B,53,48,38,\
+    2F,27,17,06,02,05,0A,0C,\
+    0F,11,23,4B,05,5A,01,05,\
+    5A,01
+HKR,"PSTAPOptimize\Microsoft Office 2007 Word",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Microsoft Office 2010 Outlook
+HKR,"PSTAPOptimize\Microsoft Office 2010 Outlook",Text,%REG_SZ%,""
+HKR,"PSTAPOptimize\Microsoft Office 2010 Outlook",Class,%REG_SZ%,"rctrl_renwnd32"
+HKR,"PSTAPOptimize\Microsoft Office 2010 Outlook",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Microsoft Office 2010 Outlook",FocusClass,%REG_SZ%,""
+HKR,"PSTAPOptimize\Microsoft Office 2010 Outlook",FileName,%REG_SZ%,"OUTLOOK.EXE"
+HKR,"PSTAPOptimize\Microsoft Office 2010 Outlook",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,01,\
+    00,00,01,00,00,00,00,00,\
+    00,00,00,00
+HKR,"PSTAPOptimize\Microsoft Office 2010 Outlook",Scroll,%REG_BINARY%,\
+    01,06,01,20,0F,0C,0A,08,\
+    07,06,05,04,3C,2D,23,19,\
+    0F,0A,08,06,02,05,0A,0C,\
+    0F,11,23,4B,05,58,00,05,\
+    5F,01
+HKR,"PSTAPOptimize\Microsoft Office 2010 Outlook",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Microsoft Office 2010 PowerPoint
+HKR,"PSTAPOptimize\Microsoft Office 2010 PowerPoint",Text,%REG_SZ%,""
+HKR,"PSTAPOptimize\Microsoft Office 2010 PowerPoint",Class,%REG_SZ%,"PPTFrameClass"
+HKR,"PSTAPOptimize\Microsoft Office 2010 PowerPoint",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Microsoft Office 2010 PowerPoint",FocusClass,%REG_SZ%,""
+HKR,"PSTAPOptimize\Microsoft Office 2010 PowerPoint",FileName,%REG_SZ%,"POWERPNT.EXE"
+HKR,"PSTAPOptimize\Microsoft Office 2010 PowerPoint",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,01,\
+    00,00,01,00,00,00,00,00,\
+    00,00,00,00
+HKR,"PSTAPOptimize\Microsoft Office 2010 PowerPoint",Scroll,%REG_BINARY%,\
+    02,04,04,04,28,1E,14,0F,\
+    0C,0A,0A,0A,CC,BB,B1,A6,\
+    9B,97,94,93,02,05,0A,0C,\
+    0F,11,23,4B,05,5A,01,05,\
+    5C,01
+HKR,"PSTAPOptimize\Microsoft Office 2010 PowerPoint",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Microsoft Office 2010 Word
+HKR,"PSTAPOptimize\Microsoft Office 2010 Word",Text,%REG_SZ%,"Microsoft Word"
+HKR,"PSTAPOptimize\Microsoft Office 2010 Word",Class,%REG_SZ%,"OpusApp"
+HKR,"PSTAPOptimize\Microsoft Office 2010 Word",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Microsoft Office 2010 Word",FocusClass,%REG_SZ%,""
+HKR,"PSTAPOptimize\Microsoft Office 2010 Word",FileName,%REG_SZ%,"WINWORD.EXE"
+HKR,"PSTAPOptimize\Microsoft Office 2010 Word",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,01,\
+    00,01,01,00,00,00,00,00,\
+    00,4B,4B,4B,00
+HKR,"PSTAPOptimize\Microsoft Office 2010 Word",Scroll,%REG_BINARY%,\
+    04,01,01,0A,69,5B,50,48,\
+    3D,38,32,2F,5B,53,48,38,\
+    2F,27,17,06,02,05,0A,0C,\
+    0F,11,23,4B,05,5A,01,05,\
+    5A,01
+HKR,"PSTAPOptimize\Microsoft Office 2010 Word",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Microsoft Office 2013 Outlook
+HKR,"PSTAPOptimize\Microsoft Office 2013 Outlook",Text,%REG_SZ%,""
+HKR,"PSTAPOptimize\Microsoft Office 2013 Outlook",Class,%REG_SZ%,"rctrl_renwnd32"
+HKR,"PSTAPOptimize\Microsoft Office 2013 Outlook",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Microsoft Office 2013 Outlook",FocusClass,%REG_SZ%,""
+HKR,"PSTAPOptimize\Microsoft Office 2013 Outlook",FileName,%REG_SZ%,"OUTLOOK.EXE"
+HKR,"PSTAPOptimize\Microsoft Office 2013 Outlook",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,01,\
+    00,00,01,00,00,00,00,00,\
+    00,00,00,00
+HKR,"PSTAPOptimize\Microsoft Office 2013 Outlook",Scroll,%REG_BINARY%,\
+    01,01,01,20,0F,0C,0A,08,\
+    07,06,05,04,3C,2D,23,19,\
+    0F,0A,08,06,02,05,0A,0C,\
+    0F,11,23,4B,05,58,00,05,\
+    5F,01
+HKR,"PSTAPOptimize\Microsoft Office 2013 Outlook",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Microsoft Office 2013 Word
+HKR,"PSTAPOptimize\Microsoft Office 2013 Word",Text,%REG_SZ%,"Microsoft Word"
+HKR,"PSTAPOptimize\Microsoft Office 2013 Word",Class,%REG_SZ%,"OpusApp"
+HKR,"PSTAPOptimize\Microsoft Office 2013 Word",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Microsoft Office 2013 Word",FocusClass,%REG_SZ%,"_WwG"
+HKR,"PSTAPOptimize\Microsoft Office 2013 Word",FileName,%REG_SZ%,"WINWORD.EXE"
+HKR,"PSTAPOptimize\Microsoft Office 2013 Word",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,01,\
+    00,01,01,00,00,00,00,00,\
+    00,4B,4B,4B,00
+HKR,"PSTAPOptimize\Microsoft Office 2013 Word",Scroll,%REG_BINARY%,\
+    04,01,01,01,28,24,20,1C,\
+    19,16,14,0F,5B,53,48,38,\
+    2F,27,17,06,02,05,0A,0C,\
+    0F,11,23,4B,05,5A,01,05,\
+    5A,01
+HKR,"PSTAPOptimize\Microsoft Office 2013 Word",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Microsoft Office Access
+HKR,"PSTAPOptimize\Microsoft Office Access",Text,%REG_SZ%,"Microsoft Access"
+HKR,"PSTAPOptimize\Microsoft Office Access",Class,%REG_SZ%,"OMain"
+HKR,"PSTAPOptimize\Microsoft Office Access",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Microsoft Office Access",FocusClass,%REG_SZ%,""
+HKR,"PSTAPOptimize\Microsoft Office Access",FileName,%REG_SZ%,"MSACCESS.EXE"
+HKR,"PSTAPOptimize\Microsoft Office Access",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,00,\
+    00,00,01,00,00,00,00,00,\
+    00,00,00,00
+HKR,"PSTAPOptimize\Microsoft Office Access",Scroll,%REG_BINARY%,\
+    78,78,01,10,58,28,18,10,\
+    0C,08,02,02,58,28,18,10,\
+    0C,08,02,02,01,02,05,07,\
+    0A,11,4B,4B,0A,50,00,05,\
+    5A,00
+HKR,"PSTAPOptimize\Microsoft Office Access",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Microsoft Office Excel
+HKR,"PSTAPOptimize\Microsoft Office Excel",Text,%REG_SZ%,"Microsoft Office Excel"
+HKR,"PSTAPOptimize\Microsoft Office Excel",Class,%REG_SZ%,"XLMAIN"
+HKR,"PSTAPOptimize\Microsoft Office Excel",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Microsoft Office Excel",FocusClass,%REG_SZ%,""
+HKR,"PSTAPOptimize\Microsoft Office Excel",FileName,%REG_SZ%,"EXCEL.EXE"
+HKR,"PSTAPOptimize\Microsoft Office Excel",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,01,\
+    00,00,00,00,00,00,00,00,\
+    00,00,00,00
+HKR,"PSTAPOptimize\Microsoft Office Excel",Scroll,%REG_BINARY%,\
+    03,01,01,06,76,6E,63,5B,\
+    56,4D,4B,4B,E9,DE,D9,D1,\
+    BD,B3,A8,9F,02,0A,1E,3C,\
+    5A,78,A0,C8,05,5D,00,05,\
+    5F,00
+HKR,"PSTAPOptimize\Microsoft Office Excel",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; My Time Line
+HKR,"PSTAPOptimize\My Time Line",Text,%REG_SZ%," My Time Line"
+HKR,"PSTAPOptimize\My Time Line",Class,%REG_SZ%,"Windows.UI.Core.CoreWindow"
+HKR,"PSTAPOptimize\My Time Line",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\My Time Line",FocusClass,%REG_SZ%,""
+HKR,"PSTAPOptimize\My Time Line",FileName,%REG_SZ%,"MyTimeline.exe"
+HKR,"PSTAPOptimize\My Time Line",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,01,\
+    00,00,01,00,00,00,00,00,\
+    00,00,00,00,00
+HKR,"PSTAPOptimize\My Time Line",Scroll,%REG_BINARY%,\
+    03,01,03,01,58,28,18,10,\
+    0C,08,02,02,58,28,18,10,\
+    0C,08,02,02,01,02,05,07,\
+    0A,11,4B,4B,0A,50,00,05,\
+    5A,00
+HKR,"PSTAPOptimize\My Time Line",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Need for Speed Most Wanted
+HKR,"PSTAPOptimize\Need for Speed Most Wanted",Text,%REG_SZ%,"Need for Speed"
+HKR,"PSTAPOptimize\Need for Speed Most Wanted",Class,%REG_SZ%,"GameFrame"
+HKR,"PSTAPOptimize\Need for Speed Most Wanted",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Need for Speed Most Wanted",FocusClass,%REG_SZ%,""
+HKR,"PSTAPOptimize\Need for Speed Most Wanted",FileName,%REG_SZ%,"nfs.exe"
+HKR,"PSTAPOptimize\Need for Speed Most Wanted",Option,%REG_BINARY%,\
+    00,01,01,00,00,00,00,00,\
+    01,00,01,00,00,00,00,00,\
+    00,00,00,00
+HKR,"PSTAPOptimize\Need for Speed Most Wanted",Scroll,%REG_BINARY%,\
+    78,78,78,78,58,28,18,10,\
+    0C,08,02,02,58,28,18,10,\
+    0C,08,02,02,01,02,05,07,\
+    0A,11,4B,4B,0A,50,00,05,\
+    5A,00
+HKR,"PSTAPOptimize\Need for Speed Most Wanted",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Need for Speed Most Wanted Demo
+HKR,"PSTAPOptimize\Need for Speed Most Wanted Demo",Text,%REG_SZ%,"Need for Speed"
+HKR,"PSTAPOptimize\Need for Speed Most Wanted Demo",Class,%REG_SZ%,"GameFrame"
+HKR,"PSTAPOptimize\Need for Speed Most Wanted Demo",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Need for Speed Most Wanted Demo",FocusClass,%REG_SZ%,""
+HKR,"PSTAPOptimize\Need for Speed Most Wanted Demo",FileName,%REG_SZ%,"speedDemo.exe"
+HKR,"PSTAPOptimize\Need for Speed Most Wanted Demo",Option,%REG_BINARY%,\
+    00,01,01,00,00,00,00,00,\
+    01,00,01,00,00,00,00,00,\
+    00,00,00,00
+HKR,"PSTAPOptimize\Need for Speed Most Wanted Demo",Scroll,%REG_BINARY%,\
+    78,78,78,78,58,28,18,10,\
+    0C,08,02,02,58,28,18,10,\
+    0C,08,02,02,01,02,05,07,\
+    0A,11,4B,4B,0A,50,00,05,\
+    5A,00
+HKR,"PSTAPOptimize\Need for Speed Most Wanted Demo",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Nitro pro
+HKR,"PSTAPOptimize\Nitro pro",Text,%REG_SZ%,"Nitro Pro 9"
+HKR,"PSTAPOptimize\Nitro pro",Class,%REG_SZ%,"Afx:00120000:8:00010003:00000000:009B046F"
+HKR,"PSTAPOptimize\Nitro pro",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Nitro pro",FocusClass,%REG_SZ%,"AfxFrameOrView100u"
+HKR,"PSTAPOptimize\Nitro pro",FileName,%REG_SZ%,"NitroPDF.exe"
+HKR,"PSTAPOptimize\Nitro pro",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,01,\
+    00,00,01,00,00,00,00,00,\
+    00,00,00,00
+HKR,"PSTAPOptimize\Nitro pro",Scroll,%REG_BINARY%,\
+    01,04,01,40,58,28,18,10,\
+    0C,08,02,02,58,28,18,10,\
+    0C,08,02,02,01,02,05,07,\
+    0A,11,4B,4B,0A,50,00,05,\
+    5A,00
+HKR,"PSTAPOptimize\Nitro pro",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Nitro Reader3
+HKR,"PSTAPOptimize\Nitro Reader3",Text,%REG_SZ%,""
+HKR,"PSTAPOptimize\Nitro Reader3",Class,%REG_SZ%,"Afx:01150000:8:00010003:00000000:003E04F3"
+HKR,"PSTAPOptimize\Nitro Reader3",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Nitro Reader3",FocusClass,%REG_SZ%,"AfxFrameOrView100u"
+HKR,"PSTAPOptimize\Nitro Reader3",FileName,%REG_SZ%,"NitroPDFReader.exe"
+HKR,"PSTAPOptimize\Nitro Reader3",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,01,\
+    00,00,01,00,00,00,00,00,\
+    00,00,00,00,00
+HKR,"PSTAPOptimize\Nitro Reader3",Scroll,%REG_BINARY%,\
+    01,04,01,40,58,28,18,10,\
+    0C,08,02,02,58,28,18,10,\
+    0C,08,02,02,01,02,05,07,\
+    0A,11,4B,4B,01,50,06,05,\
+    5A,00
+HKR,"PSTAPOptimize\Nitro Reader3",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Nitrop~2
+HKR,"PSTAPOptimize\Nitrop~2",Text,%REG_SZ%,""
+HKR,"PSTAPOptimize\Nitrop~2",Class,%REG_SZ%,"Afx:01150000:8:00010003:00000000:003E04F3"
+HKR,"PSTAPOptimize\Nitrop~2",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Nitrop~2",FocusClass,%REG_SZ%,"AfxFrameOrView100u"
+HKR,"PSTAPOptimize\Nitrop~2",FileName,%REG_SZ%,"Nitrop~2.exe"
+HKR,"PSTAPOptimize\Nitrop~2",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,01,\
+    00,00,01,00,00,00,00,00,\
+    00,00,00,00,00
+HKR,"PSTAPOptimize\Nitrop~2",Scroll,%REG_BINARY%,\
+    01,04,01,40,58,28,18,10,\
+    0C,08,02,02,58,28,18,10,\
+    0C,08,02,02,01,02,05,07,\
+    0A,11,4B,4B,0A,50,00,05,\
+    5A,00
+HKR,"PSTAPOptimize\Nitrop~2",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Normal Desktop
+HKR,"PSTAPOptimize\Normal Desktop",Text,%REG_SZ%,"Program Manager"
+HKR,"PSTAPOptimize\Normal Desktop",Class,%REG_SZ%,"Progman"
+HKR,"PSTAPOptimize\Normal Desktop",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Normal Desktop",FocusClass,%REG_SZ%,""
+HKR,"PSTAPOptimize\Normal Desktop",FileName,%REG_SZ%,"explorer.exe"
+HKR,"PSTAPOptimize\Normal Desktop",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,00,\
+    00,00,01,00,00,00,00,00,\
+    00,00,00,00
+HKR,"PSTAPOptimize\Normal Desktop",Scroll,%REG_BINARY%,\
+    01,10,01,78,58,28,18,10,\
+    0C,08,02,02,58,28,18,10,\
+    0C,08,02,02,01,02,05,07,\
+    0A,11,4B,4B,0A,50,00,05,\
+    5A,00
+HKR,"PSTAPOptimize\Normal Desktop",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Notepad
+HKR,"PSTAPOptimize\Notepad",Text,%REG_SZ%,"Notepad"
+HKR,"PSTAPOptimize\Notepad",Class,%REG_SZ%,"Notepad"
+HKR,"PSTAPOptimize\Notepad",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Notepad",FocusClass,%REG_SZ%,""
+HKR,"PSTAPOptimize\Notepad",FileName,%REG_SZ%,"notepad.exe"
+HKR,"PSTAPOptimize\Notepad",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,01,\
+    00,00,01,00,00,00,00,00,\
+    00,00,00,00
+HKR,"PSTAPOptimize\Notepad",Scroll,%REG_BINARY%,\
+    03,01,04,01,58,28,17,0F,\
+    0B,07,02,02,58,28,18,10,\
+    0C,08,02,02,01,02,05,07,\
+    0A,11,4B,4B,0A,50,00,05,\
+    5A,00
+HKR,"PSTAPOptimize\Notepad",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Opera Browser
+HKR,"PSTAPOptimize\Opera Browser",Text,%REG_SZ%,"Opera"
+HKR,"PSTAPOptimize\Opera Browser",Class,%REG_SZ%,"OpWindow"
+HKR,"PSTAPOptimize\Opera Browser",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Opera Browser",FocusClass,%REG_SZ%,""
+HKR,"PSTAPOptimize\Opera Browser",FileName,%REG_SZ%,"opera.exe"
+HKR,"PSTAPOptimize\Opera Browser",Option,%REG_BINARY%,\
+    01,00,00,00,01,00,00,01,\
+    00,00,01,00,00,00,00,00,\
+    00,00,00,00
+HKR,"PSTAPOptimize\Opera Browser",Scroll,%REG_BINARY%,\
+    78,78,78,78,58,28,18,10,\
+    0C,08,02,02,58,28,18,10,\
+    0C,08,02,02,01,02,05,07,\
+    0A,11,4B,4B,0A,50,00,05,\
+    5A,00
+HKR,"PSTAPOptimize\Opera Browser",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Outlook-Calender 2007/2010
+HKR,"PSTAPOptimize\Outlook-Calender 2007/2010",Text,%REG_SZ%,""
+HKR,"PSTAPOptimize\Outlook-Calender 2007/2010",Class,%REG_SZ%,"rctrl_renwnd32"
+HKR,"PSTAPOptimize\Outlook-Calender 2007/2010",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Outlook-Calender 2007/2010",FocusClass,%REG_SZ%,"AfxWndW"
+HKR,"PSTAPOptimize\Outlook-Calender 2007/2010",FileName,%REG_SZ%,"OUTLOOK.EXE"
+HKR,"PSTAPOptimize\Outlook-Calender 2007/2010",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,01,\
+    00,00,01,00,00,00,00,00,\
+    00,00,00,00
+HKR,"PSTAPOptimize\Outlook-Calender 2007/2010",Scroll,%REG_BINARY%,\
+    01,04,01,40,D9,C8,AD,A5,\
+    92,8F,84,79,58,28,18,10,\
+    0C,08,02,02,01,02,05,07,\
+    0A,11,4B,4B,0A,50,00,05,\
+    5A,00
+HKR,"PSTAPOptimize\Outlook-Calender 2007/2010",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Outlook-DayView 2013
+HKR,"PSTAPOptimize\Outlook-DayView 2013",Text,%REG_SZ%,""
+HKR,"PSTAPOptimize\Outlook-DayView 2013",Class,%REG_SZ%,"rctrl_renwnd32"
+HKR,"PSTAPOptimize\Outlook-DayView 2013",FocusText,%REG_SZ%,"Day View"
+HKR,"PSTAPOptimize\Outlook-DayView 2013",FocusClass,%REG_SZ%,"DayViewWnd"
+HKR,"PSTAPOptimize\Outlook-DayView 2013",FileName,%REG_SZ%,"OUTLOOK.EXE"
+HKR,"PSTAPOptimize\Outlook-DayView 2013",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,01,\
+    00,00,01,00,00,00,00,00,\
+    00,00,00,00
+HKR,"PSTAPOptimize\Outlook-DayView 2013",Scroll,%REG_BINARY%,\
+    01,01,01,40,D9,C8,AD,A5,\
+    92,8F,84,79,58,28,18,10,\
+    0C,08,02,02,01,02,05,07,\
+    0A,11,4B,4B,0A,50,00,05,\
+    5A,00
+HKR,"PSTAPOptimize\Outlook-DayView 2013",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Outlook-WeekView 2013
+HKR,"PSTAPOptimize\Outlook-WeekView 2013",Text,%REG_SZ%,""
+HKR,"PSTAPOptimize\Outlook-WeekView 2013",Class,%REG_SZ%,"rctrl_renwnd32"
+HKR,"PSTAPOptimize\Outlook-WeekView 2013",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Outlook-WeekView 2013",FocusClass,%REG_SZ%,"WeekViewWnd"
+HKR,"PSTAPOptimize\Outlook-WeekView 2013",FileName,%REG_SZ%,"OUTLOOK.EXE"
+HKR,"PSTAPOptimize\Outlook-WeekView 2013",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,01,\
+    00,00,01,00,00,00,00,00,\
+    00,00,00,00
+HKR,"PSTAPOptimize\Outlook-WeekView 2013",Scroll,%REG_BINARY%,\
+    01,01,01,40,94,8A,76,71,\
+    66,6C,6C,63,58,28,18,10,\
+    0C,08,02,02,01,02,05,07,\
+    0A,11,4B,4B,0A,50,00,05,\
+    5A,00
+HKR,"PSTAPOptimize\Outlook-WeekView 2013",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Outlook_mail_page 2007
+HKR,"PSTAPOptimize\Outlook_mail_page 2007",Text,%REG_SZ%,""
+HKR,"PSTAPOptimize\Outlook_mail_page 2007",Class,%REG_SZ%,"rctrl_renwnd32"
+HKR,"PSTAPOptimize\Outlook_mail_page 2007",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Outlook_mail_page 2007",FocusClass,%REG_SZ%,"_WwG"
+HKR,"PSTAPOptimize\Outlook_mail_page 2007",FileName,%REG_SZ%,"OUTLOOK.EXE"
+HKR,"PSTAPOptimize\Outlook_mail_page 2007",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,01,\
+    00,00,01,00,00,00,00,00,\
+    00,00,00,00
+HKR,"PSTAPOptimize\Outlook_mail_page 2007",Scroll,%REG_BINARY%,\
+    06,01,01,20,B3,A2,8F,84,\
+    84,7F,81,84,71,4D,3A,35,\
+    2F,32,32,32,01,02,05,07,\
+    0A,11,4B,4B,0A,50,00,05,\
+    5A,00
+HKR,"PSTAPOptimize\Outlook_mail_page 2007",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Outlook_mail_page 2010
+HKR,"PSTAPOptimize\Outlook_mail_page 2010",Text,%REG_SZ%,""
+HKR,"PSTAPOptimize\Outlook_mail_page 2010",Class,%REG_SZ%,"rctrl_renwnd32"
+HKR,"PSTAPOptimize\Outlook_mail_page 2010",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Outlook_mail_page 2010",FocusClass,%REG_SZ%,"_WwG"
+HKR,"PSTAPOptimize\Outlook_mail_page 2010",FileName,%REG_SZ%,"OUTLOOK.EXE"
+HKR,"PSTAPOptimize\Outlook_mail_page 2010",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,01,\
+    00,00,01,00,00,00,00,00,\
+    00,00,00,00
+HKR,"PSTAPOptimize\Outlook_mail_page 2010",Scroll,%REG_BINARY%,\
+    06,01,01,20,B3,A2,8F,84,\
+    84,7F,81,84,71,4D,3A,35,\
+    2F,32,32,32,01,02,05,07,\
+    0A,11,4B,4B,0A,50,00,05,\
+    5A,00
+HKR,"PSTAPOptimize\Outlook_mail_page 2010",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Outlook_mail_page 2013
+HKR,"PSTAPOptimize\Outlook_mail_page 2013",Text,%REG_SZ%,""
+HKR,"PSTAPOptimize\Outlook_mail_page 2013",Class,%REG_SZ%,"rctrl_renwnd32"
+HKR,"PSTAPOptimize\Outlook_mail_page 2013",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Outlook_mail_page 2013",FocusClass,%REG_SZ%,"_WwG"
+HKR,"PSTAPOptimize\Outlook_mail_page 2013",FileName,%REG_SZ%,"OUTLOOK.EXE"
+HKR,"PSTAPOptimize\Outlook_mail_page 2013",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,01,\
+    00,00,01,00,00,00,00,00,\
+    00,00,00,00
+HKR,"PSTAPOptimize\Outlook_mail_page 2013",Scroll,%REG_BINARY%,\
+    01,01,01,20,1E,19,14,0F,\
+    0A,0A,05,05,71,4D,3A,35,\
+    2F,32,32,32,01,02,05,07,\
+    0A,11,4B,4B,0A,50,00,05,\
+    5A,00
+HKR,"PSTAPOptimize\Outlook_mail_page 2013",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; PC Settings
+HKR,"PSTAPOptimize\PC Settings",Text,%REG_SZ%,"PC settings"
+HKR,"PSTAPOptimize\PC Settings",Class,%REG_SZ%,"Windows.UI.Core.CoreWindow"
+HKR,"PSTAPOptimize\PC Settings",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\PC Settings",FocusClass,%REG_SZ%,"Windows.UI.Core.CoreWindow"
+HKR,"PSTAPOptimize\PC Settings",FileName,%REG_SZ%,"SystemSettings.exe"
+HKR,"PSTAPOptimize\PC Settings",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,01,\
+    00,00,01,00,00,00,00,00,\
+    00,00,00,00,00
+HKR,"PSTAPOptimize\PC Settings",Scroll,%REG_BINARY%,\
+    03,01,03,01,58,28,18,10,\
+    0C,08,02,02,58,28,18,10,\
+    0C,08,02,02,01,02,05,07,\
+    0A,11,4B,4B,0A,50,00,05,\
+    5A,00
+HKR,"PSTAPOptimize\PC Settings",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Safari
+HKR,"PSTAPOptimize\Safari",Text,%REG_SZ%,""
+HKR,"PSTAPOptimize\Safari",Class,%REG_SZ%,"{1C03B488-D53B-4a81-97F8-754559640193}"
+HKR,"PSTAPOptimize\Safari",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Safari",FocusClass,%REG_SZ%,""
+HKR,"PSTAPOptimize\Safari",FileName,%REG_SZ%,"Safari.exe"
+HKR,"PSTAPOptimize\Safari",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,01,\
+    00,00,01,00,00,00,00,00,\
+    00,00,00,00,00
+HKR,"PSTAPOptimize\Safari",Scroll,%REG_BINARY%,\
+    08,01,01,04,1E,1C,19,19,\
+    0F,0A,07,06,14,0F,0C,09,\
+    07,05,03,02,01,02,05,07,\
+    0A,11,4B,4B,02,5D,02,02,\
+    5D,02
+HKR,"PSTAPOptimize\Safari",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; ShellTrayWnd
+HKR,"PSTAPOptimize\ShellTrayWnd",Text,%REG_SZ%,""
+HKR,"PSTAPOptimize\ShellTrayWnd",Class,%REG_SZ%,"Shell_TrayWnd"
+HKR,"PSTAPOptimize\ShellTrayWnd",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\ShellTrayWnd",FocusClass,%REG_SZ%,""
+HKR,"PSTAPOptimize\ShellTrayWnd",FileName,%REG_SZ%,"explorer.exe"
+HKR,"PSTAPOptimize\ShellTrayWnd",Option,%REG_BINARY%,\
+    00,00,01,00,00,00,00,00,\
+    00,00,01,00,00,00,00,00,\
+    00,00,00,00
+HKR,"PSTAPOptimize\ShellTrayWnd",Scroll,%REG_BINARY%,\
+    78,78,78,78,58,28,18,10,\
+    0C,08,02,02,58,28,18,10,\
+    0C,08,02,02,01,02,05,07,\
+    0A,11,4B,4B,0A,50,00,05,\
+    5A,00
+HKR,"PSTAPOptimize\ShellTrayWnd",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Sticky Note
+HKR,"PSTAPOptimize\Sticky Note",Text,%REG_SZ%,"Sticky Note"
+HKR,"PSTAPOptimize\Sticky Note",Class,%REG_SZ%,"Sticky_Notes_Note_Window"
+HKR,"PSTAPOptimize\Sticky Note",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Sticky Note",FocusClass,%REG_SZ%,""
+HKR,"PSTAPOptimize\Sticky Note",FileName,%REG_SZ%,"StikyNot.exe"
+HKR,"PSTAPOptimize\Sticky Note",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,01,\
+    00,00,01,00,00,00,00,00,\
+    00,00,00,00,00
+HKR,"PSTAPOptimize\Sticky Note",Scroll,%REG_BINARY%,\
+    01,02,01,40,5B,2F,1F,13,\
+    0E,08,02,02,5A,33,1F,12,\
+    0E,0A,07,09,01,02,05,07,\
+    0A,11,4B,4B,0A,50,00,05,\
+    5A,00
+HKR,"PSTAPOptimize\Sticky Note",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Task Manger
+HKR,"PSTAPOptimize\Task Manger",Text,%REG_SZ%,"Task Manger"
+HKR,"PSTAPOptimize\Task Manger",Class,%REG_SZ%,"TaskManagerWindow"
+HKR,"PSTAPOptimize\Task Manger",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Task Manger",FocusClass,%REG_SZ%,""
+HKR,"PSTAPOptimize\Task Manger",FileName,%REG_SZ%,"Taskmgr.exe"
+HKR,"PSTAPOptimize\Task Manger",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,01,\
+    00,00,01,00,00,00,00,00,\
+    00,00,00,00
+HKR,"PSTAPOptimize\Task Manger",Scroll,%REG_BINARY%,\
+    01,01,01,09,58,28,18,10,\
+    0C,08,02,02,58,28,18,10,\
+    0C,08,02,02,01,02,05,07,\
+    0A,11,4B,4B,0A,50,00,05,\
+    5A,00
+HKR,"PSTAPOptimize\Task Manger",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Vista Photo Gallery
+HKR,"PSTAPOptimize\Vista Photo Gallery",Text,%REG_SZ%,""
+HKR,"PSTAPOptimize\Vista Photo Gallery",Class,%REG_SZ%,"CPreviewWnd"
+HKR,"PSTAPOptimize\Vista Photo Gallery",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Vista Photo Gallery",FocusClass,%REG_SZ%,""
+HKR,"PSTAPOptimize\Vista Photo Gallery",FileName,%REG_SZ%,"explorer.exe"
+HKR,"PSTAPOptimize\Vista Photo Gallery",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,00,\
+    00,00,01,00,00,00,00,00,\
+    00,00,00,00
+HKR,"PSTAPOptimize\Vista Photo Gallery",Scroll,%REG_BINARY%,\
+    78,78,78,78,58,28,18,10,\
+    0C,08,02,02,58,28,18,10,\
+    0C,08,02,02,01,02,05,07,\
+    0A,11,4B,4B,0A,50,00,05,\
+    5A,00
+HKR,"PSTAPOptimize\Vista Photo Gallery",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Vista Photo Gallery (Photo_Lightweight_Viewer WLXPhotoGallery)
+HKR,"PSTAPOptimize\Vista Photo Gallery (Photo_Lightweight_Viewer WLXPhotoGallery)",Text,%REG_SZ%,""
+HKR,"PSTAPOptimize\Vista Photo Gallery (Photo_Lightweight_Viewer WLXPhotoGallery)",Class,%REG_SZ%,"Photo_Lightweight_Viewer"
+HKR,"PSTAPOptimize\Vista Photo Gallery (Photo_Lightweight_Viewer WLXPhotoGallery)",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Vista Photo Gallery (Photo_Lightweight_Viewer WLXPhotoGallery)",FocusClass,%REG_SZ%,""
+HKR,"PSTAPOptimize\Vista Photo Gallery (Photo_Lightweight_Viewer WLXPhotoGallery)",FileName,%REG_SZ%,"WLXPhotoGallery.exe"
+HKR,"PSTAPOptimize\Vista Photo Gallery (Photo_Lightweight_Viewer WLXPhotoGallery)",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,00,\
+    00,00,01,00,00,00,00,00,\
+    00,00,00,00
+HKR,"PSTAPOptimize\Vista Photo Gallery (Photo_Lightweight_Viewer WLXPhotoGallery)",Scroll,%REG_BINARY%,\
+    78,78,78,78,58,28,18,10,\
+    0C,08,02,02,58,28,18,10,\
+    0C,08,02,02,01,02,05,07,\
+    0A,11,4B,4B,0A,50,00,05,\
+    5A,00
+HKR,"PSTAPOptimize\Vista Photo Gallery (Photo_Lightweight_Viewer WLXPhotoGallery)",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Vista Photo Gallery (Photo_Lightweight_Viewer)
+HKR,"PSTAPOptimize\Vista Photo Gallery (Photo_Lightweight_Viewer)",Text,%REG_SZ%,""
+HKR,"PSTAPOptimize\Vista Photo Gallery (Photo_Lightweight_Viewer)",Class,%REG_SZ%,"Photo_Lightweight_Viewer"
+HKR,"PSTAPOptimize\Vista Photo Gallery (Photo_Lightweight_Viewer)",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Vista Photo Gallery (Photo_Lightweight_Viewer)",FocusClass,%REG_SZ%,""
+HKR,"PSTAPOptimize\Vista Photo Gallery (Photo_Lightweight_Viewer)",FileName,%REG_SZ%,"explorer.exe"
+HKR,"PSTAPOptimize\Vista Photo Gallery (Photo_Lightweight_Viewer)",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,00,\
+    00,00,01,00,00,00,00,00,\
+    00,00,00,00
+HKR,"PSTAPOptimize\Vista Photo Gallery (Photo_Lightweight_Viewer)",Scroll,%REG_BINARY%,\
+    78,78,78,78,58,28,18,10,\
+    0C,08,02,02,58,28,18,10,\
+    0C,08,02,02,01,02,05,07,\
+    0A,11,4B,4B,0A,50,00,05,\
+    5A,00
+HKR,"PSTAPOptimize\Vista Photo Gallery (Photo_Lightweight_Viewer)",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Vista Photo Gallery (Windows_Photo_Library_MainWnd)
+HKR,"PSTAPOptimize\Vista Photo Gallery (Windows_Photo_Library_MainWnd)",Text,%REG_SZ%,""
+HKR,"PSTAPOptimize\Vista Photo Gallery (Windows_Photo_Library_MainWnd)",Class,%REG_SZ%,"Windows_Photo_Library_MainWnd"
+HKR,"PSTAPOptimize\Vista Photo Gallery (Windows_Photo_Library_MainWnd)",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Vista Photo Gallery (Windows_Photo_Library_MainWnd)",FocusClass,%REG_SZ%,""
+HKR,"PSTAPOptimize\Vista Photo Gallery (Windows_Photo_Library_MainWnd)",FileName,%REG_SZ%,"WindowsPhotoGallery.exe"
+HKR,"PSTAPOptimize\Vista Photo Gallery (Windows_Photo_Library_MainWnd)",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,00,\
+    00,00,01,00,00,00,00,00,\
+    00,00,00,00
+HKR,"PSTAPOptimize\Vista Photo Gallery (Windows_Photo_Library_MainWnd)",Scroll,%REG_BINARY%,\
+    78,78,78,78,58,28,18,10,\
+    0C,08,02,02,58,28,18,10,\
+    0C,08,02,02,01,02,05,07,\
+    0A,11,4B,4B,0A,50,00,05,\
+    5A,00
+HKR,"PSTAPOptimize\Vista Photo Gallery (Windows_Photo_Library_MainWnd)",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Win10 ApplicationFrameWindow
+HKR,"PSTAPOptimize\Win10 ApplicationFrameWindow",Text,%REG_SZ%,""
+HKR,"PSTAPOptimize\Win10 ApplicationFrameWindow",Class,%REG_SZ%,"ApplicationFrameWindow"
+HKR,"PSTAPOptimize\Win10 ApplicationFrameWindow",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Win10 ApplicationFrameWindow",FocusClass,%REG_SZ%,""
+HKR,"PSTAPOptimize\Win10 ApplicationFrameWindow",FileName,%REG_SZ%,"ApplicationFrameHost.exe"
+HKR,"PSTAPOptimize\Win10 ApplicationFrameWindow",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,01,\
+    00,00,01,00,00,00,00,00,\
+    00,00,00,00,00
+HKR,"PSTAPOptimize\Win10 ApplicationFrameWindow",Scroll,%REG_BINARY%,\
+    04,01,04,01,28,19,14,0F,\
+    0C,0A,08,06,28,19,14,0F,\
+    0C,0A,08,06,02,05,14,1E,\
+    32,4B,78,96,02,5A,01,02,\
+    5A,01
+HKR,"PSTAPOptimize\Win10 ApplicationFrameWindow",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Win10 Broker
+HKR,"PSTAPOptimize\Win10 Broker",Text,%REG_SZ%,"Switch to a Microsoft account on this PC"
+HKR,"PSTAPOptimize\Win10 Broker",Class,%REG_SZ%,"Shell_Dialog"
+HKR,"PSTAPOptimize\Win10 Broker",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Win10 Broker",FocusClass,%REG_SZ%,""
+HKR,"PSTAPOptimize\Win10 Broker",FileName,%REG_SZ%,"UserAccountBroker.exe"
+HKR,"PSTAPOptimize\Win10 Broker",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,01,\
+    00,00,01,00,00,00,00,00,\
+    00,00,00,00,00
+HKR,"PSTAPOptimize\Win10 Broker",Scroll,%REG_BINARY%,\
+    03,01,03,01,28,19,14,0F,\
+    0C,0A,08,06,28,19,14,0F,\
+    0C,0A,08,06,02,05,14,1E,\
+    32,4B,78,96,02,5A,01,02,\
+    5A,01
+HKR,"PSTAPOptimize\Win10 Broker",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Win10 Maps
+HKR,"PSTAPOptimize\Win10 Maps",Text,%REG_SZ%,"Maps"
+HKR,"PSTAPOptimize\Win10 Maps",Class,%REG_SZ%,"ApplicationFrameWindow"
+HKR,"PSTAPOptimize\Win10 Maps",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Win10 Maps",FocusClass,%REG_SZ%,""
+HKR,"PSTAPOptimize\Win10 Maps",FileName,%REG_SZ%,"Maps.Windows.exe"
+HKR,"PSTAPOptimize\Win10 Maps",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,01,\
+    00,00,01,00,00,00,00,00,\
+    00,00,00,00,00
+HKR,"PSTAPOptimize\Win10 Maps",Scroll,%REG_BINARY%,\
+    04,01,01,08,5F,50,41,32,\
+    28,1E,19,14,58,28,18,10,\
+    0C,08,02,02,02,05,14,1E,\
+    32,4B,78,96,00,5A,01,05,\
+    5A,00
+HKR,"PSTAPOptimize\Win10 Maps",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Win10 Maps 2
+HKR,"PSTAPOptimize\Win10 Maps 2",Text,%REG_SZ%,"Maps"
+HKR,"PSTAPOptimize\Win10 Maps 2",Class,%REG_SZ%,"ApplicationFrameWindow"
+HKR,"PSTAPOptimize\Win10 Maps 2",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Win10 Maps 2",FocusClass,%REG_SZ%,""
+HKR,"PSTAPOptimize\Win10 Maps 2",FileName,%REG_SZ%,"Maps.exe"
+HKR,"PSTAPOptimize\Win10 Maps 2",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,01,\
+    00,00,01,00,00,00,00,00,\
+    00,00,00,00,00
+HKR,"PSTAPOptimize\Win10 Maps 2",Scroll,%REG_BINARY%,\
+    04,01,04,01,5F,50,41,32,\
+    28,1E,19,14,58,28,18,10,\
+    0C,08,02,02,02,05,14,1E,\
+    32,4B,78,96,00,5A,01,05,\
+    5A,00
+HKR,"PSTAPOptimize\Win10 Maps 2",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B		
+
+; Win10 Money
+HKR,"PSTAPOptimize\Win10 Money",Text,%REG_SZ%,"Money"
+HKR,"PSTAPOptimize\Win10 Money",Class,%REG_SZ%,"ApplicationFrameWindow"
+HKR,"PSTAPOptimize\Win10 Money",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Win10 Money",FocusClass,%REG_SZ%,""
+HKR,"PSTAPOptimize\Win10 Money",FileName,%REG_SZ%,"Microsoft.Msn.Money.exe"
+HKR,"PSTAPOptimize\Win10 Money",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,01,\
+    00,00,01,00,00,00,00,00,\
+    00,00,00,00,00
+HKR,"PSTAPOptimize\Win10 Money",Scroll,%REG_BINARY%,\
+    04,01,04,01,5F,50,41,32,\
+    28,1E,19,14,58,28,18,10,\
+    0C,08,02,02,02,05,14,1E,\
+    32,4B,78,96,00,5A,01,05,\
+    5A,00
+HKR,"PSTAPOptimize\Win10 Money",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Win10 News
+HKR,"PSTAPOptimize\Win10 News",Text,%REG_SZ%,"News"
+HKR,"PSTAPOptimize\Win10 News",Class,%REG_SZ%,"ApplicationFrameWindow"
+HKR,"PSTAPOptimize\Win10 News",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Win10 News",FocusClass,%REG_SZ%,""
+HKR,"PSTAPOptimize\Win10 News",FileName,%REG_SZ%,"Microsoft.Msn.News.exe"
+HKR,"PSTAPOptimize\Win10 News",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,01,\
+    00,00,01,00,00,00,00,00,\
+    00,00,00,00,00
+HKR,"PSTAPOptimize\Win10 News",Scroll,%REG_BINARY%,\
+    04,01,04,01,5F,50,41,32,\
+    28,1E,19,14,58,28,18,10,\
+    0C,08,02,02,02,05,14,1E,\
+    32,4B,78,96,00,5A,01,05,\
+    5A,00
+HKR,"PSTAPOptimize\Win10 News",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Win10 Photo Gallery (Windows_Photo_Library_MainWnd)
+HKR,"PSTAPOptimize\Win10 Photo Gallery (Windows_Photo_Library_MainWnd)",Text,%REG_SZ%,""
+HKR,"PSTAPOptimize\Win10 Photo Gallery (Windows_Photo_Library_MainWnd)",Class,%REG_SZ%,"Photo_Lightweight_Viewer"
+HKR,"PSTAPOptimize\Win10 Photo Gallery (Windows_Photo_Library_MainWnd)",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Win10 Photo Gallery (Windows_Photo_Library_MainWnd)",FocusClass,%REG_SZ%,"Photos_PhotoCanvas"
+HKR,"PSTAPOptimize\Win10 Photo Gallery (Windows_Photo_Library_MainWnd)",FileName,%REG_SZ%,"dllhost.exe"
+HKR,"PSTAPOptimize\Win10 Photo Gallery (Windows_Photo_Library_MainWnd)",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,00,\
+    00,00,01,00,00,00,00,00,\
+    00,00,00,00
+HKR,"PSTAPOptimize\Win10 Photo Gallery (Windows_Photo_Library_MainWnd)",Scroll,%REG_BINARY%,\
+    78,78,78,78,58,28,18,10,\
+    0C,08,02,02,58,28,18,10,\
+    0C,08,02,02,01,02,05,07,\
+    0A,11,4B,4B,0A,50,00,05,\
+    5A,00
+HKR,"PSTAPOptimize\Win10 Photo Gallery (Windows_Photo_Library_MainWnd)",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Win10 Photos 
+HKR,"PSTAPOptimize\Win10 Photos ",Text,%REG_SZ%,"Photos"
+HKR,"PSTAPOptimize\Win10 Photos ",Class,%REG_SZ%,"ApplicationFrameWindow"
+HKR,"PSTAPOptimize\Win10 Photos ",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Win10 Photos ",FocusClass,%REG_SZ%,""
+HKR,"PSTAPOptimize\Win10 Photos ",FileName,%REG_SZ%,"Microsoft.Photos.exe"
+HKR,"PSTAPOptimize\Win10 Photos ",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,01,\
+    00,00,01,00,00,00,00,00,\
+    01,00,00,00,00
+HKR,"PSTAPOptimize\Win10 Photos ",Scroll,%REG_BINARY%,\
+    01,10,01,10,58,28,18,10,\
+    0C,08,02,02,FF,FF,FF,FF,\
+    FF,FF,FC,FF,01,02,05,07,\
+    0A,11,4B,4B,0A,50,00,05,\
+    5A,00
+HKR,"PSTAPOptimize\Win10 Photos ",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Win10 Search
+HKR,"PSTAPOptimize\Win10 Search",Text,%REG_SZ%,"Search"
+HKR,"PSTAPOptimize\Win10 Search",Class,%REG_SZ%,"Windows.UI.Core.CoreWindow"
+HKR,"PSTAPOptimize\Win10 Search",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Win10 Search",FocusClass,%REG_SZ%,""
+HKR,"PSTAPOptimize\Win10 Search",FileName,%REG_SZ%,"searchui.exe"
+HKR,"PSTAPOptimize\Win10 Search",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,01,\
+    00,00,01,00,00,00,00,00,\
+    00,00,00,00,00
+HKR,"PSTAPOptimize\Win10 Search",Scroll,%REG_BINARY%,\
+    03,01,03,01,28,19,14,0F,\
+    0C,0A,08,06,28,19,14,0F,\
+    0C,0A,08,06,02,05,14,1E,\
+    32,4B,78,96,02,5A,01,02,\
+    5A,01
+HKR,"PSTAPOptimize\Win10 Search",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Win10 Shell Experience Host
+HKR,"PSTAPOptimize\Win10 Shell Experience Host",Text,%REG_SZ%,"Windows Shell Experience Host"
+HKR,"PSTAPOptimize\Win10 Shell Experience Host",Class,%REG_SZ%,"Windows.UI.Core.CoreWindow"
+HKR,"PSTAPOptimize\Win10 Shell Experience Host",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Win10 Shell Experience Host",FocusClass,%REG_SZ%,""
+HKR,"PSTAPOptimize\Win10 Shell Experience Host",FileName,%REG_SZ%,"shellexperiencehost.exe"
+HKR,"PSTAPOptimize\Win10 Shell Experience Host",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,01,\
+    00,00,01,00,00,00,00,00,\
+    00,00,00,00,00
+HKR,"PSTAPOptimize\Win10 Shell Experience Host",Scroll,%REG_BINARY%,\
+    03,01,03,01,28,19,14,0F,\
+    0C,0A,08,06,28,19,14,0F,\
+    0C,0A,08,06,02,05,14,1E,\
+    32,4B,78,96,02,5A,01,02,\
+    5A,01
+HKR,"PSTAPOptimize\Win10 Shell Experience Host",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Win10 Solitaire Collection
+HKR,"PSTAPOptimize\Win10 Solitaire Collection",Text,%REG_SZ%,"Solitaire Collection"
+HKR,"PSTAPOptimize\Win10 Solitaire Collection",Class,%REG_SZ%,"ApplicationFrameWindow"
+HKR,"PSTAPOptimize\Win10 Solitaire Collection",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Win10 Solitaire Collection",FocusClass,%REG_SZ%,""
+HKR,"PSTAPOptimize\Win10 Solitaire Collection",FileName,%REG_SZ%,"Solitaire.exe"
+HKR,"PSTAPOptimize\Win10 Solitaire Collection",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,01,\
+    00,00,01,00,00,00,00,00,\
+    00,00,00,00,00
+HKR,"PSTAPOptimize\Win10 Solitaire Collection",Scroll,%REG_BINARY%,\
+    04,01,04,01,58,28,18,10,\
+    0C,08,02,02,58,28,18,10,\
+    0C,08,02,02,01,02,05,07,\
+    0A,11,4B,4B,0A,50,00,05,\
+    5A,00
+HKR,"PSTAPOptimize\Win10 Solitaire Collection",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Win10 Sport
+HKR,"PSTAPOptimize\Win10 Sport",Text,%REG_SZ%,"Sport"
+HKR,"PSTAPOptimize\Win10 Sport",Class,%REG_SZ%,"ApplicationFrameWindow"
+HKR,"PSTAPOptimize\Win10 Sport",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Win10 Sport",FocusClass,%REG_SZ%,""
+HKR,"PSTAPOptimize\Win10 Sport",FileName,%REG_SZ%,"Microsoft.Msn.Sports.exe"
+HKR,"PSTAPOptimize\Win10 Sport",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,01,\
+    00,00,01,00,00,00,00,00,\
+    00,00,00,00,00
+HKR,"PSTAPOptimize\Win10 Sport",Scroll,%REG_BINARY%,\
+    04,01,04,01,5F,50,41,32,\
+    28,1E,19,14,58,28,18,10,\
+    0C,08,02,02,02,05,14,1E,\
+    32,4B,78,96,00,5A,01,05,\
+    5A,00
+HKR,"PSTAPOptimize\Win10 Sport",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Win10 Store
+HKR,"PSTAPOptimize\Win10 Store",Text,%REG_SZ%,"Store"
+HKR,"PSTAPOptimize\Win10 Store",Class,%REG_SZ%,"ApplicationFrameWindow"
+HKR,"PSTAPOptimize\Win10 Store",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Win10 Store",FocusClass,%REG_SZ%,""
+HKR,"PSTAPOptimize\Win10 Store",FileName,%REG_SZ%,"WinStore.Mobile.exe"
+HKR,"PSTAPOptimize\Win10 Store",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,01,\
+    00,00,01,00,00,00,00,00,\
+    00,00,00,00,00
+HKR,"PSTAPOptimize\Win10 Store",Scroll,%REG_BINARY%,\
+    04,01,04,01,58,28,18,10,\
+    0C,08,02,02,58,28,18,10,\
+    0C,08,02,02,01,02,05,07,\
+    0A,11,4B,4B,0A,50,00,05,\
+    5A,00
+HKR,"PSTAPOptimize\Win10 Store",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Win10 Store 2
+HKR,"PSTAPOptimize\Win10 Store 2",Text,%REG_SZ%,"Store"
+HKR,"PSTAPOptimize\Win10 Store 2",Class,%REG_SZ%,"ApplicationFrameWindow"
+HKR,"PSTAPOptimize\Win10 Store 2",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Win10 Store 2",FocusClass,%REG_SZ%,""
+HKR,"PSTAPOptimize\Win10 Store 2",FileName,%REG_SZ%,"WinStore.APP.exe"
+HKR,"PSTAPOptimize\Win10 Store 2",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,01,\
+    00,00,01,00,00,00,00,00,\
+    00,00,00,00,00
+HKR,"PSTAPOptimize\Win10 Store 2",Scroll,%REG_BINARY%,\
+    04,01,04,01,58,28,18,10,\
+    0C,08,02,02,58,28,18,10,\
+    0C,08,02,02,01,02,05,07,\
+    0A,11,4B,4B,0A,50,00,05,\
+    5A,00
+HKR,"PSTAPOptimize\Win10 Store 2",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B	
+
+; Win10 Weather
+HKR,"PSTAPOptimize\Win10 Weather",Text,%REG_SZ%,"Weather"
+HKR,"PSTAPOptimize\Win10 Weather",Class,%REG_SZ%,"ApplicationFrameWindow"
+HKR,"PSTAPOptimize\Win10 Weather",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Win10 Weather",FocusClass,%REG_SZ%,""
+HKR,"PSTAPOptimize\Win10 Weather",FileName,%REG_SZ%,"Microsoft.Msn.Weather.exe"
+HKR,"PSTAPOptimize\Win10 Weather",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,01,\
+    00,00,01,00,00,00,00,00,\
+    00,00,00,00,00
+HKR,"PSTAPOptimize\Win10 Weather",Scroll,%REG_BINARY%,\
+    06,01,06,01,5F,50,41,32,\
+    28,1E,19,14,58,28,18,10,\
+    0C,08,02,02,02,05,14,1E,\
+    32,4B,78,96,00,5A,01,05,\
+    5A,00
+HKR,"PSTAPOptimize\Win10 Weather",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Win8.1 Metro Camera
+HKR,"PSTAPOptimize\Win8.1 Metro Camera",Text,%REG_SZ%,"Camera"
+HKR,"PSTAPOptimize\Win8.1 Metro Camera",Class,%REG_SZ%,"Windows.UI.Core.CoreWindow"
+HKR,"PSTAPOptimize\Win8.1 Metro Camera",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Win8.1 Metro Camera",FocusClass,%REG_SZ%,""
+HKR,"PSTAPOptimize\Win8.1 Metro Camera",FileName,%REG_SZ%,"Camera.exe"
+HKR,"PSTAPOptimize\Win8.1 Metro Camera",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,01,\
+    00,01,01,00,00,00,00,00,\
+    01,00,00,00
+HKR,"PSTAPOptimize\Win8.1 Metro Camera",Scroll,%REG_BINARY%,\
+    01,10,01,10,28,19,14,0F,\
+    0A,07,05,04,28,19,14,0F,\
+    0A,07,05,04,02,05,0A,14,\
+    32,4B,78,96,00,5A,01,00,\
+    5A,01
+HKR,"PSTAPOptimize\Win8.1 Metro Camera",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Win8.1 Metro Photo
+HKR,"PSTAPOptimize\Win8.1 Metro Photo",Text,%REG_SZ%,"Photos"
+HKR,"PSTAPOptimize\Win8.1 Metro Photo",Class,%REG_SZ%,"Windows.UI.Core.CoreWindow"
+HKR,"PSTAPOptimize\Win8.1 Metro Photo",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Win8.1 Metro Photo",FocusClass,%REG_SZ%,""
+HKR,"PSTAPOptimize\Win8.1 Metro Photo",FileName,%REG_SZ%,"PhotosApp.exe"
+HKR,"PSTAPOptimize\Win8.1 Metro Photo",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,01,\
+    00,01,01,00,00,00,00,00,\
+    01,00,00,00,00
+HKR,"PSTAPOptimize\Win8.1 Metro Photo",Scroll,%REG_BINARY%,\
+    01,10,01,10,28,19,14,0F,\
+    0A,07,05,04,28,19,14,0F,\
+    0A,07,05,04,02,05,0A,14,\
+    32,4B,78,96,00,5A,01,00,\
+    5A,01
+HKR,"PSTAPOptimize\Win8.1 Metro Photo",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Windows Explorer
+HKR,"PSTAPOptimize\Windows Explorer",Text,%REG_SZ%,""
+HKR,"PSTAPOptimize\Windows Explorer",Class,%REG_SZ%,"CabinetWClass"
+HKR,"PSTAPOptimize\Windows Explorer",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Windows Explorer",FocusClass,%REG_SZ%,""
+HKR,"PSTAPOptimize\Windows Explorer",FileName,%REG_SZ%,"explorer.exe"
+HKR,"PSTAPOptimize\Windows Explorer",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,01,\
+    00,00,01,00,00,00,00,00,\
+    00,00,00,00
+HKR,"PSTAPOptimize\Windows Explorer",Scroll,%REG_BINARY%,\
+    02,01,06,01,64,54,4C,44,\
+    40,3C,38,34,D3,C5,B5,A2,\
+    9A,8F,81,76,02,0A,1E,3C,\
+    5A,78,A0,C8,05,5F,00,05,\
+    5D,00
+HKR,"PSTAPOptimize\Windows Explorer",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Windows Features
+HKR,"PSTAPOptimize\Windows Features",Text,%REG_SZ%,""
+HKR,"PSTAPOptimize\Windows Features",Class,%REG_SZ%,"NativeHWNDHost"
+HKR,"PSTAPOptimize\Windows Features",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Windows Features",FocusClass,%REG_SZ%,""
+HKR,"PSTAPOptimize\Windows Features",FileName,%REG_SZ%,"OptionalFeatures.exe"
+HKR,"PSTAPOptimize\Windows Features",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,01,\
+    00,00,01,00,00,00,00,00,\
+    00,00,00,00
+HKR,"PSTAPOptimize\Windows Features",Scroll,%REG_BINARY%,\
+    08,01,01,01,58,28,18,10,\
+    0C,08,02,02,58,28,18,10,\
+    0C,08,02,02,01,02,05,07,\
+    0A,11,4B,4B,0A,50,00,05,\
+    5A,00
+HKR,"PSTAPOptimize\Windows Features",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Windows Internet Explorer
+HKR,"PSTAPOptimize\Windows Internet Explorer",Text,%REG_SZ%,"Windows Internet Explorer"
+HKR,"PSTAPOptimize\Windows Internet Explorer",Class,%REG_SZ%,"IEFrame"
+HKR,"PSTAPOptimize\Windows Internet Explorer",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Windows Internet Explorer",FocusClass,%REG_SZ%,""
+HKR,"PSTAPOptimize\Windows Internet Explorer",FileName,%REG_SZ%,"iexplore.exe"
+HKR,"PSTAPOptimize\Windows Internet Explorer",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,01,\
+    00,00,01,00,00,00,00,00,\
+    00,00,00,00,00
+HKR,"PSTAPOptimize\Windows Internet Explorer",Scroll,%REG_BINARY%,\
+    01,01,01,01,B8,A2,92,8A,\
+    79,6C,66,5B,74,56,40,2F,\
+    22,1C,14,0F,02,0A,1E,3C,\
+    5A,78,A0,C8,04,5D,00,00,\
+    5D,02
+HKR,"PSTAPOptimize\Windows Internet Explorer",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Windows Photo Viewer
+HKR,"PSTAPOptimize\Windows Photo Viewer",Text,%REG_SZ%,"Windows Photo Viewer"
+HKR,"PSTAPOptimize\Windows Photo Viewer",Class,%REG_SZ%,"Photo_Lightweight_Viewer"
+HKR,"PSTAPOptimize\Windows Photo Viewer",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Windows Photo Viewer",FocusClass,%REG_SZ%,""
+HKR,"PSTAPOptimize\Windows Photo Viewer",FileName,%REG_SZ%,"dllhost.exe"
+HKR,"PSTAPOptimize\Windows Photo Viewer",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,00,\
+    00,00,01,00,00,00,00,00,\
+    00,00,00,00
+HKR,"PSTAPOptimize\Windows Photo Viewer",Scroll,%REG_BINARY%,\
+    01,40,78,78,58,28,18,10,\
+    0C,08,02,02,58,28,18,10,\
+    0C,08,02,02,01,02,05,07,\
+    0A,11,4B,4B,0A,50,00,05,\
+    5A,00
+HKR,"PSTAPOptimize\Windows Photo Viewer",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Windows Task Manger
+HKR,"PSTAPOptimize\Windows Task Manger",Text,%REG_SZ%,"Windows Task Manager"
+HKR,"PSTAPOptimize\Windows Task Manger",Class,%REG_SZ%,"#32770"
+HKR,"PSTAPOptimize\Windows Task Manger",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Windows Task Manger",FocusClass,%REG_SZ%,""
+HKR,"PSTAPOptimize\Windows Task Manger",FileName,%REG_SZ%,"taskmgr.exe"
+HKR,"PSTAPOptimize\Windows Task Manger",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,01,\
+    00,00,01,00,00,00,00,00,\
+    00,00,00,00
+HKR,"PSTAPOptimize\Windows Task Manger",Scroll,%REG_BINARY%,\
+    01,01,01,09,58,28,18,10,\
+    0C,08,02,02,58,28,18,10,\
+    0C,08,02,02,01,02,05,07,\
+    0A,11,4B,4B,0A,50,00,05,\
+    5A,00
+HKR,"PSTAPOptimize\Windows Task Manger",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; WordPadClass
+HKR,"PSTAPOptimize\WordPadClass",Text,%REG_SZ%,""
+HKR,"PSTAPOptimize\WordPadClass",Class,%REG_SZ%,"WordPadClass"
+HKR,"PSTAPOptimize\WordPadClass",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\WordPadClass",FocusClass,%REG_SZ%,"RICHEDIT50W"
+HKR,"PSTAPOptimize\WordPadClass",FileName,%REG_SZ%,"wordpad.exe"
+HKR,"PSTAPOptimize\WordPadClass",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,01,\
+    00,00,01,00,00,00,00,00,\
+    00,00,00,00,00
+HKR,"PSTAPOptimize\WordPadClass",Scroll,%REG_BINARY%,\
+    01,01,01,04,C8,BB,AA,A2,\
+    9D,94,8A,76,23,20,1D,1B,\
+    19,17,15,14,02,0A,1E,3C,\
+    5A,78,96,C8,05,60,00,03,\
+    5A,00
+HKR,"PSTAPOptimize\WordPadClass",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+; Xbox LIVE Games
+HKR,"PSTAPOptimize\Xbox LIVE Games",Text,%REG_SZ%,"Xbox LIVE Games"
+HKR,"PSTAPOptimize\Xbox LIVE Games",Class,%REG_SZ%,"Windows.UI.Core.CoreWindow"
+HKR,"PSTAPOptimize\Xbox LIVE Games",FocusText,%REG_SZ%,""
+HKR,"PSTAPOptimize\Xbox LIVE Games",FocusClass,%REG_SZ%,""
+HKR,"PSTAPOptimize\Xbox LIVE Games",FileName,%REG_SZ%,"WWAHost.exe"
+HKR,"PSTAPOptimize\Xbox LIVE Games",Option,%REG_BINARY%,\
+    00,00,00,00,00,00,00,00,\
+    00,01,01,00,00,00,00,00,\
+    00,00,00,00
+HKR,"PSTAPOptimize\Xbox LIVE Games",Scroll,%REG_BINARY%,\
+    01,02,01,02,58,28,18,10,\
+    0C,08,02,02,58,28,18,10,\
+    0C,08,02,02,01,02,05,07,\
+    0A,11,4B,4B,0A,50,00,05,\
+    5A,00
+HKR,"PSTAPOptimize\Xbox LIVE Games",Zoom,%REG_BINARY%,\
+    58,28,18,10,0C,08,02,02,\
+    58,28,18,10,0C,08,02,02,\
+    01,02,05,07,0A,11,4B,4B
+
+
+;----------------------------------------------------------------------------
+; TrackPoint's Sensitivity Parameter
+[EPD_ELAN_STVParameter.AddReg]
+HKR,STV_Parameter,LoadParameterFromRegistry,%REG_DWORD%,1
+HKR,STV_Parameter,STV_Parameter_1,%REG_DWORD%,0x44
+HKR,STV_Parameter,STV_Parameter_2,%REG_DWORD%,0x53
+HKR,STV_Parameter,STV_Parameter_3,%REG_DWORD%,0x5D
+HKR,STV_Parameter,STV_Parameter_4,%REG_DWORD%,0x67
+HKR,STV_Parameter,STV_Parameter_5,%REG_DWORD%,0x75
+HKR,STV_Parameter,STV_Parameter_6,%REG_DWORD%,0x80
+HKR,STV_Parameter,STV_Parameter_7,%REG_DWORD%,0x90
+HKR,STV_Parameter,STV_Parameter_8,%REG_DWORD%,0xA1
+HKR,STV_Parameter,STV_Parameter_9,%REG_DWORD%,0xB7
+HKR,STV_Parameter,STV_Parameter_10,%REG_DWORD%,0xC6
+HKR,STV_Parameter,STV_Parameter_11,%REG_DWORD%,0xDA
+
+[EPD_SYNA_STVParameter.AddReg]
+HKR,STV_Parameter,LoadParameterFromRegistry,%REG_DWORD%,1
+HKR,STV_Parameter,STV_Parameter_1,%REG_DWORD%,0x7A
+HKR,STV_Parameter,STV_Parameter_2,%REG_DWORD%,0x7E
+HKR,STV_Parameter,STV_Parameter_3,%REG_DWORD%,0x81
+HKR,STV_Parameter,STV_Parameter_4,%REG_DWORD%,0x84
+HKR,STV_Parameter,STV_Parameter_5,%REG_DWORD%,0x86
+HKR,STV_Parameter,STV_Parameter_6,%REG_DWORD%,0x88
+HKR,STV_Parameter,STV_Parameter_7,%REG_DWORD%,0x98
+HKR,STV_Parameter,STV_Parameter_8,%REG_DWORD%,0xA6
+HKR,STV_Parameter,STV_Parameter_9,%REG_DWORD%,0xB6
+HKR,STV_Parameter,STV_Parameter_10,%REG_DWORD%,0xC8
+HKR,STV_Parameter,STV_Parameter_11,%REG_DWORD%,0xDC
+
+[EPD_JYTN_STVParameter.AddReg]
+HKR,STV_Parameter,LoadParameterFromRegistry,%REG_DWORD%,1
+HKR,STV_Parameter,SensitivityBarIncreasesinOrder,%REG_DWORD%,0
+HKR,STV_Parameter,STV_Parameter_1,%REG_DWORD%,0x44
+HKR,STV_Parameter,STV_Parameter_2,%REG_DWORD%,0x53
+HKR,STV_Parameter,STV_Parameter_3,%REG_DWORD%,0x5D
+HKR,STV_Parameter,STV_Parameter_4,%REG_DWORD%,0x67
+HKR,STV_Parameter,STV_Parameter_5,%REG_DWORD%,0x75
+HKR,STV_Parameter,STV_Parameter_6,%REG_DWORD%,0x80
+HKR,STV_Parameter,STV_Parameter_7,%REG_DWORD%,0x90
+HKR,STV_Parameter,STV_Parameter_8,%REG_DWORD%,0xA1
+HKR,STV_Parameter,STV_Parameter_9,%REG_DWORD%,0xB7
+HKR,STV_Parameter,STV_Parameter_10,%REG_DWORD%,0xC6
+HKR,STV_Parameter,STV_Parameter_11,%REG_DWORD%,0xDA
+
+;----------------------------------------------------------------------------
+; String Table
+;----------------------------------------------------------------------------
+[Strings]
+Publisher 		= "ELAN Microelectronic Corp."
+ELANHIDDeviceDesc = "TrackPoint Device"
+DiskName  		= "ETDWare Driver Disk"
+VenderName		= "ELAN"
+HKLMRootPath 	= "System\CurrentControlSet\Control"
+ServiceRoot 	= "System\CurrentControlSet\Control"
+
+; Registry Type
+REG_EXPAND_SZ	= 0x00020000 
+REG_DWORD		= 0x00010001 
+REG_MULTI_SZ	= 0x00010000
+REG_BINARY		= 0x00000001
+REG_SZ			= 0x00000000
+
+; Drag and Drop Kind
+TAP_AGAIN_TO_RELEASE		= 0
+RELEASE_AFTER_TIME_DELAY	= 1
+RELEASE_AFTER_FINGER_LIFT	= 2
+
+; Edge Motion
+ALWAYS				= 0
+ONLY_WHEN_DRAGGING	= 1
+
+; Slow Motion
+SHIFT_KEY		= 0
+CTRL_KEY		= 1
+ALT_KEY			= 2
+
+; SwipePage Kind (Page Up / Down)
+SWIPE_PAGE_TWO_FINGER	= 1
+SWIPE_PAGE_THREE_FINGER	= 2
+
+; Mag Kind
+MAG_TWO_FINGER		= 1
+MAG_THREE_FINGER	= 2
+
+; PointStick Middle Button Function Type
+PST_MB_NONE		= 0
+PST_MB_SCROLL	= 1
+
+; PointStick Scroll Function Type
+PST_SCROLL_STANDARD	= 0
+PST_SCROLL_SMOOTH	= 1
+PST_SCROLL_AUTOSELECT	= 2
+
+; SmartPad Function Type
+CLICK_SELECT	= 0
+CONTEXT_MENU	= 1
+MIDDLEBUTTON	= 2
+INTERNET_BACK	= 3
+INTERNET_FORWORD	= 4
+MAXIMIZE		= 5
+MINIMIZE		= 6
+NONE			= 7
+PAGE_DOWN		= 8
+PAGE_UP			= 9
+RUN_FILE		= 10
+SCROLL_DOWN		= 11
+SCROLL_LEFT		= 12
+SCROLL_RIGHT	= 13
+SCROLL_UP		= 14
+START_MENU		= 15
+ZOOMOUT			= 16
+ZOOMIN			= 17
+CLOSE_WINDOW		= 18
+RETURN_TO_DESKTOP	= 19
+MY_FAVORITE		= 20
+MY_COMPUTER		= 21
+NORMAL_SWITCH_WINDOWS	= 22
+AERO_SWITCH_WINDOWS	= 23
+START_SLIDE_SHOW	= 24
+STOP_SLIDE_SHOW		= 25
+WINDOWS_SEARCH		= 26
+DOUBLE_CLICK_BUTTON	= 27
+LOCK_COMPUTER		= 28
+TURN_OFF_SCREEN		= 29
+2FINGER_CONTINE_SCROLL	= 30
+1FINGER_CONTINE_SCROLL	= 31
+ASUS_SWITCH_WINDOW_WAY	= 32
+RETURN_BEFORE_WINDOWS	= 33
+INTERLLIGENT_TOUCHPAD_UP 		= 34  
+INTERLLIGENT_TOUCHPAD_DOWN 		= 35  
+INTERLLIGENT_TOUCHPAD_THERRFINGER_CLICK = 36
+IDEALIFE_UP			= 37
+IDEALIFE_DOWN		= 38
+MULTI_SELECT		= 39
+ACER_RING			= 40
+RETURN_TO_METRO_DESKTOP = 41
+
+SWIPE_PAGE_UP		= 0x0300
+SWIPE_PAGE_DOWN		= 0x0301
+
+WIN8_EDGE_SWIPE_UP		= 0x0801
+WIN8_EDGE_SWIPE_DOWN	= 0x0802
+WIN8_EDGE_SWIPE_LEFT	= 0x0803
+WIN8_EDGE_SWIPE_RIGHT	= 0x0804
+
+WIN10_CORTANA = 2561
+WIN10_NOTIFICATION_CENTER = 2562
+WIN10_NORMAL_SWITCH_WINDOW = 2563
+WIN10_NORMAL_SWITCH_WINDOW_LEFT = 2564
+WIN10_NORMAL_SWITCH_WINDOW_RIGHT = 2565
+WIN10_NORMAL_SWITCH_WINDOW_UP = 2566
+WIN10_NORMAL_SWITCH_WINDOW_DOWN = 2567
+WIN10_NORMAL_SWITCH_WINDOW_RELEASE = 2568
+WIN10_TASK_WINDOW = 2569
+WIN10_TASK_WINDOW_LEFT = 2570
+WIN10_TASK_WINDOW_RIGHT = 2571
+WIN10_TASK_WINDOW_RELEASE = 2572
+WIN10_TASK_WINDOW_ESCAPE = 2573
+
+DriverDate		= "08/22/2025"
+DriverVersion	= "37.21.9.2"
+DriverBit		= "ARM64"
+DriverVersionExtend	= "WHQL"        ; Beta or WHQL

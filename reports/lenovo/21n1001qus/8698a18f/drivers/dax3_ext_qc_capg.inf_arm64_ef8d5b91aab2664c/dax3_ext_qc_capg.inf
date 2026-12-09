@@ -1,0 +1,49 @@
+;===================================================================
+; Dolby DAX driver package
+; Copyright (c)2023, Dolby Laboratories, INC.
+;===================================================================
+[Version]
+Signature   = "$Windows NT$"
+Class       = Extension
+ClassGuid   = {e2f84ce7-8efa-411c-aa69-97454ca4cb57}
+Provider    = %ManufacturerName%
+ExtensionId = {7A405380-701A-4545-B971-EDE87FEDC067}
+CatalogFile = dax3_ext_qc_capg.cat
+DriverVer   = 05/05/2024,9.506.344.18
+PnpLockdown = 1
+
+[Manufacturer]
+%ManufacturerName% = DeviceExtensions,NTARM64.10.0...16299
+
+[DeviceExtensions.NTARM64.10.0...16299]
+; %Device.ExtensionDesc% = DeviceExtension_Install,
+%Device.ExtensionDesc% = DeviceExtension_Install,COMPUTER\{513976f8-3f51-5b42-9ae0-931ce23c5f38}
+%Device.ExtensionDesc% = DeviceExtension_Install,COMPUTER\{8c602147-5363-5374-859e-8b7fe2d4d3ce}
+
+[DeviceExtension_Install.NT]
+AddReg = DaxExtFolder_AddReg
+CopyFiles = DolbyAPO_CopyFiles
+
+[DeviceExtension_Install.NT.Components]
+AddComponent = DolbyAPO_DAX3APOSVC,, DolbyAPO_ComponentInstall_DAX3APOSVC
+
+[DolbyAPO_ComponentInstall_DAX3APOSVC]
+ComponentIds = VEN_DOLBY&PID_DAX3APOSVC  ; Matches with SWC\VEN_DOLBY&PID_DAX3APOSVC
+
+[DaxExtFolder_AddReg]
+HKR, , DaxExtFolder,         ,%13%
+
+[SourceDisksNames]
+222="APO Installation Disk",,,
+
+[SourceDisksFiles]
+
+[DestinationDirs]
+DolbyAPO_CopyFiles = 13
+
+[DolbyAPO_CopyFiles]
+
+[Strings]
+ManufacturerName 	= "Dolby"
+Device.ExtensionDesc = "Dolby Device Extension"
+DeviceName = "Dolby"
