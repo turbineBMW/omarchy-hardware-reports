@@ -1,0 +1,123 @@
+;/*++
+;
+;Copyright (c) 2021-2025  Wistron Corporation.
+;
+;Module Name:
+;    WstAcpi.inf
+;
+;Abstract:
+;    INF file for installing the WMI for ACPI Bridge Device
+;
+;
+;--*/
+
+[Version]
+Signature="$WINDOWS NT$"
+Class=System
+ClassGuid={4d36e97d-e325-11ce-bfc1-08002be10318} 
+Provider=%ManufacturerName%
+CatalogFile=WstAcpi.cat
+DriverVer = 12/16/2025,18.17.64.226
+PnpLockdown=1
+
+[DestinationDirs]
+DefaultDestDir = 13
+WstAcpi_Device_CoInstaller_CopyFiles = 11
+
+; ================= Class section =====================
+
+;[ClassInstall32]
+;Addreg=SampleClassReg
+;
+;[SampleClassReg]
+;HKR,,,0,%ClassName%
+;HKR,,Icon,,-5
+
+[SourceDisksNames]
+1 = %DiskName%,,,""
+
+[SourceDisksFiles]
+WstAcpi.sys  = 1,,
+WstAcpiSrv.exe = 1
+;
+
+
+;*****************************************
+; Install Section
+;*****************************************
+
+[Manufacturer]
+%ManufacturerName%=Standard,NTARM64.10.0...22621
+
+[Standard.NTARM64.10.0...22621]
+%WstAcpi.DeviceDesc%=WstAcpi_Device, ACPI\WIS0A00 
+
+[WstAcpi_Device.NT]
+CopyFiles=Drivers_Dir
+
+[Drivers_Dir]
+WstAcpi.sys
+WstAcpiSrv.exe
+
+;-------------- Service installation
+[WstAcpi_Device.NT.Services]
+AddService = WstAcpi,%SPSVCINST_ASSOCSERVICE%, WstAcpi_Service_Inst
+AddService = WstAcpiSrv, 0x00000800, WstAcpiSrv_ServiceIntall
+
+; -------------- WstAcpi driver install sections
+[WstAcpi_Service_Inst]
+DisplayName    = %WstAcpi.SVCDESC%
+ServiceType    = 1               ; SERVICE_KERNEL_DRIVER
+StartType      = 3               ; SERVICE_DEMAND_START
+ErrorControl   = 1               ; SERVICE_ERROR_NORMAL
+ServiceBinary  = %13%\WstAcpi.sys
+
+[WstAcpiSrv_ServiceIntall]
+DisplayName    = %UserSvcDisplayName%
+Descripton     = %UserSvcDescription%
+ServiceType    = 0x00000010
+StartType      = %SERVICE_AUTO_START%
+ErrorControl   = %SERVICE_ERROR_NORMAL%
+ServiceBinary  = %13%\WstAcpiSrv.exe
+
+;
+;--- WstAcpi_Device Coinstaller installation ------
+;
+
+[WstAcpi_Device.NT.CoInstallers]
+AddReg=WstAcpi_Device_CoInstaller_AddReg
+CopyFiles=WstAcpi_Device_CoInstaller_CopyFiles
+
+[WstAcpi_Device_CoInstaller_AddReg]
+;
+
+
+[WstAcpi_Device_CoInstaller_CopyFiles]
+;
+
+
+[WstAcpi_Device.NT.Wdf]
+KmdfService =  WstAcpi, WstAcpi_wdfsect
+
+[WstAcpi_wdfsect]
+KmdfLibraryVersion = 1.25
+
+[Strings]
+SPSVCINST_ASSOCSERVICE= 0x00000002
+ManufacturerName="Wistron Corporation" 
+ClassName="System" 
+DiskName = "WstAcpi Installation Disk"
+WstAcpi.DeviceDesc = "WMI for ACPI Bridge Device"
+WstAcpi.SVCDESC = "WstAcpi Service"
+UserSvcDisplayName = "WstAcpiSrv"
+UserSvcDescription = "WstAcpiSrv Service"
+SERVICE_BOOT_START      = 0x0 
+SERVICE_SYSTEM_START    = 0x1 
+SERVICE_AUTO_START      = 0x2 
+SERVICE_DEMAND_START    = 0x3 
+SERVICE_DISABLED        = 0x4 
+
+SERVICE_ERROR_IGNORE    = 0x0 
+SERVICE_ERROR_NORMAL    = 0x1 
+SERVICE_ERROR_SEVERE    = 0x2 
+SERVICE_ERROR_CRITICAL  = 0x3

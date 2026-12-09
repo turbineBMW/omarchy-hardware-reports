@@ -1,0 +1,58 @@
+;============================================================================ 
+; Installation file (.inf) for Windows 10/11.
+;
+; All Rights Reserved, Copyright(C) ELAN Microelectronics Corp. 2003-2025
+;============================================================================
+
+[Version]
+Signature = "$Windows NT$"
+Class = SoftwareComponent
+ClassGuid = {5c4c3332-344d-483c-8739-259e934c9cc8}
+Provider = %ProviderName%
+CatalogFile = ETD_component.cat
+DriverVer=08/22/2025, 37.21.9.2
+PnpLockdown=1
+
+[Manufacturer]
+%VenderName% = Elan,NTarm64.10.0...15063
+
+[Elan.NTarm64.10.0...15063]
+%DeviceName% 		= ETD_PST_Inst, SWC\VID_ETD&SID0008	;
+
+;----------------------------------------------------------------------------
+; SourceDisks Sections
+;----------------------------------------------------------------------------
+
+;----------------------------------------------------------------------------
+; Common File Copy and Registry Operations
+;----------------------------------------------------------------------------
+
+;----------------------------------------------------------------------------
+; Install Sections
+;----------------------------------------------------------------------------
+
+;----------------------------------------------------------------------------
+[ETD_PST_Inst.NT]
+
+[ETD_PST_Inst.NT.Services]
+AddService = , 0x00000002
+
+[ETD_PST_Inst.NT.Software]
+AddSoftware = TrackPoint,,ETDComponent_TrackpointAppInstall_Win10
+;---------------------------------------------------------------------------
+;windows app install-section
+;---------------------------------------------------------------------------
+[ETDComponent_TrackpointAppInstall_Win10]
+
+SoftwareType = 2
+SoftwareID=pfn://ELANMicroelectronicsCorpo.TrackPoint_stws0m115j6hg
+
+;----------------------------------------------------------------------------
+; String Table
+;----------------------------------------------------------------------------
+
+[Strings]
+VenderName = "ELAN"
+ProviderName = "ELAN Input Device"
+DeviceName = "TrackPoint Component"
+

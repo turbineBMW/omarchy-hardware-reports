@@ -1,0 +1,49 @@
+[Version]
+Signature   = "$WINDOWS NT$"
+Provider    = %Provider%
+Class       = Firmware
+ClassGuid   = {f2e7dd72-6468-4e36-b6f1-6488f42c1b52}
+DriverVer   = 09/12/2024,1.33.0.0
+CatalogFile = N42ET59W.cat
+PnpLockdown = 1
+
+[TargetComputers]
+{8c602147-5363-5374-859e-8b7fe2d4d3ce}
+{513976f8-3f51-5b42-9ae0-931ce23c5f38}
+
+[Manufacturer]
+%MfgName% = Firmware,ntarm64
+[Firmware.ntarm64]
+%FirmwareDesc% = Firmware_Install,UEFI\RES_{57f92a58-2eac-4c42-8b57-03949979140a}
+[Firmware_Install.NT]
+CopyFiles = Firmware_CopyFiles
+
+[Firmware_CopyFiles]
+N42ET59W.Cap
+
+[Firmware_Install.NT.Hw]
+AddReg = Firmware_AddReg
+
+[Firmware_AddReg]
+HKR,,FirmwareId,,{57f92a58-2eac-4c42-8b57-03949979140a}
+HKR,,FirmwareVersion,%REG_DWORD%,0x0D450133
+HKR,,FirmwareFilename,,{57f92a58-2eac-4c42-8b57-03949979140a}\N42ET59W.Cap
+
+[SourceDisksNames]
+1 = %DiskName%
+
+[SourceDisksFiles]
+N42ET59W.Cap = 1
+
+[DestinationDirs]
+DefaultDestDir = %DIRID_WINDOWS%,Firmware\{57f92a58-2eac-4c42-8b57-03949979140a}
+
+[Strings]
+; localizable
+Provider     = "Lenovo Ltd."
+MfgName      = "Lenovo Ltd."
+FirmwareDesc = "ThinkPad T14s Gen 6 System Firmware Version 1.33"
+DiskName     = "Firmware Update"
+; non-localizable
+DIRID_WINDOWS = 10
+REG_DWORD     = 0x00010001
