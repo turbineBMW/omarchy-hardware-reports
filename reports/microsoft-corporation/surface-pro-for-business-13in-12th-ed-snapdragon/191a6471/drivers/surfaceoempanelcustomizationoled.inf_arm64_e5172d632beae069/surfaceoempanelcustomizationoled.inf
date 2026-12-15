@@ -1,0 +1,92 @@
+[Version]
+Signature="$Windows NT$"
+Class=Extension
+ClassGuid={e2f84ce7-8efa-411c-aa69-97454ca4cb57}
+Provider=%ManufacturerName%
+CatalogFile=SurfaceOemPanelCustomizationOled.cat
+ExtensionId = {A3F1D9C8-4D2E-45F1-9B8D-1C44E9AFA6F2}                  
+DriverVer = 03/06/2026,0.0.59.0
+PnpLockdown=1
+
+[Manufacturer]
+%ManufacturerName%=SurfaceOemPanelCustomizationOled,NTARM64.10.0...22621
+
+[SourceDisksNames]
+1 = %DiskName%,,,""
+
+[SourceDisksFiles]
+SurfacesRGB.icm = 1
+SurfaceVivid.icm = 1
+SurfaceHDR.icm = 1
+PQConfig.dv = 1
+DisplayCalibrationConfig.bin = 1
+DisplayCalibrationMeasurements.bin = 1
+
+[DestinationDirs]
+;23 == Windows\system32\spool\drivers\color
+;13 == driverstore
+ProfilesCopy=23
+CalibrationCopy=13
+
+[SurfaceOemPanelCustomizationOled.NTARM64.10.0...22621]
+%DeviceName%=SurfaceOemPanelCustomizationOled_Install, Monitor\SDC41B2 ; OLED Panel
+%DeviceName%=SurfaceOemPanelCustomizationOled_Install, Monitor\SDC423A ; OLED Panel
+%DeviceName%=SurfaceOemPanelCustomizationOled_Install, Monitor\SDC4241 ; OLED Panel
+
+; =================== Monitor\SDC41B2 ==============================
+; =================== Monitor\SDC423A ==============================
+; =================== Monitor\SDC4241 ==============================
+
+[SurfaceOemPanelCustomizationOled_Install.NT]
+DelReg = DEL_CURRENT_REG
+CopyFiles=ProfilesCopy, CalibrationCopy
+AddReg=SurfaceOemPanelCustomizationOled_Install_NT_AddReg
+
+[SurfaceOemPanelCustomizationOled_Install.NT.Components]
+AddComponent = Vision_SoftwareComponent,, Vision_SoftwareComponent_Inst
+
+[SurfaceOemPanelCustomizationOled_Install_NT_AddReg]
+HKR,,ICMProfile,0x00010000,"SurfacesRGB.icm"
+HKR,,ICMProfile,0x00010008,"SurfaceVivid.icm"
+HKR,,ICMProfileAC,0x00010000,"SurfaceHDR.icm"
+HKR,,MicrosoftApprovedAcmSupport,%REG_DWORD%,1
+HKR,,EnableIntegratedPanelHdrByDefault,%REG_DWORD%,0
+HKR,,EnableBoostRefreshRateByDefault,%REG_DWORD%,1
+HKR,,CalibrationConfigTypicalBlobFile, REG_EXPAND_SZ, "%13%\DisplayCalibrationConfig.bin"
+HKR,,CalibrationMeasurementTypicalBlobFile, REG_EXPAND_SZ, "%13%\DisplayCalibrationMeasurements.bin"
+HKLM,"SYSTEM\CurrentControlSet\Control\GraphicsDrivers","DMSSOverride",0x00010001,1
+HKLM,"SYSTEM\CurrentControlSet\Control\GraphicsDrivers","BufferDelayMs",0x00010001,500
+; HDR certification GUIDs below: DOLBYVISION_LOWLATENCY, DISPLAYHDR_11_600, DOLBYVISION_GENERIC, DISPLAYHDR_12_600
+HKR,,DisplayHdrLevel,0x00010008,6363AA90-A651-4154-A9E1-2D765C08E68F, 7134A821-9254-4AF4-9973-95B3FCF720CC, 4DDABBE3-5BC1-4F5C-9AA8-D611BC96F6ED, 81FB67D4-F5CE-472B-8132-FE18529A1D5D
+
+[SurfaceOemPanelCustomizationOled_Install.HW]
+;
+
+; =================== Common ==================================
+[Vision_SoftwareComponent_Inst]
+ComponentIDs = VEN_DOLBY&PID_HSA_DolbyVisionExt
+
+[DEL_CURRENT_REG]
+HKR,,ICMProfile
+
+[ProfilesCopy]
+SurfacesRGB.icm
+SurfaceVivid.icm
+SurfaceHDR.icm
+PQConfig.dv
+
+[CalibrationCopy]
+DisplayCalibrationConfig.bin
+DisplayCalibrationMeasurements.bin
+
+; =================== Generic ==================================
+
+[Strings]
+ManufacturerName="Surface"
+DeviceName="Surface Panel"
+DiskName="Surface Panel Driver Customization Installation Disk"
+REG_EXPAND_SZ          = 0x00020000
+REG_DWORD              = 0x00010001
+REG_MULTI_SZ           = 0x00010000
+REG_BINARY             = 0x00000001
+REG_SZ                 = 0x00000000
