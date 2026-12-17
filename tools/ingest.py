@@ -13,6 +13,8 @@ import io
 import json
 import re
 import sys
+import time
+import urllib.error
 import urllib.request
 import zipfile
 from pathlib import Path
@@ -57,8 +59,15 @@ def download(body):
     if len(set(urls)) > 1:
         raise Rejected("more than one zip is attached; attach only the report")
     request = urllib.request.Request(urls[0], headers={"User-Agent": "omarchy-hardware-reports"})
-    with urllib.request.urlopen(request, timeout=60) as response:
-        data = response.read(MAX_ZIP + 1)
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(request, timeout=60) as response:
+                data = response.read(MAX_ZIP + 1)
+            break
+        except urllib.error.HTTPError as e:
+            if e.code < 500 or attempt == 2:
+                raise
+            time.sleep(2 ** attempt)
     if len(data) > MAX_ZIP:
         raise Rejected("the zip is larger than a report can be")
     return data
