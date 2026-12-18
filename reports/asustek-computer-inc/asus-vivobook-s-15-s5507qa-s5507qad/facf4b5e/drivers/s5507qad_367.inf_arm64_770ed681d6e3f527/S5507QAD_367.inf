@@ -1,0 +1,55 @@
+[Version]
+Signature   = "$WINDOWS NT$"
+Provider    = %Provider%
+Class       = Firmware
+ClassGuid   = {f2e7dd72-6468-4e36-b6f1-6488f42c1b52}
+DriverVer   = 08/08/2025,10.1.2.367
+CatalogFile = S5507QAD_367.cat
+PnpLockdown = 1
+
+[Manufacturer]
+%MfgName% = Firmware,NTarm64.10.0...17134
+; Prior to Windows 10, version 1803, the above should instead be:
+; %MfgName% = Firmware,NTarm64
+
+[Firmware.NTarm64.10.0...17134]
+; Prior to Windows 10, version 1803, the above should instead be:
+; [Firmware.NTarm64]
+%FirmwareDesc% = Firmware_Install,UEFI\RES_{05cd2c3f-53cc-5239-94db-f7a00903ac1d}
+
+[Firmware_Install.NT]
+CopyFiles = Firmware_CopyFiles
+
+[Firmware_CopyFiles]
+S5507QAD.367
+
+[Firmware_Install.NT.Hw]
+AddReg = Firmware_AddReg
+
+[Firmware_AddReg]
+HKR,,FirmwareId,,{05cd2c3f-53cc-5239-94db-f7a00903ac1d}
+HKR,,FirmwareVersion,%REG_DWORD%,0x00000367
+HKR,,FirmwareFilename,,%13%\S5507QAD.367
+; Prior to Windows 10, version 1803, the above should instead be:
+; HKR,,FirmwareFilename,,{05cd2c3f-53cc-5239-94db-f7a00903ac1d}\S5507QAD.367
+
+[SourceDisksNames]
+1 = %DiskName%
+
+[SourceDisksFiles]
+S5507QAD.367 = 1
+
+[DestinationDirs]
+DefaultDestDir = 13
+; Prior to Windows 10, version 1803, the above should be:
+; DefaultDestDir = 10,Firmware\{05cd2c3f-53cc-5239-94db-f7a00903ac1d}
+
+[Strings]
+; localizable
+Provider     = "ASUSTeK COMPUTER INC."
+MfgName      = "ASUSTeK COMPUTER INC."
+FirmwareDesc = "Asus Vivobook S 15 UEFI"
+DiskName     = "Firmware Update"
+
+; non-localizable
+REG_DWORD     = 0x00010001
