@@ -1,0 +1,31 @@
+[Version]
+Signature = "$WINDOWS NT$"
+Class = Extension
+ClassGuid = {e2f84ce7-8efa-411c-aa69-97454ca4cb57}
+Provider = %ManufacturerName%
+ExtensionId = {D862A736-E0F0-4D01-99A5-9C2B5EE90C6F}
+CatalogFile = SFourSWExt0428v15.cat
+DriverVer = 12/19/2023,6.0.0.0
+
+[Manufacturer]
+%ManufacturerName% = SFourSWExt0428, NTamd64, NTarm64
+
+[SFourSWExt0428.NTamd64]
+%ExtensionDesc% = SFourSWExt0428_Install, ACPI\SAM0428
+%ExtensionDesc% = SFourSWExt0428_Install, ACPI\SAM0429
+%ExtensionDesc% = SFourSWExt0428_Install, ACPI\SAM0430
+
+[SFourSWExt0428.NTarm64]
+%ExtensionDesc% = SFourSWExt0428_Install, ACPI\SAM0430
+
+[SFourSWExt0428_Install.NT]
+
+[SFourSWExt0428_Install.NT.Components]
+AddComponent = SFourSWExt0428,,SFourSWExt0428_ComponentInstall
+
+[SFourSWExt0428_ComponentInstall]
+ComponentIds=SAM0428&S03_SSYS
+
+[Strings]
+ManufacturerName = "Samsung"
+ExtensionDesc = "Samsung System Support Service"
