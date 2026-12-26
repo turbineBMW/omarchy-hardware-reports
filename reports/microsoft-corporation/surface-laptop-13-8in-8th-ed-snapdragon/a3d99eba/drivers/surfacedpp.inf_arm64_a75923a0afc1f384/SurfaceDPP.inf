@@ -1,0 +1,55 @@
+;
+; SurfaceDPP.inf
+;
+; Copyright (C) 2026 Microsoft Corporation.  All Rights Reserved.
+;
+[Version]
+Signature="$WINDOWS NT$"
+Class=Firmware
+ClassGuid={f2e7dd72-6468-4e36-b6f1-6488f42c1b52}
+Provider=%Provider%
+DriverVer=06/30/2026,1.0.11.139
+PnpLockdown=1
+CatalogFile=SurfaceDPP.cat
+
+[Manufacturer]
+%MfgName% = Firmware,NTARM64.10.0...17134
+
+[Firmware.NTARM64.10.0...17134]
+%FirmwareDesc% = Firmware_Install,UEFI\RES_{08E0AA8C-1521-4FB6-9EC7-04C01F9E476C}
+
+[Firmware_Install.NT]
+CopyFiles = Firmware_CopyFiles
+
+[Firmware_Install.NT.Services]
+AddService = ,2 ; Null service for capsules
+
+[Firmware_CopyFiles]
+SurfaceDPP_1.0.11.139.bin
+
+[Firmware_Install.NT.Hw]
+AddReg = Firmware_AddReg
+
+[Firmware_AddReg]
+HKR,,FirmwareId,,{08E0AA8C-1521-4FB6-9EC7-04C01F9E476C}
+HKR,,FirmwareVersion,%REG_DWORD%,0x01000B8B
+HKR,,FirmwareFilename,,%13%\SurfaceDPP_1.0.11.139.bin
+
+[SourceDisksNames]
+1 = %DiskName%
+
+[SourceDisksFiles]
+SurfaceDPP_1.0.11.139.bin = 1
+
+[DestinationDirs]
+DefaultDestDir = 13  ; driver store
+
+[Strings]
+; localizable
+Provider     = "Surface"
+MfgName      = "Microsoft Corporation"
+FirmwareDesc = "SurfaceDPP"
+DiskName     = "Surface Firmware Update"
+
+; non-localizable
+REG_DWORD     = 0x00010001
