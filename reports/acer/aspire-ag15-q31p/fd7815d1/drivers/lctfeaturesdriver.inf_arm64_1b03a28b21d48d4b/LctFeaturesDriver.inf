@@ -1,0 +1,75 @@
+;
+; LctFeaturesDriver.inf
+;
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = System
+ClassGuid   = {4d36e97d-e325-11ce-bfc1-08002be10318}
+Provider    = %ManufacturerName%
+CatalogFile = LctFeaturesDriver.cat
+DriverVer = 01/14/2026,1.0.0.0
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 13
+
+[SourceDisksNames]
+1 = %DiskName%,,,""
+
+[SourceDisksFiles]
+LctFeaturesDriver.sys  = 1,,
+
+;*****************************************
+; Install Section
+;*****************************************
+
+[Manufacturer]
+%ManufacturerName% = Standard,NTARM64.10.0...16299 ; %13% support introduced in build 16299
+
+[Standard.NTARM64.10.0...16299]
+%LctFeaturesDriver.DeviceDesc% = LctFeaturesDriver_Device, ACPI\LFSD0C14
+
+[LctFeaturesDriver_Device.NT]
+CopyFiles = File_Copy
+
+[File_Copy]
+LctFeaturesDriver.sys
+
+;-------------- Service installation
+[LctFeaturesDriver_Device.NT.Services]
+AddService = LctFeaturesDriver,%SPSVCINST_ASSOCSERVICE%, LctFeaturesDriver_Service_Inst
+;AddService = LctFeaturesSvc,0x00000800,LctFeatures_Service
+
+; -------------- LctFeaturesDriver driver install sections
+[LctFeaturesDriver_Service_Inst]
+DisplayName    = %LctFeaturesDriver.SVCDESC%
+ServiceType    = 1               ; SERVICE_KERNEL_DRIVER
+StartType      = 3               ; SERVICE_DEMAND_START
+ErrorControl   = 1               ; SERVICE_ERROR_NORMAL
+ServiceBinary  = %13%\LctFeaturesDriver.sys
+
+[LctFeaturesDriver_Device.NT.Wdf]
+KmdfService = LctFeaturesDriver, LctFeaturesDriver_wdfsect
+
+[LctFeaturesDriver_wdfsect]
+KmdfLibraryVersion = 1.15
+
+[Strings]
+ManufacturerName = "Longcheer"
+DiskName = "LctFeaturesDriver Installation Disk"
+LctFeaturesDriver.DeviceDesc = "Longcheer Features Device"
+LctFeaturesDriver.SVCDESC = "LongcheerFeatures"
+
+SERVICE_AUTO_START      = 0x2
+SERVICE_DEMAND_START    = 0x3
+SERVICE_DISABLED        = 0x4
+SERVICE_OWN_PROCESS     = 0x10
+SERVICE_KERNEL_DRIVER   = 0x1
+SERVICE_ERROR_IGNORE    = 0x0
+SERVICE_ERROR_NORMAL    = 0x1
+SERVICE_ERROR_SEVERE    = 0x2
+SERVICE_ERROR_CRITICAL  = 0x3
+SPSVCINST_ASSOCSERVICE  = 0x00000002
+SERVICE_FRIENDLY_NAME 	= "LctFeaturesService"
+SERVICE_DESCRIPTION   	= "Longcheer Service"

@@ -1,0 +1,415 @@
+; Localized     02/03/2026 10:00 (GMT+08:00) 5.2.36.15 SpitPrivacyDmft.inf 
+; Video Capture Driver installation information 
+; Copyright (c) Sunplus Innovation Tech 
+; Manufacturer: Sunplus Innovation Tech
+
+[OEMInf]
+VerifyMark="Acer Webcam Privacy DMFT"
+
+[Version]
+signature="$CHICAGO$"
+Class=Camera
+ClassGuid = {ca3e7ab9-b4c3-4ae6-8251-579ef933890f}
+Provider=%ProviderName%
+DriverVer=02/03/2026,5.2.36.15
+CatalogFile=SpitPrivacyDmft.cat
+PnpLockdown=1
+
+[SourceDisksNames]
+1 = %DiskName%,,,""
+
+[SourceDisksFiles]
+SpITPrivacyARM64.dll = 1
+SpITPrivacyImageARM64.dll=1
+
+[DestinationDirs]
+SPIT.CopyDmftARM64 = 11
+
+[SPIT.CopyDmftARM64]
+SpITPrivacyARM64.dll
+SpITPrivacyImageARM64.dll
+
+[ControlFlags]
+ExcludeFromSelect=*
+
+[Manufacturer]
+%SunplusIT.MfgName%=SunplusIT.Section,NTarm64,NTarm64.10.0...26100
+
+[SunplusIT.Section.NTarm64]
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_04F2&PID_B783&MI_00
+%CAMERA.DeviceDescIR%=SPUVCb.DeviceIR_ARM,USB\VID_04F2&PID_B783&MI_02
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_0408&PID_4036&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_04F2&PID_B777&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_04F2&PID_B658&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_0408&PID_4040&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_0408&PID_4044&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_0408&PID_4032&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_0408&PID_4035&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_0408&PID_403A&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_0408&PID_4042&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_0408&PID_403C&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_0408&PID_4053&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_0408&PID_4054&MI_00
+%CAMERA.DeviceDescIR%=SPUVCb.DeviceIR_ARM,USB\VID_0408&PID_4054&MI_02
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_0408&PID_4056&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_04F2&PID_B820&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_0408&PID_4057&MI_00
+%CAMERA.DeviceDescIR%=SPUVCb.DeviceIR_ARM,USB\VID_0408&PID_4057&MI_02
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_04F2&PID_B831&MI_00
+%CAMERA.DeviceDescIR%=SPUVCb.DeviceIR_ARM,USB\VID_04F2&PID_B831&MI_02
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_13D3&PID_52BE&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_0408&PID_4059&MI_00
+%CAMERA.DeviceDescIR%=SPUVCb.DeviceIR_ARM,USB\VID_0408&PID_4059&MI_02
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_04F2&PID_B84E&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_04F2&PID_B850&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_04F2&PID_B869&MI_00
+
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_04F2&PID_B891&MI_00
+%CAMERA.DeviceDescIR%=SPUVCb.DeviceIR_ARM,USB\VID_04F2&PID_B891&MI_02
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_04F2&PID_B892&MI_00
+%CAMERA.DeviceDescIR%=SPUVCb.DeviceIR_ARM,USB\VID_04F2&PID_B892&MI_02
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_04F2&PID_B893&MI_00
+%CAMERA.DeviceDescIR%=SPUVCb.DeviceIR_ARM,USB\VID_04F2&PID_B893&MI_02
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_04F2&PID_B894&MI_00
+%CAMERA.DeviceDescIR%=SPUVCb.DeviceIR_ARM,USB\VID_04F2&PID_B894&MI_02
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_04F2&PID_B895&MI_00
+%CAMERA.DeviceDescIR%=SPUVCb.DeviceIR_ARM,USB\VID_04F2&PID_B895&MI_02
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_04F2&PID_B896&MI_00
+%CAMERA.DeviceDescIR%=SPUVCb.DeviceIR_ARM,USB\VID_04F2&PID_B896&MI_02
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_04F2&PID_B897&MI_00
+%CAMERA.DeviceDescIR%=SPUVCb.DeviceIR_ARM,USB\VID_04F2&PID_B897&MI_02
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_04F2&PID_B898&MI_00
+%CAMERA.DeviceDescIR%=SPUVCb.DeviceIR_ARM,USB\VID_04F2&PID_B898&MI_02
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_04F2&PID_B899&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_04F2&PID_B89A&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_04F2&PID_B89B&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_04F2&PID_B89C&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_04F2&PID_B89D&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_04F2&PID_B89E&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_04F2&PID_B89F&MI_00
+
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_0408&PID_4061&MI_00
+%CAMERA.DeviceDescIR%=SPUVCb.DeviceIR_ARM,USB\VID_0408&PID_4061&MI_02
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_0408&PID_4062&MI_00
+%CAMERA.DeviceDescIR%=SPUVCb.DeviceIR_ARM,USB\VID_0408&PID_4062&MI_02
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_0408&PID_4063&MI_00
+%CAMERA.DeviceDescIR%=SPUVCb.DeviceIR_ARM,USB\VID_0408&PID_4063&MI_02
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_0408&PID_4064&MI_00
+%CAMERA.DeviceDescIR%=SPUVCb.DeviceIR_ARM,USB\VID_0408&PID_4064&MI_02
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_0408&PID_4065&MI_00
+%CAMERA.DeviceDescIR%=SPUVCb.DeviceIR_ARM,USB\VID_0408&PID_4065&MI_02
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_0408&PID_4066&MI_00
+%CAMERA.DeviceDescIR%=SPUVCb.DeviceIR_ARM,USB\VID_0408&PID_4066&MI_02
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_0408&PID_4067&MI_00
+%CAMERA.DeviceDescIR%=SPUVCb.DeviceIR_ARM,USB\VID_0408&PID_4067&MI_02
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_0408&PID_4068&MI_00
+%CAMERA.DeviceDescIR%=SPUVCb.DeviceIR_ARM,USB\VID_0408&PID_4068&MI_02
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_0408&PID_4069&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_0408&PID_406A&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_0408&PID_406B&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_0408&PID_406C&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_0408&PID_406D&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_0408&PID_406E&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_0408&PID_406F&MI_00
+
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_13D3&PID_52DC&MI_00
+%CAMERA.DeviceDescIR%=SPUVCb.DeviceIR_ARM,USB\VID_13D3&PID_52DC&MI_02
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_13D3&PID_52DD&MI_00
+%CAMERA.DeviceDescIR%=SPUVCb.DeviceIR_ARM,USB\VID_13D3&PID_52DD&MI_02
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_13D3&PID_52DE&MI_00
+%CAMERA.DeviceDescIR%=SPUVCb.DeviceIR_ARM,USB\VID_13D3&PID_52DE&MI_02
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_13D3&PID_52DF&MI_00
+%CAMERA.DeviceDescIR%=SPUVCb.DeviceIR_ARM,USB\VID_13D3&PID_52DF&MI_02
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_13D3&PID_52E0&MI_00
+%CAMERA.DeviceDescIR%=SPUVCb.DeviceIR_ARM,USB\VID_13D3&PID_52E0&MI_02
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_13D3&PID_54D9&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_13D3&PID_5570&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_13D3&PID_5571&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_13D3&PID_5572&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_13D3&PID_5829&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_13D3&PID_5D27&MI_00
+
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_322E&PID_2510&MI_00
+%CAMERA.DeviceDescIR%=SPUVCb.DeviceIR_ARM,USB\VID_322E&PID_2510&MI_02
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_322E&PID_2511&MI_00
+%CAMERA.DeviceDescIR%=SPUVCb.DeviceIR_ARM,USB\VID_322E&PID_2511&MI_02
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_322E&PID_2512&MI_00
+%CAMERA.DeviceDescIR%=SPUVCb.DeviceIR_ARM,USB\VID_322E&PID_2512&MI_02
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_322E&PID_2513&MI_00
+%CAMERA.DeviceDescIR%=SPUVCb.DeviceIR_ARM,USB\VID_322E&PID_2513&MI_02
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_322E&PID_2514&MI_00
+%CAMERA.DeviceDescIR%=SPUVCb.DeviceIR_ARM,USB\VID_322E&PID_2514&MI_02
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_322E&PID_2515&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_322E&PID_2516&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_322E&PID_2517&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_322E&PID_2518&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM,USB\VID_322E&PID_2519&MI_00
+
+[SunplusIT.Section.NTarm64.10.0...26100]
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_04F2&PID_B783&MI_00
+%CAMERA.DeviceDescIR%=SPUVCb.DeviceIR_ARM,USB\VID_04F2&PID_B783&MI_02
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_0408&PID_4036&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_04F2&PID_B777&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_04F2&PID_B658&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_0408&PID_4040&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_0408&PID_4044&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_0408&PID_4032&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_0408&PID_4035&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_0408&PID_403A&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_0408&PID_4042&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_0408&PID_403C&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_0408&PID_4053&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_0408&PID_4054&MI_00
+%CAMERA.DeviceDescIR%=SPUVCb.DeviceIR_ARM,USB\VID_0408&PID_4054&MI_02
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_0408&PID_4056&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_04F2&PID_B820&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_0408&PID_4057&MI_00
+%CAMERA.DeviceDescIR%=SPUVCb.DeviceIR_ARM,USB\VID_0408&PID_4057&MI_02
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_04F2&PID_B831&MI_00
+%CAMERA.DeviceDescIR%=SPUVCb.DeviceIR_ARM,USB\VID_04F2&PID_B831&MI_02
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_13D3&PID_52BE&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_0408&PID_4059&MI_00
+%CAMERA.DeviceDescIR%=SPUVCb.DeviceIR_ARM,USB\VID_0408&PID_4059&MI_02
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_04F2&PID_B84E&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_04F2&PID_B850&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_04F2&PID_B869&MI_00
+
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_04F2&PID_B891&MI_00
+%CAMERA.DeviceDescIR%=SPUVCb.DeviceIR_ARM,USB\VID_04F2&PID_B891&MI_02
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_04F2&PID_B892&MI_00
+%CAMERA.DeviceDescIR%=SPUVCb.DeviceIR_ARM,USB\VID_04F2&PID_B892&MI_02
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_04F2&PID_B893&MI_00
+%CAMERA.DeviceDescIR%=SPUVCb.DeviceIR_ARM,USB\VID_04F2&PID_B893&MI_02
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_04F2&PID_B894&MI_00
+%CAMERA.DeviceDescIR%=SPUVCb.DeviceIR_ARM,USB\VID_04F2&PID_B894&MI_02
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_04F2&PID_B895&MI_00
+%CAMERA.DeviceDescIR%=SPUVCb.DeviceIR_ARM,USB\VID_04F2&PID_B895&MI_02
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_04F2&PID_B896&MI_00
+%CAMERA.DeviceDescIR%=SPUVCb.DeviceIR_ARM,USB\VID_04F2&PID_B896&MI_02
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_04F2&PID_B897&MI_00
+%CAMERA.DeviceDescIR%=SPUVCb.DeviceIR_ARM,USB\VID_04F2&PID_B897&MI_02
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_04F2&PID_B898&MI_00
+%CAMERA.DeviceDescIR%=SPUVCb.DeviceIR_ARM,USB\VID_04F2&PID_B898&MI_02
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_04F2&PID_B899&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_04F2&PID_B89A&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_04F2&PID_B89B&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_04F2&PID_B89C&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_04F2&PID_B89D&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_04F2&PID_B89E&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_04F2&PID_B89F&MI_00
+
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_0408&PID_4061&MI_00
+%CAMERA.DeviceDescIR%=SPUVCb.DeviceIR_ARM,USB\VID_0408&PID_4061&MI_02
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_0408&PID_4062&MI_00
+%CAMERA.DeviceDescIR%=SPUVCb.DeviceIR_ARM,USB\VID_0408&PID_4062&MI_02
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_0408&PID_4063&MI_00
+%CAMERA.DeviceDescIR%=SPUVCb.DeviceIR_ARM,USB\VID_0408&PID_4063&MI_02
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_0408&PID_4064&MI_00
+%CAMERA.DeviceDescIR%=SPUVCb.DeviceIR_ARM,USB\VID_0408&PID_4064&MI_02
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_0408&PID_4065&MI_00
+%CAMERA.DeviceDescIR%=SPUVCb.DeviceIR_ARM,USB\VID_0408&PID_4065&MI_02
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_0408&PID_4066&MI_00
+%CAMERA.DeviceDescIR%=SPUVCb.DeviceIR_ARM,USB\VID_0408&PID_4066&MI_02
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_0408&PID_4067&MI_00
+%CAMERA.DeviceDescIR%=SPUVCb.DeviceIR_ARM,USB\VID_0408&PID_4067&MI_02
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_0408&PID_4068&MI_00
+%CAMERA.DeviceDescIR%=SPUVCb.DeviceIR_ARM,USB\VID_0408&PID_4068&MI_02
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_0408&PID_4069&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_0408&PID_406A&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_0408&PID_406B&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_0408&PID_406C&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_0408&PID_406D&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_0408&PID_406E&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_0408&PID_406F&MI_00
+
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_13D3&PID_52DC&MI_00
+%CAMERA.DeviceDescIR%=SPUVCb.DeviceIR_ARM,USB\VID_13D3&PID_52DC&MI_02
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_13D3&PID_52DD&MI_00
+%CAMERA.DeviceDescIR%=SPUVCb.DeviceIR_ARM,USB\VID_13D3&PID_52DD&MI_02
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_13D3&PID_52DE&MI_00
+%CAMERA.DeviceDescIR%=SPUVCb.DeviceIR_ARM,USB\VID_13D3&PID_52DE&MI_02
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_13D3&PID_52DF&MI_00
+%CAMERA.DeviceDescIR%=SPUVCb.DeviceIR_ARM,USB\VID_13D3&PID_52DF&MI_02
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_13D3&PID_52E0&MI_00
+%CAMERA.DeviceDescIR%=SPUVCb.DeviceIR_ARM,USB\VID_13D3&PID_52E0&MI_02
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_13D3&PID_54D9&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_13D3&PID_5570&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_13D3&PID_5571&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_13D3&PID_5572&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_13D3&PID_5829&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_13D3&PID_5D27&MI_00
+
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_322E&PID_2510&MI_00
+%CAMERA.DeviceDescIR%=SPUVCb.DeviceIR_ARM,USB\VID_322E&PID_2510&MI_02
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_322E&PID_2511&MI_00
+%CAMERA.DeviceDescIR%=SPUVCb.DeviceIR_ARM,USB\VID_322E&PID_2511&MI_02
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_322E&PID_2512&MI_00
+%CAMERA.DeviceDescIR%=SPUVCb.DeviceIR_ARM,USB\VID_322E&PID_2512&MI_02
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_322E&PID_2513&MI_00
+%CAMERA.DeviceDescIR%=SPUVCb.DeviceIR_ARM,USB\VID_322E&PID_2513&MI_02
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_322E&PID_2514&MI_00
+%CAMERA.DeviceDescIR%=SPUVCb.DeviceIR_ARM,USB\VID_322E&PID_2514&MI_02
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_322E&PID_2515&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_322E&PID_2516&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_322E&PID_2517&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_322E&PID_2518&MI_00
+%CAMERA.DeviceDesc%=SPUVCb.Device_ARM.SV3,USB\VID_322E&PID_2519&MI_00
+
+;----------------------------------------------------------------------------------
+
+[SPUVCb.Device_ARM.NTarm64]
+Include   = usbvideo.inf
+Needs     = usbvideo.NT
+CopyFiles = SPIT.CopyDmftARM64
+AddReg    = SPITDMFT_RegisterDlls_ARM64
+PreferDeviceInfo=1
+
+[SPUVCb.DeviceIR_ARM.NTarm64]
+Include   = usbvideo.inf
+Needs     = usbvideo.NT
+CopyFiles = SPIT.CopyDmftARM64
+AddReg    = SPITDMFT_RegisterDlls_ARM64
+PreferDeviceInfo=1
+
+[SPUVCb.Device_ARM.SV3.NTarm64]
+Include   = usbvideo.inf
+Needs     = usbvideo.NT
+CopyFiles = SPIT.CopyDmftARM64
+AddReg    = SPITDMFT_RegisterDlls_ARM64
+PreferDeviceInfo=1
+
+[SPITDMFT_RegisterDlls_ARM64]
+HKCR,CLSID\%SPIT_DMFT_GUID%,,,%SPID_DMFT_DESCRIPTOR%
+HKCR,CLSID\%SPIT_DMFT_GUID%\InprocServer32,,0x00020000,%SPID_DMFT_NAMEARM64%
+HKCR,CLSID\%SPIT_DMFT_GUID%\InprocServer32,ThreadingModel,,Both
+
+;----------------------------------------------------------------------------------
+
+[SPUVCb.Device_ARM.NTarm64.Interfaces]
+include    = usbvideo.inf
+needs      = USBVideo.NT.Interfaces
+AddInterface=%KSCATEGORY_CAPTURE%,"GLOBAL",SPUVCB.RGB.VideoCapture,
+AddInterface=%KSCATEGORY_VIDEO%,"GLOBAL",SPUVCB.RGB.VideoCapture,
+AddInterface=%KSCATEGORY_VIDEO_CAMERA%,"GLOBAL",SPUVCB.RGB.VideoCapture,
+
+[SPUVCB.RGB.VideoCapture]
+AddReg=SPUVCB.RGB.VideoCapture.AddReg
+
+[SPUVCB.RGB.VideoCapture.AddReg]
+HKR,,CameraDeviceMftClsidChain,0x00010000,%MS_DMFT0_CHAIN_GUID%,%SPIT_DMFT_GUID%
+HKR,,MJPGTranslationSubtype,,"NV12"
+HKR,,FSColorInfoOverride,0x00010001,0x01050102
+
+[SPUVCb.DeviceIR_ARM.NTarm64.Interfaces]
+include    = usbvideo.inf
+needs      = USBVideo.NT.Interfaces
+AddInterface=%KSCATEGORY_SENSOR_CAMERA%,GLOBAL,SPUVCB.IR.VideoCapture
+
+[SPUVCB.IR.VideoCapture]
+AddReg=SPUVCB.IR.VideoCapture.AddReg
+
+[SPUVCB.IR.VideoCapture.AddReg]
+HKR,,CameraDeviceMftClsidChain,0x00010000,%SPIT_DMFT_GUID%
+
+[SPUVCb.Device_ARM.SV3.NTarm64.Interfaces]
+include    = usbvideo.inf
+needs      = USBVideo.NT.Interfaces
+AddInterface=%KSCATEGORY_CAPTURE%,"GLOBAL",SPUVCB.RGB.VideoCapture.SV3_ARM64,
+AddInterface=%KSCATEGORY_VIDEO%,"GLOBAL",SPUVCB.RGB.VideoCapture.SV3_ARM64,
+AddInterface=%KSCATEGORY_VIDEO_CAMERA%,"GLOBAL",SPUVCB.RGB.VideoCapture.SV3_ARM64,
+
+[SPUVCB.RGB.VideoCapture.SV3_ARM64]
+AddReg=SPUVCB.RGB.VideoCapture.SV3_ARM64.AddReg
+
+[SPUVCB.RGB.VideoCapture.SV3_ARM64.AddReg]
+HKR,,CameraDeviceMftClsidChain,0x00010000,%MS_DMFT0_CHAIN_GUID%,%SPIT_DMFT_GUID%
+HKR,,MJPGTranslationSubtype,,"NV12"
+HKR,,FSColorInfoOverride,0x00010001,0x01050102
+HKR,,EnableImageReplacement,0x00010001,1
+HKR,,CameraImageResource,,"%13%\SpITPrivacyImageARM64.dll"
+HKR,,CameraImageResourceID,0x00010001,200
+
+;----------------------------------------------------------------------------------
+
+[SPUVCb.Device_ARM.NTarm64.Services]
+include     = usbvideo.inf
+needs       = USBVideo.NT.Services
+
+[SPUVCb.DeviceIR_ARM.NTarm64.Services]
+include     = usbvideo.inf
+needs       = USBVideo.NT.Services
+
+[SPUVCb.Device_ARM.SV3.NTarm64.Services]
+include     = usbvideo.inf
+needs       = USBVideo.NT.Services
+
+;----------------------------------------------------------------------------------
+
+[SPUVCb.Device_ARM.NTarm64.HW]
+Include = usbvideo.inf
+Needs = usbvideo.NT.HW
+
+[SPUVCb.DeviceIR_ARM.NTarm64.HW]
+Include = usbvideo.inf
+Needs = usbvideo.NT.HW
+
+[SPUVCb.Device_ARM.SV3.NTarm64.HW]
+Include = usbvideo.inf
+Needs = usbvideo.NT.HW
+
+;----------------------------------------------------------------------------------
+
+[SPUVCB.Device_ARM.ntarm64.Wdf]
+include     = usbvideo.inf
+needs       = USBVideo.NT.Wdf
+KmdfService=WdmCompanionFilter, WdmCompanionFilter_KmdfSvcSect
+UmdfService = SecureUSBVideo, SecureUSBVideo_UmdfSvcSect
+CompanionConfiguration = WdmCompanionFilter, WdmCompanionFilter_CompanionSect
+
+[SPUVCB.DeviceIR_ARM.ntarm64.Wdf]
+include     = usbvideo.inf
+needs       = USBVideo.NT.Wdf
+KmdfService=WdmCompanionFilter, WdmCompanionFilter_KmdfSvcSect
+UmdfService = SecureUSBVideo, SecureUSBVideo_UmdfSvcSect
+CompanionConfiguration = WdmCompanionFilter, WdmCompanionFilter_CompanionSect
+
+[SPUVCB.Device_ARM.SV3.ntarm64.Wdf]
+include     = usbvideo.inf
+needs       = USBVideo.NT.Wdf
+KmdfService=WdmCompanionFilter, WdmCompanionFilter_KmdfSvcSect
+UmdfService = SecureUSBVideo, SecureUSBVideo_UmdfSvcSect
+CompanionConfiguration = WdmCompanionFilter, WdmCompanionFilter_CompanionSect
+
+[WdmCompanionFilter_CompanionSect]
+CompanionServices = SecureUSBVideo
+
+[WdmCompanionFilter_KmdfSvcSect]
+KmdfLibraryVersion = %KMDF_VERSION%
+
+[SecureUSBVideo_UmdfSvcSect]
+UmdfLibraryVersion = %UMDF_VERSION%
+ServiceBinary = %12%\UMDF\SecureUSBVideo.dll
+ServiceType = SecureCompanion ; allowed options are: Driver (default), SecureCompanion, NonSecureCompanion
+TrustletIdentity = 4096          ; required if it is SecureCompanion
+
+;----------------------------------------------------------------------------------
+
+[Strings]
+ProviderName      = "SunplusIT"
+SunplusIT.MfgName = "SunplusIT"
+DiskName          = "USB Webcam Driver Install Disk"
+CAMERA.DeviceDesc = "USB Webcam"
+CAMERA.DeviceDescIR = "USB IR Webcam"
+
+KSCATEGORY_CAPTURE       = "{65E8773D-8F56-11D0-A3B9-00A0C9223196}"
+KSCATEGORY_VIDEO         = "{6994AD05-93EF-11D0-A3CC-00A0C9223196}"
+KSCATEGORY_VIDEO_CAMERA  = "{E5323777-F976-4f5b-9B55-B94699C46E44}"
+KSCATEGORY_SENSOR_CAMERA = "{24E552D7-6523-47F7-A647-D3465BF1F5CA}"
+
+SPIT_DMFT_GUID           = "{C3F2A4D8-10B0-4775-9602-088438DFFB90}"
+SPID_DMFT_DESCRIPTOR     = "SunplusIT Camera Privacy Device MFT"
+SPID_DMFT_NAMEARM64      = "%SystemRoot%\system32\SpITPrivacyARM64.dll"
+MS_DMFT0_CHAIN_GUID      = "{3D096DDE-8971-4AD5-98F9-C74F56492630}"
+
+KMDF_VERSION=1.23.0
+UMDF_VERSION=2.23.0

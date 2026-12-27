@@ -1,0 +1,51 @@
+[Version] 
+Signature   = "$WINDOWS NT$" 
+Class       = Firmware 
+ClassGuid   = {f2e7dd72-6468-4e36-b6f1-6488f42c1b52} 
+Provider    = Insyde Software 
+DriverVer = 08/10/2026,5.61.1.2 
+CatalogFile = V1.02.cat 
+PnpLockdown = 1 
+ 
+[Manufacturer] 
+%DRIVER_MANUFACTURER% = Firmware,NTarm64.10.0...17134 
+ 
+[Firmware.NTarm64.10.0...17134] 
+%DRIVER_DESC% = Firmware_Install,UEFI\RES_{77888ECE-5525-46DD-9C8F-B9576A44E109} 
+ 
+[Firmware_Install.NT] 
+CopyFiles = Firmware_CopyFiles 
+ 
+[Firmware_Install.NT.Services] 
+AddService=,2 
+ 
+[Firmware_Install.NT.Hw] 
+AddReg = Firmware_AddReg.Hw 
+ 
+[Firmware_AddReg.Hw] 
+HKR,,FirmwareId,,{77888ECE-5525-46DD-9C8F-B9576A44E109} 
+HKR,,FirmwareVersion,%REG_DWORD%,0x01000200 
+HKR,,FirmwareFilename,,%13%\V1.02.cap 
+ 
+[Firmware_CopyFiles] 
+V1.02.cap 
+ 
+[DestinationDirs] 
+DefaultDestDir = %DIRID_WINDOWS% 
+ 
+[SourceDisksFiles] 
+V1.02.cap = 1 
+ 
+[SourceDisksNames] 
+1 = %DISK_NAME% 
+ 
+[Strings] 
+; localizable strings 
+DRIVER_PROVIDER  = "INSYDE Incorporated"                         
+DRIVER_MANUFACTURER  = "Qualcomm Incorporated" 
+DRIVER_DESC = "ACER Firmware V1.02" 
+DISK_NAME     = "Firmware Update" 
+ 
+; non-localizable strings 
+REG_DWORD = 0x00010001 
+DIRID_WINDOWS = 13 
