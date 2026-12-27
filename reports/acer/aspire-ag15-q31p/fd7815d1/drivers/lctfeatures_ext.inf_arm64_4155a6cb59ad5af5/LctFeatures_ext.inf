@@ -1,0 +1,70 @@
+;
+; LctFeatures_ext.inf
+;
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = Extension
+ClassGuid   = {e2f84ce7-8efa-411c-aa69-97454ca4cb57}
+ExtensionId = {6e7d96c0-d6b8-48d4-a329-9adf6517f5ae}
+Provider    = %ManufacturerName%
+CatalogFile = LctFeatures_ext.cat
+DriverVer = 07/01/2026,1.0.0.7
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 13
+
+[SourceDisksNames]
+1 = %DiskName%,,,""
+
+[SourceDisksFiles]
+LctService.exe = 1,,
+
+;*****************************************
+; Install Section
+;*****************************************
+
+[Manufacturer]
+%ManufacturerName% = Standard,NTARM64.10.0...16299 ; %13% support introduced in build 16299
+
+[Standard.NTARM64.10.0...16299]
+%LctFeatures_ext.DeviceDesc% = LctFeatures_ext_Device, ACPI\LFSD0C14
+
+[LctFeatures_ext_Device.NT]
+CopyFiles = File_Copy
+
+[File_Copy]
+LctService.exe
+
+;-------------- Service installation
+[LctFeatures_ext_Device.NT.Services]
+AddService = %SERVICE_FRIENDLY_NAME%,%SPSVCINST_ASSOCSERVICE%, LctFeatures_ext_Service_Inst
+
+; -------------- LctFeatures_ext driver install sections
+[LctFeatures_ext_Service_Inst]
+DisplayName     = %SERVICE_FRIENDLY_NAME%
+ServiceType     = %SERVICE_OWN_PROCESS%
+StartType       = %SERVICE_AUTO_START%
+ErrorControl    = %SERVICE_ERROR_IGNORE%
+ServiceBinary   = %13%\LctService.exe
+Description     = %SERVICE_DESCRIPTION%
+
+[Strings]
+ManufacturerName = "Longcheer"
+DiskName = "LctFeatures_ext Installation Disk"
+LctFeatures_ext.DeviceDesc = "Longcheer Features Extension Device"
+LctFeatures_ext.SVCDESC = "Longcheer Features Service"
+
+SERVICE_AUTO_START      = 0x2
+SERVICE_DEMAND_START    = 0x3
+SERVICE_DISABLED        = 0x4
+SERVICE_OWN_PROCESS     = 0x10
+SERVICE_KERNEL_DRIVER   = 0x1
+SERVICE_ERROR_IGNORE    = 0x0
+SERVICE_ERROR_NORMAL    = 0x1
+SERVICE_ERROR_SEVERE    = 0x2
+SERVICE_ERROR_CRITICAL  = 0x3
+SPSVCINST_ASSOCSERVICE  = 0x00000800
+SERVICE_FRIENDLY_NAME 	= "LctFeaturesService"
+SERVICE_DESCRIPTION   	= "Longcheer Service"

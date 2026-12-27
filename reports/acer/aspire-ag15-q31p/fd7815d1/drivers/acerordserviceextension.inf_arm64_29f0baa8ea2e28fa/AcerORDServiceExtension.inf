@@ -1,0 +1,60 @@
+;
+; AcerORDServiceExtension.inf
+;
+
+[Version]
+Signature="$WINDOWS NT$"
+Class=Extension
+ClassGuid={e2f84ce7-8efa-411c-aa69-97454ca4cb57} ; TODO: specify appropriate ClassGuid
+ExtensionId={1009976C-7133-4186-B240-D3E65D4FD270}
+Provider=%ManufacturerName%
+CatalogFile=AcerORDServiceExtension.cat
+DriverVer = 10/07/2025,1.0.0.3004
+PnpLockdown=1
+
+;*****************************************
+; Install Section
+;*****************************************
+[Manufacturer]
+%ManufacturerName%=AcerORD,NTamd64.10.0...26100,NTarm64.10.0...26100	; release 24H2
+
+[AcerORD.NTamd64.10.0...26100]
+;*****************************************
+; Acer
+;*****************************************
+%Device.ExtensionDesc%=AcerORD.Device, ACPI\VEN_1025&DEV_165F
+;*****************************************
+; CTE
+;*****************************************
+%Device.ExtensionDesc%=AcerORD.Device, ACPI\VEN_1025&DEV_1783
+
+[AcerORD.NTarm64.10.0...26100]
+;*****************************************
+; Acer
+;*****************************************
+%Device.ExtensionDesc%=AcerORD.Device, ACPI\VEN_1025&DEV_165F
+;*****************************************
+; CTE
+;*****************************************
+%Device.ExtensionDesc%=AcerORD.Device, ACPI\VEN_1025&DEV_1783
+
+[AcerORD.Device]
+;
+
+[AcerORD.Device.Components]
+AddComponent=AcerORDServiceComponent,,AcerORDServiceComponent_Inst
+
+[AcerORDServiceComponent_Inst]
+ComponentIDs=SWComp_AcerORD_202407 ;Change to your component ID.
+
+[Strings]
+ManufacturerName     = "Acer Incorporated"
+Device.ExtensionDesc = "Acer ORD Service Extension Driver"
+
+
+
+
+
+
+
+
