@@ -1,0 +1,47 @@
+[Version]
+Signature   = "$WINDOWS NT$"
+Provider    = %Provider%
+Class       = Firmware
+ClassGuid   = {f2e7dd72-6468-4e36-b6f1-6488f42c1b52}
+DriverVer   = 06/30/2026,2.0.00.63
+CatalogFile = NX15_PVQA.cat
+PnpLockdown = 1
+
+[Manufacturer]
+%MfgName% = Firmware,NTarm64.10.0...17134
+
+[Firmware.NTarm64.10.0...17134]
+%FirmwareDesc% = Firmware_Install,UEFI\RES_{0A739A3A-4F30-42FA-89BB-649043A3C34F}
+
+[Firmware_Install.NT]
+CopyFiles = Firmware_CopyFiles
+
+[Firmware_CopyFiles]
+NX15_PVQA.cap
+
+[Firmware_Install.NT.Hw]
+AddReg = Firmware_AddReg
+
+[Firmware_AddReg]
+HKR,,FirmwareId,,{0A739A3A-4F30-42FA-89BB-649043A3C34F}
+HKR,,FirmwareVersion,%REG_DWORD%,0x003F
+HKR,,FirmwareFilename,,%13%\NX15_PVQA.cap
+
+[SourceDisksNames]
+1 = %DiskName%
+
+[SourceDisksFiles]
+NX15_PVQA.cap = 1
+
+[DestinationDirs]
+DefaultDestDir = 13
+
+[Strings]
+; localizable
+Provider     = "Samsung Electronics Co., Ltd."
+MfgName      = "Samsung Electronics Co., Ltd."
+FirmwareDesc = "SAMSUNG ELECTRONICS System Firmware"
+DiskName     = "Firmware Update"
+
+; non-localizable
+REG_DWORD     = 0x00010001 

@@ -1,0 +1,53 @@
+
+[Version]
+Signature = "$Windows NT$"
+Class = SoftwareComponent
+ClassGuid = {5c4c3332-344d-483c-8739-259e934c9cc8}
+Provider = %ManufacturerName%
+PnpLockDown=1
+CatalogFile = GBExperienceCompDrv.cat
+DriverVer = 09/24/2024,%DriverVersion%
+
+[Manufacturer]
+%ManufacturerName% = GBExperienceCompDrv, NTarm64.10.0...16299, NTamd64.10.0...16299
+
+[GBExperienceCompDrv.NTarm64.10.0...16299]
+%DeviceName% = GBExperienceCompDrv_Install, SWC\SAM0428&S01_GBEP
+
+[GBExperienceCompDrv.NTamd64.10.0...16299]
+%DeviceName% = GBExperienceCompDrv_Install, SWC\SAM0428&S01_GBEP
+
+[SourceDisksFiles.amd64]
+
+[SourceDisksFiles.arm64]
+
+[SourceDisksNames.amd64]
+
+[SourceDisksNames.arm64]
+
+[DestinationDirs]
+DefaultDestDir = 13
+
+[GBExperienceCompDrv_Install.NT]
+CopyFiles = GBExperienceCompDrv_Install.NT.Copy
+
+[GBExperienceCompDrv_Install.NT.Copy]
+
+[GBExperienceCompDrv_Install.NT.Services]
+AddService = ,2
+
+
+
+[GBExperienceCompDrv_Install.NT.Software]
+AddSoftware = GBExperienceApp,1,GBExperienceCompDrv_SoftwareInstall
+
+[GBExperienceCompDrv_SoftwareInstall]
+SoftwareType = 2
+SoftwareID = pfn://SAMSUNGELECTRONICSCO.LTD.SamsungWelcome_3c1yjt4zspk6g
+
+[Strings]
+ManufacturerName = "Samsung Electronics Co., Ltd."
+DeviceName = "GalaxyBookExperience"
+DriverVersion = "2.0.0.0"
+ServiceName = "GalaxyBookExperience"
+
