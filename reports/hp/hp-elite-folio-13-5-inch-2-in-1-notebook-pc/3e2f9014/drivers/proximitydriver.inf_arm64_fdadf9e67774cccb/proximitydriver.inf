@@ -1,0 +1,101 @@
+/*++
+;
+;Copyright (c) Microsoft Corporation.  All rights reserved.
+;
+;Module Name:
+;    ProximityDriver.INF
+;
+;Abstract:
+;    INF file for installing the Sensors 2.0 SX932x Proximity Driver
+;
+;--*/
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = Sensor
+ClassGuid   = {5175D334-C371-4806-B3BA-71FD53C9258D}
+Provider    = %SMTC%
+CatalogFile = ProximityDriver.cat
+DriverVer = 01/11/2021,0.0.2.1
+PnpLockdown=1
+
+[SourceDisksNames]
+1 = %MediaDescription%,,,""
+
+[SourceDisksFiles]
+ProximityDriver.dll   = 1,,
+
+[Manufacturer]
+%SMTC% = SX932xProx_Device, NTARM64
+
+
+;*******************************
+; SX932xProx Install Section
+;*******************************
+
+[SX932xProx_Device.NTARM64]
+; DisplayName       Section          DeviceId
+; -----------       -------          --------
+;%SX932xProx_DevDesc% = SX932xProx_Inst, ACPI\STH0001
+%SX932xProx_DevDesc% = SX932xProx_Inst, ACPI\STH0002
+;%SX932xProx_DevDesc% = SX932xProx_Inst, ACPI\QCOM030C
+
+[SX932xProx_Inst.NT]
+CopyFiles = SX932xProxDriverCopy
+
+[SX932xProx_Inst.NT.hw]
+;DFx support
+AddReg = DFxAddRegistry 
+
+[SX932xProxDriverCopy]
+ProximityDriver.dll
+
+[DestinationDirs]
+SX932xProxDriverCopy = 12,UMDF
+
+;DFx Support
+[DFxAddRegistry]
+HKR,"WDF","WdfDirectedPowerTransitionEnable",0x00010001,1 
+
+;-------------- Service installation
+
+[SX932xProx_Inst.NT.Services]
+AddService = WUDFRd,0x000001fa,WUDFRD_ServiceInstall
+
+[SX932xProx_Inst.NT.CoInstallers]
+AddReg = CoInstallers_AddReg
+
+[WUDFRD_ServiceInstall]
+DisplayName   = %WudfRdDisplayName%
+ServiceType   = %SERVICE_KERNEL_DRIVER%
+StartType     = %SERVICE_DEMAND_START%
+ErrorControl  = %SERVICE_ERROR_NORMAL%
+ServiceBinary = %12%\WUDFRd.sys
+
+;-------------- WDF specific section
+
+[SX932xProx_Inst.NT.Wdf]
+UmdfService              = SX932xProx, SX932xProx_Install
+UmdfServiceOrder         = SX932xProx
+UmdfDirectHardwareAccess = AllowDirectHardwareAccess
+UmdfFileObjectPolicy     = AllowNullAndUnknownFileObjects
+UmdfFsContextUsePolicy   = CannotUseFsContexts
+
+[SX932xProx_Install]
+UmdfLibraryVersion       = 2.15.0
+ServiceBinary            = %12%\UMDF\ProximityDriver.dll
+UmdfExtensions           = SensorsCx0102
+
+[CoInstallers_AddReg]
+HKR,,CoInstallers32,0x00010000,"WudfCoinstaller.dll"
+
+[Strings]
+MediaDescription         = "SX932x proximity Driver"
+SMTC					 = "Semtech Corporation"
+SX932xProx_DevDesc       = "SX932x Proximity"
+WudfRdDisplayName        = "Windows Driver Foundation - User-mode Driver Framework Reflector"
+
+SERVICE_KERNEL_DRIVER    = 1
+SERVICE_DEMAND_START     = 3
+SERVICE_ERROR_NORMAL     = 1
+

@@ -1,0 +1,86 @@
+
+[Version]
+Signature       = "$WINDOWS NT$"
+Class           = Firmware
+ClassGuid       = {f2e7dd72-6468-4e36-b6f1-6488f42c1b52}
+Provider        = %Provider%
+DriverVer       = 12/09/2021,1.0.1.1
+CatalogFile     = MBFWDriver.cat
+PnpLockdown     = 1
+;T77W968.F1.0.0.5.2.AP.042
+
+[Manufacturer]
+%Mfg%           = Firmware,NTARM64
+
+[Firmware.NTARM64]
+%DeviceDesc%    = Firmware_Install,MBFW\{30334630-3038-3831-3033-3138464F5843}	; From Device Service
+;eg.%DeviceDesc%=Firmware_Install,MBFW\{2B13DD42-649C-3442-9E08-D85B26D7825C}
+
+[Firmware_Install.NT]
+CopyFiles       = FirmwareDriver_CopyFiles,FirmwareImage_CopyFiles
+
+
+[Firmware_Install.NT.hw]
+AddReg          = FwState_AddReg
+
+[FwState_AddReg]
+HKR,MBIHVFirmwareDriver,FirmwareUpdateInProgress,0x00000000,"false"
+HKR,MBIHVFirmwareDriver,FirmwareUpdateRetry,0x00000000,"none"
+HKR,MBIHVFirmwareDriver,FOTADeviceClass,0x00000000,"Mustang_Snapdragon_X20"
+
+
+[Firmware_Install.NT.Services]
+AddService      = WUDFRd,0x000001fa,WUDFRD_ServiceInstall
+
+[WUDFRD_ServiceInstall]
+DisplayName     = %WudfRdDisplayName%
+ServiceType     = 1
+StartType       = 3
+ErrorControl    = 1
+ServiceBinary   = %12%\WUDFRd.sys
+
+
+
+[Firmware_Install.NT.CoInstallers]
+AddReg          = WudfCoInstaller_AddReg
+
+
+[WudfCoInstaller_AddReg]
+HKR,,CoInstallers32,0x00010000,"WUDFCoinstaller.dll"
+
+[Firmware_Install.NT.Wdf]
+UmdfService      = MBIHVFirmwareDriver,MBIHVFirmwareDriver_Install
+UmdfServiceOrder = MBIHVFirmwareDriver
+
+
+[MBIHVFirmwareDriver_Install]
+UmdfLibraryVersion  = 2.15.0
+ServiceBinary       = %12%\UMDF\MBFWDriver.dll
+
+[FirmwareImage_CopyFiles]
+FOTA_FW_Img.dat	; Firmware Image
+
+[FirmwareDriver_CopyFiles]
+MBFWDriver.dll			; UMDF driver for SoftDevNode
+
+
+[DestinationDirs]
+FirmwareImage_CopyFiles  = 10,Firmware\Snapdragon_X20_LTE ; %SystemRoot%\Firmware\Snapdragon_X20_LTE
+FirmwareDriver_CopyFiles = 12,UMDF     ;%SystemRoot%\System32\drivers\UMDF
+
+[SourceDisksFiles]
+MBFWDriver.dll = 1
+FOTA_FW_Img.dat = 1
+
+[SourceDisksNames]
+1 = %DiskName%
+
+; ================== Generic ==================================
+
+[Strings]
+Provider        = "HP"
+Mfg             = "HP"
+WudfRdDisplayName = "Windows Driver Foundation - User-mode Driver Framework Reflector"
+DeviceDesc      = "Snapdragon(TM) X20 LTE-A PRO Mobile Broadband Update Device"
+DiskName        = "HP Firmware Driver Installation Media"
+

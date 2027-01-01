@@ -1,0 +1,397 @@
+;/*++
+;
+;Copyright (c) 2019-2020 by Qualcomm Technologies, Incorporated.  All Rights Reserved.
+;
+;Module Name:
+;    qcsubsys_ext_adsp.inx
+;
+;Abstract:
+;    INF file for installing ADSP
+;
+;--*/
+
+[Version]
+Signature="$WINDOWS NT$"
+Class=Extension
+ClassGuid={e2f84ce7-8efa-411c-aa69-97454ca4cb57}
+ExtensionId={93f28280-2cee-4ea6-827b-369f3198cab5}
+Provider=%QUALCOMM%
+DriverVer = 10/15/2021,1.0.1640.0000
+CatalogFile=qcsubsys_ext_adsp8180.cat
+PnpLockDown=1
+
+[DestinationDirs]
+WmaStdDecoderModule.so.1 = 13,\ADSP
+WmaProDecoderModule.so.1 = 13,\ADSP
+VorbisDecoderModule.so.1 = 13,\ADSP
+VoiceWakeup_V2_Module.so.1 = 13,\ADSP
+SVACmnModule.so.1 = 13,\ADSP
+smecns_v2_module.so.1 = 13,\ADSP
+SAPlusCmnModule.so.1 = 13,\ADSP
+mmecns_module.so.1 = 13,\ADSP
+map_SHARED_LIBS_845.adsp.prodQ.txt = 13,\ADSP
+map_SHARED_LIBS_1000.adsp.prodQ.txt = 13,\ADSP
+map_AVS_SHARED_LIBS_845.adsp.prodQ.txt = 13,\ADSP
+map_AVS_SHARED_LIBS_1000.adsp.prodQ.txt = 13,\ADSP
+libsysmon_skel.so = 13,\ADSP
+libsysmonquery_skel.so = 13,\ADSP
+libsysmondomain_skel.so = 13,\ADSP
+libstabilitydomain_skel.so = 13,\ADSP
+LdacModule.so.1 = 13,\ADSP
+HeaacDecoderModule.so.1 = 13,\ADSP
+fluence_voiceplus_module.so.1 = 13,\ADSP
+fluence_sm_module.so.1 = 13,\ADSP
+fluence_pro_vr_module.so.1 = 13,\ADSP
+fluence_pro_vc_module.so.1 = 13,\ADSP
+fluence_ef_module.so.1 = 13,\ADSP
+fluence_bs_module.so.1 = 13,\ADSP
+FlacDecoderModule.so.1 = 13,\ADSP
+ffv_module.so.1 = 13,\ADSP
+fastrpc_shell_0 = 13,\ADSP
+EtsiEaacPlusEncAndCmnModule.so.1 = 13,\ADSP
+EtsiAmrWbPlusDecModule.so.1 = 13,\ADSP
+CFCMModule.so.1 = 13,\ADSP
+AudioSphereModule.so.1 = 13,\ADSP
+AudioContextDetection.so.1 = 13,\ADSP
+ApeDecoderModule.so.1 = 13,\ADSP
+AlacDecoderModule.so.1 = 13,\ADSP
+SOFiles_ADSP = 13
+MBNFiles_ADSP = 13
+
+[SourceDisksNames]
+1 = %DiskId1%
+
+[SourceDisksFiles]
+WmaStdDecoderModule.so.1 = 1,\ADSP
+WmaProDecoderModule.so.1 = 1,\ADSP
+VorbisDecoderModule.so.1 = 1,\ADSP
+VoiceWakeup_V2_Module.so.1 = 1,\ADSP
+SVACmnModule.so.1 = 1,\ADSP
+smecns_v2_module.so.1 = 1,\ADSP
+SAPlusCmnModule.so.1 = 1,\ADSP
+mmecns_module.so.1 = 1,\ADSP
+map_SHARED_LIBS_845.adsp.prodQ.txt = 1,\ADSP
+map_SHARED_LIBS_1000.adsp.prodQ.txt = 1,\ADSP
+map_AVS_SHARED_LIBS_845.adsp.prodQ.txt = 1,\ADSP
+map_AVS_SHARED_LIBS_1000.adsp.prodQ.txt = 1,\ADSP
+libsysmon_skel.so = 1,\ADSP
+libsysmonquery_skel.so = 1,\ADSP
+libsysmondomain_skel.so = 1,\ADSP
+libstabilitydomain_skel.so = 1,\ADSP
+LdacModule.so.1 = 1,\ADSP
+HeaacDecoderModule.so.1 = 1,\ADSP
+fluence_voiceplus_module.so.1 = 1,\ADSP
+fluence_sm_module.so.1 = 1,\ADSP
+fluence_pro_vr_module.so.1 = 1,\ADSP
+fluence_pro_vc_module.so.1 = 1,\ADSP
+fluence_ef_module.so.1 = 1,\ADSP
+fluence_bs_module.so.1 = 1,\ADSP
+FlacDecoderModule.so.1 = 1,\ADSP
+ffv_module.so.1 = 1,\ADSP
+fastrpc_shell_0 = 1,\ADSP
+EtsiEaacPlusEncAndCmnModule.so.1 = 1,\ADSP
+EtsiAmrWbPlusDecModule.so.1 = 1,\ADSP
+CFCMModule.so.1 = 1,\ADSP
+AudioSphereModule.so.1 = 1,\ADSP
+AudioContextDetection.so.1 = 1,\ADSP
+ApeDecoderModule.so.1 = 1,\ADSP
+AlacDecoderModule.so.1 = 1,\ADSP
+qcadsp8180.mbn = 1
+
+[ControlFlags]
+ExcludeFromSelect = *
+
+;*****************************************
+; Subsystem Driver Install Section
+;*****************************************
+
+[Manufacturer]
+%QUALCOMM%=Extension,NTARM64
+
+[Extension.NTARM64]
+%ADSP.DeviceDesc%=SUBSYS_Device_ADSP_ext, ACPI\VEN_QCOM&DEV_041D&SUBSYS_CLS08180
+%ADSP.DeviceDesc%=SUBSYS_Device_ADSP_ext, ACPI\VEN_QCOM&DEV_041D&SUBSYS_CDP08180
+%ADSP.DeviceDesc%=SUBSYS_Device_ADSP_ext, ACPI\VEN_QCOM&DEV_041D&SUBSYS_MTP08180
+%PIL.DeviceDesc%=PIL_Device_Ext, ACPI\VEN_QCOM&DEV_041B&SUBSYS_MTP08180
+%PIL.DeviceDesc%=PIL_Device_Ext, ACPI\VEN_QCOM&DEV_041B&SUBSYS_MTPB8180
+%PIL.DeviceDesc%=PIL_Device_Ext, ACPI\VEN_QCOM&DEV_041B&SUBSYS_MTPC8180
+%PIL.DeviceDesc%=PIL_Device_Ext, ACPI\VEN_QCOM&DEV_041B&SUBSYS_MTPD8180
+%PIL.DeviceDesc%=PIL_Device_Ext, ACPI\VEN_QCOM&DEV_041B&SUBSYS_CLS08180
+%PIL.DeviceDesc%=PIL_Device_Ext, ACPI\VEN_QCOM&DEV_041B&SUBSYS_CLSB8180
+%PIL.DeviceDesc%=PIL_Device_Ext, ACPI\VEN_QCOM&DEV_041B&SUBSYS_CLSC8180
+%PIL.DeviceDesc%=PIL_Device_Ext, ACPI\VEN_QCOM&DEV_041B&SUBSYS_CDP08180
+%PIL.DeviceDesc%=PIL_Device_Ext_APQ, ACPI\VEN_QCOM&DEV_041B&SUBSYS_SCNM8180
+
+[SUBSYS_Device_ADSP_ext.NT]
+CopyFiles=WmaStdDecoderModule.so.1,WmaProDecoderModule.so.1,VorbisDecoderModule.so.1,VoiceWakeup_V2_Module.so.1,SVACmnModule.so.1,smecns_v2_module.so.1,SAPlusCmnModule.so.1,mmecns_module.so.1,map_SHARED_LIBS_845.adsp.prodQ.txt,map_SHARED_LIBS_1000.adsp.prodQ.txt,map_AVS_SHARED_LIBS_845.adsp.prodQ.txt,map_AVS_SHARED_LIBS_1000.adsp.prodQ.txt,libsysmon_skel.so,libsysmonquery_skel.so,libsysmondomain_skel.so,libstabilitydomain_skel.so,LdacModule.so.1,HeaacDecoderModule.so.1,fluence_voiceplus_module.so.1,fluence_sm_module.so.1,fluence_pro_vr_module.so.1,fluence_pro_vc_module.so.1,fluence_ef_module.so.1,fluence_bs_module.so.1,FlacDecoderModule.so.1,ffv_module.so.1,fastrpc_shell_0,EtsiEaacPlusEncAndCmnModule.so.1,EtsiAmrWbPlusDecModule.so.1,CFCMModule.so.1,AudioSphereModule.so.1,AudioContextDetection.so.1,ApeDecoderModule.so.1,AlacDecoderModule.so.1,SOFiles_ADSP,MBNFiles_ADSP
+AddReg=SUBSYSReg
+
+[SUBSYS_Device_ADSP_ext.NT.HW]
+AddReg=SUBSYSReg_common,HashMapping_ADSP
+
+[MBNFiles_ADSP]
+qcadsp8180.mbn 
+
+[SUBSYSReg]
+;Image path for ADSP image
+HKR,,"AdspImagePath",%REG_SZ%,"%13%\qcadsp8180.mbn"
+
+[SUBSYSReg_common]
+HKR,,"WaitForVolStartupAppComplete",%REG_DWORD%,1
+;PathMappingKeyName defines the subkey name under protocol key,
+;where subsys will look for local-remote path mappings. The default value is "Default".
+;If overwritten by OEMs, they must ensure to generate path mappings under this subkey.
+;If defined, subsys looks under HKR,Mappings\<Protocol>\<PathMappingKeyName> instead of HKR,Mappings\<Protocol>
+;This value can have maximum length of 128 excluding NULL character.
+HKR,Mappings,"PathMappingKeyName",%REG_SZ%,"Default"
+
+[PIL_Device_Ext.NT]
+
+[PIL_Device_Ext.NT.HW]
+Addreg=PIL_Reg_common,PIL_Reg_MSM
+
+
+[PIL_Device_Ext_APQ.NT]
+
+[PIL_Device_Ext_APQ.NT.HW]
+Addreg=PIL_Reg_common,PIL_Reg_APQ
+
+
+[PIL_Reg_common]
+HKR ,SubsystemLoad\ADSP,MemoryAlignment,%REG_DWORD%,0x00100000
+
+[PIL_Reg_MSM]
+; ADSP registry values
+HKR ,SubsystemLoad\ADSP,MemoryReservation,%REG_DWORD%,0x1c00000
+
+[PIL_Reg_APQ]
+; ADSP registry values
+HKR ,SubsystemLoad\ADSP,MemoryReservation,%REG_DWORD%,0x1c00000
+
+;**********************************************************************************************
+;    DONOT DELETE THE EMPTY PLACEHOLDERS BELOW. THEY WILL BE AUTOPOPULATED DURING BUILD TIME
+;**********************************************************************************************
+
+[SOFiles_ADSP]
+[WmaStdDecoderModule.so.1]
+WmaStdDecoderModule.so.1
+[WmaProDecoderModule.so.1]
+WmaProDecoderModule.so.1
+[VorbisDecoderModule.so.1]
+VorbisDecoderModule.so.1
+[VoiceWakeup_V2_Module.so.1]
+VoiceWakeup_V2_Module.so.1
+[SVACmnModule.so.1]
+SVACmnModule.so.1
+[smecns_v2_module.so.1]
+smecns_v2_module.so.1
+[SAPlusCmnModule.so.1]
+SAPlusCmnModule.so.1
+[mmecns_module.so.1]
+mmecns_module.so.1
+[map_SHARED_LIBS_845.adsp.prodQ.txt]
+map_SHARED_LIBS_845.adsp.prodQ.txt
+[map_SHARED_LIBS_1000.adsp.prodQ.txt]
+map_SHARED_LIBS_1000.adsp.prodQ.txt
+[map_AVS_SHARED_LIBS_845.adsp.prodQ.txt]
+map_AVS_SHARED_LIBS_845.adsp.prodQ.txt
+[map_AVS_SHARED_LIBS_1000.adsp.prodQ.txt]
+map_AVS_SHARED_LIBS_1000.adsp.prodQ.txt
+[libsysmon_skel.so]
+libsysmon_skel.so
+[libsysmonquery_skel.so]
+libsysmonquery_skel.so
+[libsysmondomain_skel.so]
+libsysmondomain_skel.so
+[libstabilitydomain_skel.so]
+libstabilitydomain_skel.so
+[LdacModule.so.1]
+LdacModule.so.1
+[HeaacDecoderModule.so.1]
+HeaacDecoderModule.so.1
+[fluence_voiceplus_module.so.1]
+fluence_voiceplus_module.so.1
+[fluence_sm_module.so.1]
+fluence_sm_module.so.1
+[fluence_pro_vr_module.so.1]
+fluence_pro_vr_module.so.1
+[fluence_pro_vc_module.so.1]
+fluence_pro_vc_module.so.1
+[fluence_ef_module.so.1]
+fluence_ef_module.so.1
+[fluence_bs_module.so.1]
+fluence_bs_module.so.1
+[FlacDecoderModule.so.1]
+FlacDecoderModule.so.1
+[ffv_module.so.1]
+ffv_module.so.1
+[fastrpc_shell_0]
+fastrpc_shell_0
+[EtsiEaacPlusEncAndCmnModule.so.1]
+EtsiEaacPlusEncAndCmnModule.so.1
+[EtsiAmrWbPlusDecModule.so.1]
+EtsiAmrWbPlusDecModule.so.1
+[CFCMModule.so.1]
+CFCMModule.so.1
+[AudioSphereModule.so.1]
+AudioSphereModule.so.1
+[AudioContextDetection.so.1]
+AudioContextDetection.so.1
+[ApeDecoderModule.so.1]
+ApeDecoderModule.so.1
+[AlacDecoderModule.so.1]
+AlacDecoderModule.so.1
+
+;To configure refer PathMappingKeyName registry
+[HashMapping_ADSP]
+
+; Updating registry of WmaStdDecoderModule.so.1 to remote path \adsp\wmastddecodermodule.so.1
+HKR,Mappings\FASTRPC\Default\3d63837dba355d968dbeeb05c1a89f4f34088e8e6f2c459e9963b75e99b46cdb,"Local",%REG_SZ%, %13%\ADSP\WmaStdDecoderModule.so.1
+hkr,mappings\fastrpc\default\3d63837dba355d968dbeeb05c1a89f4f34088e8e6f2c459e9963b75e99b46cdb,"remote",%reg_sz%,\adsp\wmastddecodermodule.so.1
+
+; Updating registry of WmaProDecoderModule.so.1 to remote path \adsp\wmaprodecodermodule.so.1
+HKR,Mappings\FASTRPC\Default\c3a953b69091e4284e512243a5e1659279003d4e3561cf0b31dc35650ae7fab1,"Local",%REG_SZ%, %13%\ADSP\WmaProDecoderModule.so.1
+hkr,mappings\fastrpc\default\c3a953b69091e4284e512243a5e1659279003d4e3561cf0b31dc35650ae7fab1,"remote",%reg_sz%,\adsp\wmaprodecodermodule.so.1
+
+; Updating registry of VorbisDecoderModule.so.1 to remote path \adsp\vorbisdecodermodule.so.1
+HKR,Mappings\FASTRPC\Default\b40ee34f72c227b3a67d1a08e52b82ccaf8ca36c29c0c82c29dd17e13f51757b,"Local",%REG_SZ%, %13%\ADSP\VorbisDecoderModule.so.1
+hkr,mappings\fastrpc\default\b40ee34f72c227b3a67d1a08e52b82ccaf8ca36c29c0c82c29dd17e13f51757b,"remote",%reg_sz%,\adsp\vorbisdecodermodule.so.1
+
+; Updating registry of VoiceWakeup_V2_Module.so.1 to remote path \adsp\voicewakeup_v2_module.so.1
+HKR,Mappings\FASTRPC\Default\5c0e50b0a2dba666f5d731f8007a5b844fdbecd08ed5b6842d6de9bfe9129be0,"Local",%REG_SZ%, %13%\ADSP\VoiceWakeup_V2_Module.so.1
+hkr,mappings\fastrpc\default\5c0e50b0a2dba666f5d731f8007a5b844fdbecd08ed5b6842d6de9bfe9129be0,"remote",%reg_sz%,\adsp\voicewakeup_v2_module.so.1
+
+; Updating registry of SVACmnModule.so.1 to remote path \adsp\svacmnmodule.so.1
+HKR,Mappings\FASTRPC\Default\2a7950fba7b58e5ffe4b0506cf43978c42471b8bf089de913bbbf4eadcf0be43,"Local",%REG_SZ%, %13%\ADSP\SVACmnModule.so.1
+hkr,mappings\fastrpc\default\2a7950fba7b58e5ffe4b0506cf43978c42471b8bf089de913bbbf4eadcf0be43,"remote",%reg_sz%,\adsp\svacmnmodule.so.1
+
+; Updating registry of smecns_v2_module.so.1 to remote path \adsp\smecns_v2_module.so.1
+HKR,Mappings\FASTRPC\Default\f9c104f436a70d8f0e939eb3b164644b23fbd17fc2d8df79b20c09e59146e73c,"Local",%REG_SZ%, %13%\ADSP\smecns_v2_module.so.1
+hkr,mappings\fastrpc\default\f9c104f436a70d8f0e939eb3b164644b23fbd17fc2d8df79b20c09e59146e73c,"remote",%reg_sz%,\adsp\smecns_v2_module.so.1
+
+; Updating registry of SAPlusCmnModule.so.1 to remote path \adsp\sapluscmnmodule.so.1
+HKR,Mappings\FASTRPC\Default\fd3cd578695aa8d65fb5d4ef8d97862ba0d3427fa2cd6772c937dbc783a46f27,"Local",%REG_SZ%, %13%\ADSP\SAPlusCmnModule.so.1
+hkr,mappings\fastrpc\default\fd3cd578695aa8d65fb5d4ef8d97862ba0d3427fa2cd6772c937dbc783a46f27,"remote",%reg_sz%,\adsp\sapluscmnmodule.so.1
+
+; Updating registry of mmecns_module.so.1 to remote path \adsp\mmecns_module.so.1
+HKR,Mappings\FASTRPC\Default\3c1bdea494227a67547a533e346e5ffdac5d3a005a2f0d8a61076610dc0fa952,"Local",%REG_SZ%, %13%\ADSP\mmecns_module.so.1
+hkr,mappings\fastrpc\default\3c1bdea494227a67547a533e346e5ffdac5d3a005a2f0d8a61076610dc0fa952,"remote",%reg_sz%,\adsp\mmecns_module.so.1
+
+; Updating registry of map_SHARED_LIBS_845.adsp.prodQ.txt to remote path \adsp\map_shared_libs_845.adsp.prodq.txt
+HKR,Mappings\FASTRPC\Default\c099fe40d8a79194afb7440dec4a65fcef9e7265ab4c83d40775b90ec605ec5f,"Local",%REG_SZ%, %13%\ADSP\map_SHARED_LIBS_845.adsp.prodQ.txt
+hkr,mappings\fastrpc\default\c099fe40d8a79194afb7440dec4a65fcef9e7265ab4c83d40775b90ec605ec5f,"remote",%reg_sz%,\adsp\map_shared_libs_845.adsp.prodq.txt
+
+; Updating registry of map_SHARED_LIBS_1000.adsp.prodQ.txt to remote path \adsp\map_shared_libs_1000.adsp.prodq.txt
+HKR,Mappings\FASTRPC\Default\5eeef5dab50ec1aa03f23ec22fd17fbeb8e6436421ead3e9066f899b689d8d87,"Local",%REG_SZ%, %13%\ADSP\map_SHARED_LIBS_1000.adsp.prodQ.txt
+hkr,mappings\fastrpc\default\5eeef5dab50ec1aa03f23ec22fd17fbeb8e6436421ead3e9066f899b689d8d87,"remote",%reg_sz%,\adsp\map_shared_libs_1000.adsp.prodq.txt
+
+; Updating registry of map_AVS_SHARED_LIBS_845.adsp.prodQ.txt to remote path \adsp\map_avs_shared_libs_845.adsp.prodq.txt
+HKR,Mappings\FASTRPC\Default\8487207e48c82daa3438fe2136d3daee312308fbd1e0c6a1d7df8de659bd5ea5,"Local",%REG_SZ%, %13%\ADSP\map_AVS_SHARED_LIBS_845.adsp.prodQ.txt
+hkr,mappings\fastrpc\default\8487207e48c82daa3438fe2136d3daee312308fbd1e0c6a1d7df8de659bd5ea5,"remote",%reg_sz%,\adsp\map_avs_shared_libs_845.adsp.prodq.txt
+
+; Updating registry of map_AVS_SHARED_LIBS_1000.adsp.prodQ.txt to remote path \adsp\map_avs_shared_libs_1000.adsp.prodq.txt
+HKR,Mappings\FASTRPC\Default\ad8f0fe54048739df6c0101304dc4d3c7140695e5faebbc605842f6acbf3568e,"Local",%REG_SZ%, %13%\ADSP\map_AVS_SHARED_LIBS_1000.adsp.prodQ.txt
+hkr,mappings\fastrpc\default\ad8f0fe54048739df6c0101304dc4d3c7140695e5faebbc605842f6acbf3568e,"remote",%reg_sz%,\adsp\map_avs_shared_libs_1000.adsp.prodq.txt
+
+; Updating registry of libsysmon_skel.so to remote path \adsp\libsysmon_skel.so
+HKR,Mappings\FASTRPC\Default\e3036e28e8c7de1babcad840ce0aadf884b9159e3915e5d0dcf3b2875521fb53,"Local",%REG_SZ%, %13%\ADSP\libsysmon_skel.so
+hkr,mappings\fastrpc\default\e3036e28e8c7de1babcad840ce0aadf884b9159e3915e5d0dcf3b2875521fb53,"remote",%reg_sz%,\adsp\libsysmon_skel.so
+
+; Updating registry of libsysmonquery_skel.so to remote path \adsp\libsysmonquery_skel.so
+HKR,Mappings\FASTRPC\Default\54a2617164bd28dfd02a5cc3a6cffbaab0236c139895490e834f6de279926283,"Local",%REG_SZ%, %13%\ADSP\libsysmonquery_skel.so
+hkr,mappings\fastrpc\default\54a2617164bd28dfd02a5cc3a6cffbaab0236c139895490e834f6de279926283,"remote",%reg_sz%,\adsp\libsysmonquery_skel.so
+
+; Updating registry of libsysmondomain_skel.so to remote path \adsp\libsysmondomain_skel.so
+HKR,Mappings\FASTRPC\Default\da270bce56887a65c82168eef5bcb61831c1b2e0e64f65baba026f8a1601f7e0,"Local",%REG_SZ%, %13%\ADSP\libsysmondomain_skel.so
+hkr,mappings\fastrpc\default\da270bce56887a65c82168eef5bcb61831c1b2e0e64f65baba026f8a1601f7e0,"remote",%reg_sz%,\adsp\libsysmondomain_skel.so
+
+; Updating registry of libstabilitydomain_skel.so to remote path \adsp\libstabilitydomain_skel.so
+HKR,Mappings\FASTRPC\Default\b23ba7a1c66f88273db362c265373b4fdce697150df07ca2f98fe75db348c947,"Local",%REG_SZ%, %13%\ADSP\libstabilitydomain_skel.so
+hkr,mappings\fastrpc\default\b23ba7a1c66f88273db362c265373b4fdce697150df07ca2f98fe75db348c947,"remote",%reg_sz%,\adsp\libstabilitydomain_skel.so
+
+; Updating registry of LdacModule.so.1 to remote path \adsp\ldacmodule.so.1
+HKR,Mappings\FASTRPC\Default\0ab12c0de004633c7bdf9cbfbe4b17ccbe8016475948bb04ceceb6d522181e07,"Local",%REG_SZ%, %13%\ADSP\LdacModule.so.1
+hkr,mappings\fastrpc\default\0ab12c0de004633c7bdf9cbfbe4b17ccbe8016475948bb04ceceb6d522181e07,"remote",%reg_sz%,\adsp\ldacmodule.so.1
+
+; Updating registry of HeaacDecoderModule.so.1 to remote path \adsp\heaacdecodermodule.so.1
+HKR,Mappings\FASTRPC\Default\932eb428a693d12c2ee6f1a039e90fcabfdd0c6424076b2eb468720f3b48d96c,"Local",%REG_SZ%, %13%\ADSP\HeaacDecoderModule.so.1
+hkr,mappings\fastrpc\default\932eb428a693d12c2ee6f1a039e90fcabfdd0c6424076b2eb468720f3b48d96c,"remote",%reg_sz%,\adsp\heaacdecodermodule.so.1
+
+; Updating registry of fluence_voiceplus_module.so.1 to remote path \adsp\fluence_voiceplus_module.so.1
+HKR,Mappings\FASTRPC\Default\55d8e1446cfc1be18bf6c9f590fde66400e37442bb4af72520d2cd0ba54542d5,"Local",%REG_SZ%, %13%\ADSP\fluence_voiceplus_module.so.1
+hkr,mappings\fastrpc\default\55d8e1446cfc1be18bf6c9f590fde66400e37442bb4af72520d2cd0ba54542d5,"remote",%reg_sz%,\adsp\fluence_voiceplus_module.so.1
+
+; Updating registry of fluence_sm_module.so.1 to remote path \adsp\fluence_sm_module.so.1
+HKR,Mappings\FASTRPC\Default\4094bca86e3ce87140f33830cfe06460a34493eabd404536a584af91dfe585c1,"Local",%REG_SZ%, %13%\ADSP\fluence_sm_module.so.1
+hkr,mappings\fastrpc\default\4094bca86e3ce87140f33830cfe06460a34493eabd404536a584af91dfe585c1,"remote",%reg_sz%,\adsp\fluence_sm_module.so.1
+
+; Updating registry of fluence_pro_vr_module.so.1 to remote path \adsp\fluence_pro_vr_module.so.1
+HKR,Mappings\FASTRPC\Default\300464b80059dd2ba5e1138597d07ba9782a5e6eaae847b16eeb04ac840aca0e,"Local",%REG_SZ%, %13%\ADSP\fluence_pro_vr_module.so.1
+hkr,mappings\fastrpc\default\300464b80059dd2ba5e1138597d07ba9782a5e6eaae847b16eeb04ac840aca0e,"remote",%reg_sz%,\adsp\fluence_pro_vr_module.so.1
+
+; Updating registry of fluence_pro_vc_module.so.1 to remote path \adsp\fluence_pro_vc_module.so.1
+HKR,Mappings\FASTRPC\Default\5a058559971cfcd1808a10d831f5063d28fab0d57e41d185cc7afeff0df41570,"Local",%REG_SZ%, %13%\ADSP\fluence_pro_vc_module.so.1
+hkr,mappings\fastrpc\default\5a058559971cfcd1808a10d831f5063d28fab0d57e41d185cc7afeff0df41570,"remote",%reg_sz%,\adsp\fluence_pro_vc_module.so.1
+
+; Updating registry of fluence_ef_module.so.1 to remote path \adsp\fluence_ef_module.so.1
+HKR,Mappings\FASTRPC\Default\24bca680f090e3c13f7249c31e9975ce905708d010881e94832ea9a73edda6d5,"Local",%REG_SZ%, %13%\ADSP\fluence_ef_module.so.1
+hkr,mappings\fastrpc\default\24bca680f090e3c13f7249c31e9975ce905708d010881e94832ea9a73edda6d5,"remote",%reg_sz%,\adsp\fluence_ef_module.so.1
+
+; Updating registry of fluence_bs_module.so.1 to remote path \adsp\fluence_bs_module.so.1
+HKR,Mappings\FASTRPC\Default\192783404229812c80774c62cac1744af089879d27121294c63b9ca4ebd366dc,"Local",%REG_SZ%, %13%\ADSP\fluence_bs_module.so.1
+hkr,mappings\fastrpc\default\192783404229812c80774c62cac1744af089879d27121294c63b9ca4ebd366dc,"remote",%reg_sz%,\adsp\fluence_bs_module.so.1
+
+; Updating registry of FlacDecoderModule.so.1 to remote path \adsp\flacdecodermodule.so.1
+HKR,Mappings\FASTRPC\Default\d95dbd4f2c5f07e2773296efd228c2b22785f2277e693db02b092aa4c8c4e815,"Local",%REG_SZ%, %13%\ADSP\FlacDecoderModule.so.1
+hkr,mappings\fastrpc\default\d95dbd4f2c5f07e2773296efd228c2b22785f2277e693db02b092aa4c8c4e815,"remote",%reg_sz%,\adsp\flacdecodermodule.so.1
+
+; Updating registry of ffv_module.so.1 to remote path \adsp\ffv_module.so.1
+HKR,Mappings\FASTRPC\Default\52b6a2d84f4dc91d9ed675173ff38672cf898aaa0c6a400943a534d455733533,"Local",%REG_SZ%, %13%\ADSP\ffv_module.so.1
+hkr,mappings\fastrpc\default\52b6a2d84f4dc91d9ed675173ff38672cf898aaa0c6a400943a534d455733533,"remote",%reg_sz%,\adsp\ffv_module.so.1
+
+; Updating registry of fastrpc_shell_0 to remote path \adsp\fastrpc_shell_0
+HKR,Mappings\FASTRPC\Default\1fd378b0b4855491e050074dcd200616f2d967cc8d26a33e5f3d98db636e0dfd,"Local",%REG_SZ%, %13%\ADSP\fastrpc_shell_0
+hkr,mappings\fastrpc\default\1fd378b0b4855491e050074dcd200616f2d967cc8d26a33e5f3d98db636e0dfd,"remote",%reg_sz%,\adsp\fastrpc_shell_0
+
+; Updating registry of EtsiEaacPlusEncAndCmnModule.so.1 to remote path \adsp\etsieaacplusencandcmnmodule.so.1
+HKR,Mappings\FASTRPC\Default\426c614ee5a0c27817f9a6498ade8b8de571d12d32edcd4bfaae8111ccc6ffa7,"Local",%REG_SZ%, %13%\ADSP\EtsiEaacPlusEncAndCmnModule.so.1
+hkr,mappings\fastrpc\default\426c614ee5a0c27817f9a6498ade8b8de571d12d32edcd4bfaae8111ccc6ffa7,"remote",%reg_sz%,\adsp\etsieaacplusencandcmnmodule.so.1
+
+; Updating registry of EtsiAmrWbPlusDecModule.so.1 to remote path \adsp\etsiamrwbplusdecmodule.so.1
+HKR,Mappings\FASTRPC\Default\a05f9f7751e07ed087192347ad9b64e3b1d7afc380cbaeafd2d41233c3ddca36,"Local",%REG_SZ%, %13%\ADSP\EtsiAmrWbPlusDecModule.so.1
+hkr,mappings\fastrpc\default\a05f9f7751e07ed087192347ad9b64e3b1d7afc380cbaeafd2d41233c3ddca36,"remote",%reg_sz%,\adsp\etsiamrwbplusdecmodule.so.1
+
+; Updating registry of CFCMModule.so.1 to remote path \adsp\cfcmmodule.so.1
+HKR,Mappings\FASTRPC\Default\91cdc127d66e50a5a44f9df48cbfa970775f2421cd0961dfbecf8abaa15addc8,"Local",%REG_SZ%, %13%\ADSP\CFCMModule.so.1
+hkr,mappings\fastrpc\default\91cdc127d66e50a5a44f9df48cbfa970775f2421cd0961dfbecf8abaa15addc8,"remote",%reg_sz%,\adsp\cfcmmodule.so.1
+
+; Updating registry of AudioSphereModule.so.1 to remote path \adsp\audiospheremodule.so.1
+HKR,Mappings\FASTRPC\Default\e015495d185b54f2a59713f12b3796e9542dfaadf7a180e4efdc24490106ba7c,"Local",%REG_SZ%, %13%\ADSP\AudioSphereModule.so.1
+hkr,mappings\fastrpc\default\e015495d185b54f2a59713f12b3796e9542dfaadf7a180e4efdc24490106ba7c,"remote",%reg_sz%,\adsp\audiospheremodule.so.1
+
+; Updating registry of AudioContextDetection.so.1 to remote path \adsp\audiocontextdetection.so.1
+HKR,Mappings\FASTRPC\Default\5729e985a21b730b2d866a5ddd2a80e6d4f81b448d1d92fc1c77ab44e1b99e5d,"Local",%REG_SZ%, %13%\ADSP\AudioContextDetection.so.1
+hkr,mappings\fastrpc\default\5729e985a21b730b2d866a5ddd2a80e6d4f81b448d1d92fc1c77ab44e1b99e5d,"remote",%reg_sz%,\adsp\audiocontextdetection.so.1
+
+; Updating registry of ApeDecoderModule.so.1 to remote path \adsp\apedecodermodule.so.1
+HKR,Mappings\FASTRPC\Default\cf0e3d79227978c6722c93fe90f366e7106590141a3fea521e756b72afd35395,"Local",%REG_SZ%, %13%\ADSP\ApeDecoderModule.so.1
+hkr,mappings\fastrpc\default\cf0e3d79227978c6722c93fe90f366e7106590141a3fea521e756b72afd35395,"remote",%reg_sz%,\adsp\apedecodermodule.so.1
+
+; Updating registry of AlacDecoderModule.so.1 to remote path \adsp\alacdecodermodule.so.1
+HKR,Mappings\FASTRPC\Default\5ea748a6c62f6f720922e5a74a993bedfe743a8b0a1fc0b12cdf1df031fe3d08,"Local",%REG_SZ%, %13%\ADSP\AlacDecoderModule.so.1
+hkr,mappings\fastrpc\default\5ea748a6c62f6f720922e5a74a993bedfe743a8b0a1fc0b12cdf1df031fe3d08,"remote",%reg_sz%,\adsp\alacdecodermodule.so.1
+
+[Strings]
+;Localizable Strings
+QUALCOMM = "Qualcomm Technologies, Incorporated"
+DiskId1 = "Qualcomm Combined Subsystem Driver Installation Disk"
+ADSP.DeviceDesc = "Qualcomm(R) Aqstic(TM)"         
+PIL.DeviceDesc = "Qualcomm(R) System Manager Device"
+FASTRPC = 1
+TFTP = 2
+
+;Non-localizable Strings
+REG_SZ                 = 0x00000000
+REG_DWORD              = 0x00010001
+SPSVCINST_ASSOCSERVICE = 0x00000002
+
